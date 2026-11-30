@@ -683,7 +683,7 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
  <h1 onclick="proTap()" style="cursor:default">HEIRLINE</h1>
  <div class="deco"><i></i><span>ELARION · 2105</span><i></i></div>
  <p class="tag">The Onyx Order watches everything. Four Bloodlines want the city. Outplay your rivals, keep your Signal low, and build a Legacy nobody can take.</p>
- <button class="btn pri big" onclick="window.__plAfter=()=>setup('full');playPrologue()"><span>Play</span></button>
+ <button class="btn pri big" onclick="if(window.__plShown){setup('full')}else{window.__plShown=1;window.__plAfter=()=>setup('full');playPrologue()}"><span>Play</span></button>
  <div class="modes">
   <button class="mode" id="starterBtn" onclick="setup('starter')"><b>Starter</b><small>Your first real game</small></button>
   <button class="mode" onclick="setup('quick')"><b>Quick Match</b><small>1v1 · about 10 min</small></button>
@@ -692,7 +692,7 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
  </div>
  <button class="btn" id="proBtn" style="display:none;width:min(340px,100%)" onclick="openPro()">Pro Training</button>
  <div class="prof" id="profBox" onclick="openStats()"></div>
- <nav class="links"><button onclick="openHowTo()">How to Play (60 sec)</button><button onclick="openDecks()">My Decks</button><button onclick="openStats()">Stats</button><button onclick="openRules()">Rulebook</button><button onclick="openLore()">The Book of Elarion</button><button onclick="openLib()">Card Library</button><button onclick="playPrologue()">Prologue</button></nav>
+ <nav class="links"><button onclick="openHowTo()">How to Play (60 sec)</button><button id="sndH" onclick="SFX.settings()">Sound</button><button onclick="openDecks()">My Decks</button><button onclick="openStats()">Stats</button><button onclick="openRules()">Rulebook</button><button onclick="openLore()">The Book of Elarion</button><button onclick="openLib()">Card Library</button><button onclick="playPrologue()">Prologue</button></nav>
 </div></section>
 
 <section id="loreScr" class="screen"><div class="bar"><button onclick="loreBack()">Back</button><span class="t">The Book of Elarion</span><span class="ph"></span></div><div class="page" id="loreBody"></div><div class="bk-nav" id="loreNav"></div></section>
@@ -762,12 +762,34 @@ $('#rivSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;nRiv=+b
 let mres=null;
 
 /* ---------- sound ---------- */
-const SFX=(()=>{let ctx=null,on=true;try{on=localStorage.getItem('hl-snd')!=='0'}catch(e){}
+const SFX=(()=>{let ctx=null,on=true,mus=true;try{on=localStorage.getItem('hl-snd')!=='0';mus=localStorage.getItem('hl-mus')!=='0'}catch(e){}
  const ac=()=>{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A()}if(ctx.state==='suspended')ctx.resume();return ctx};
  function noise(t,dur,f,q,vol,type='bandpass'){const c=ac();if(!c)return;const n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);
   const s=c.createBufferSource();s.buffer=b;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=c.createGain();g.gain.value=vol;s.connect(fl).connect(g).connect(c.destination);s.start(c.currentTime+t)}
  function thump(t,f,vol){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,c.currentTime+t);o.frequency.exponentialRampToValueAtTime(f*.45,c.currentTime+t+.12);g.gain.setValueAtTime(vol,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+.16);o.connect(g).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+.2)}
+
+ /* generative background music: slow pad + sparse plucks, all Web Audio, no files */
+ const M={playing:false,nodes:[],timer:null,
+  start(){const c=ac();if(!c||M.playing)return;M.playing=true;const out=c.createGain();out.gain.setValueAtTime(0,c.currentTime);out.gain.linearRampToValueAtTime(.05,c.currentTime+3);const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1200;lp.connect(out).connect(c.destination);M.out=out;M.lp=lp;
+   const prog=[[110,130.81,164.81],[87.31,110,130.81],[130.81,164.81,196],[98,123.47,146.83]],pent=[440,523.25,587.33,659.25,783.99,880];let step=0;
+   const chord=()=>{if(!M.playing)return;const t=c.currentTime,ch=prog[step%prog.length];step++;
+    ch.forEach((f,i)=>{[f,f*2.003].forEach((ff,j)=>{const o=c.createOscillator(),g=c.createGain();o.type=j?'sine':'triangle';o.frequency.value=ff;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(j?.10:.16,t+2.5);g.gain.setValueAtTime(j?.10:.16,t+6);g.gain.linearRampToValueAtTime(0,t+8.6);o.connect(g).connect(lp);o.start(t);o.stop(t+8.7)})});
+    for(let k=0;k<5;k++){if(Math.random()<.55){const tt=t+1+k*1.4+Math.random()*.3,f=pent[Math.floor(Math.random()*pent.length)],o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.09,tt+.02);g.gain.exponentialRampToValueAtTime(.0001,tt+1.6);o.connect(g).connect(lp);o.start(tt);o.stop(tt+1.7)}}};
+   chord();M.timer=setInterval(chord,8000)},
+  stop(){M.playing=false;clearInterval(M.timer);if(M.out&&ctx){const t=ctx.currentTime;M.out.gain.cancelScheduledValues(t);M.out.gain.setValueAtTime(M.out.gain.value,t);M.out.gain.linearRampToValueAtTime(0,t+.8);const o=M.out;setTimeout(()=>{try{o.disconnect()}catch(e){}},900)}}};
  const S={
+  tap(){if(!on)return;const c=ac();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(1180,t);o.frequency.exponentialRampToValueAtTime(820,t+.05);g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.07);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.08)},
+  toss(){if(!on)return;const c=ac();if(!c)return;const n=Math.floor(c.sampleRate*.22),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/n);const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(500,c.currentTime);f.frequency.exponentialRampToValueAtTime(3200,c.currentTime+.2);const g=c.createGain();g.gain.value=.35;s.connect(f).connect(g).connect(c.destination);s.start();noise(.2,.07,1600,.8,.45);thump(.2,150,.3)},
+  beep(){if(!on)return;const c=ac();if(!c)return;[[880,0],[1320,.08]].forEach(([f,dt])=>{const t=c.currentTime+dt,o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.025,t);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.1)})},
+  yourTurn(){if(!on)return;const c=ac();if(!c)return;[659,880].forEach((f,i)=>{const t=c.currentTime+i*.12,o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+.4);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.42)})},
+  get on(){return on},get music(){return mus},
+  setSfx(v){on=!!v;try{localStorage.setItem('hl-snd',on?'1':'0')}catch(e){}S.label();if(on)S.tap()},
+  setMusic(v){mus=!!v;try{localStorage.setItem('hl-mus',mus?'1':'0')}catch(e){}if(mus)M.start();else M.stop();S.label()},
+  musicKick(){const pl=document.getElementById('prologue');if(pl&&pl.classList.contains('on'))return;if(mus&&!M.playing)M.start()},pauseMusic(){if(M.playing)M.stop()},
+  settings(){const row=(id,label,sub,val)=>`<button class="opt" id="${id}" style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="text-align:left"><b>${label}</b><br><small style="color:var(--muted)">${sub}</small></span><span style="font-weight:700;color:${val?'var(--gold2)':'#777'}">${val?'ON':'OFF'}</span></button>`;
+   const draw=()=>{$('#sheet').innerHTML=`<h3>Sound</h3>${row('stS','Sound effects','Button taps, card tosses and beeps',on)}${row('stM','Music','Background music while you play',mus)}<div class="btns"><button class="btn pri" id="stX">Done</button></div>`;$('#stS').onclick=()=>{S.setSfx(!on);draw()};$('#stM').onclick=()=>{S.setMusic(!mus);draw()};$('#stX').onclick=()=>mres&&mres()};
+   sheet('',()=>draw())},
+
   select(){if(!on)return;noise(0,.05,3200,1.2,.35)},
   place(){if(!on)return;noise(0,.09,1800,.8,.5);thump(0,140,.35)},
   flip(){if(!on)return;noise(0,.18,900,.6,.35,'lowpass');noise(.08,.06,3000,1.5,.25)},
@@ -776,11 +798,11 @@ const SFX=(()=>{let ctx=null,on=true;try{on=localStorage.getItem('hl-snd')!=='0'
   coin(n=1){if(!on)return;const c=ac();if(!c)return;for(let i=0;i<Math.min(n,3);i++){const t=c.currentTime+i*.11;for(const[f,v]of[[2093,.12],[3136,.07]]){const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.36)}}},
   alarm(){if(!on)return;const c=ac();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(380,t+.25);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.31)},
   chime(){if(!on)return;const c=ac();if(!c)return;[523,659,784].forEach((f,i)=>{const t=c.currentTime+i*.09,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.61)})},
-  toggle(){on=!on;try{localStorage.setItem('hl-snd',on?'1':'0')}catch(e){}S.label();if(on)S.select()},
-  label(){const b=document.getElementById('sndB');if(b){b.classList.toggle('off',!on);b.setAttribute('aria-label',on?'Sound on':'Sound off')}}};
+  toggle(){S.settings()},
+  label(){document.querySelectorAll('#sndB,#sndH').forEach(b=>{b.classList.toggle('off',!on&&!mus);b.setAttribute('aria-label','Sound settings')})}};
  return S})();
 setTimeout(()=>SFX.label(),0);
-function mini(c,t){document.querySelectorAll('.mini-flash').forEach(e=>e.remove());const ab=(window.CTXT||{})[c.id]||'';const el=document.createElement('div');el.className='mini-flash'+(ab?' wide':'');el.innerHTML=`<img src="${img(c.id)}" alt=""><span><b>${esc(t)}</b>${ab?`<i>${esc(ab)}</i>`:''}</span>`;el.onclick=()=>el.remove();document.body.appendChild(el);const keep=ab?Math.min(9000,3500+ab.length*25):2600;setTimeout(()=>el.remove(),keep);const sp=(typeof HL_SPEED!=='undefined'?HL_SPEED:0.6);return new Promise(r=>setTimeout(r,ab?Math.max(900,1800*sp/0.6):700))}
+function mini(c,t){try{SFX.toss()}catch(e){}document.querySelectorAll('.mini-flash').forEach(e=>e.remove());const ab=(window.CTXT||{})[c.id]||'';const el=document.createElement('div');el.className='mini-flash'+(ab?' wide':'');el.innerHTML=`<img src="${img(c.id)}" alt=""><span><b>${esc(t)}</b>${ab?`<i>${esc(ab)}</i>`:''}</span>`;el.onclick=()=>el.remove();document.body.appendChild(el);const keep=ab?Math.min(9000,3500+ab.length*25):2600;setTimeout(()=>el.remove(),keep);const sp=(typeof HL_SPEED!=='undefined'?HL_SPEED:0.6);return new Promise(r=>setTimeout(r,ab?Math.max(900,1800*sp/0.6):700))}
 function sheet(html,bind){return new Promise(res=>{$('#sheet').innerHTML=html;$('#sheet').querySelectorAll('.opt,.grid button,.bigcard').forEach((el,i)=>el.style.setProperty('--i',i));$('#modal').classList.add('on');$('#sheet').scrollTop=0;mres=v=>{$('#modal').classList.remove('on');mres=null;res(v)};bind&&bind(mres)})}
 function cardBack(c){const F=(window.FLAV||{})[c.id]||'';const bl=c.bl==='Any'?'Unsworn':c.bl==='Order'?'Onyx Order':c.bl;const BC={Nyra:'var(--nyra)',Obsidian:'var(--obsidian)',Velo:'var(--velo)',Concord:'var(--concord)'}[c.bl]||'#d9b25f';
  const ex=[];try{const pre=c.id.split('-').slice(0,2).join('-');(typeof BONDS!=='undefined'?BONDS:[]).forEach(([a,b,n])=>{if(c.id.startsWith(a))ex.push(`<b>Bond · ${esc(n)}</b> with ${esc(bondName(b).split(',')[0])}`);else if(c.id.startsWith(b))ex.push(`<b>Bond · ${esc(n)}</b> with ${esc(bondName(a).split(',')[0])}`)});
@@ -789,7 +811,7 @@ function cardBack(c){const F=(window.FLAV||{})[c.id]||'';const bl=c.bl==='Any'?'
 const cardImg=c=>c?`<div class="flip bigcard" data-flip="1"><div class="fi"><img class="front" src="${img(c.id)}" alt="${esc(c.name)}">${cardBack(c)}</div><div class="fliphint">Tap the card to flip it</div></div>`:'';
 document.addEventListener('click',e=>{const f=e.target.closest('.flip');if(!f)return;e.stopPropagation();f.classList.toggle('on');try{SFX.select()}catch(_){}} ,true);
 function optsHtml(opts){return `<div class="opts">${opts.map((o,i)=>`<button class="opt${o.no?' no':''}" data-i="${i}">${o.c?`<img src="${img(o.c.id)}" alt="">`:''}<span>${esc(o.l)}${o.sub?`<br><small style="color:var(--muted)">${esc(o.sub)}</small>`:''}</span></button>`).join('')}</div>`}
-function pickFx(el,cb){const sh=el&&el.closest('.sheet');if(!sh||sh.classList.contains('picking'))return;sh.classList.add('picking');el.classList.add('chosen');try{SFX.flip()}catch(e){}setTimeout(()=>{sh.classList.remove('picking');cb()},850)}
+function pickFx(el,cb){const sh=el&&el.closest('.sheet');if(!sh||sh.classList.contains('picking'))return;sh.classList.add('picking');el.classList.add('chosen');try{SFX.toss()}catch(e){}setTimeout(()=>{sh.classList.remove('picking');cb()},850)}
 function bindOpts(done,opts){$('#sheet').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];if(!o.no)pickFx(b,()=>done(o.v))})}
 let busy=false,turnRes=null,me=null,MYSEAT=0;var NET=window.NET||{};
 UI={
@@ -853,12 +875,12 @@ function plHit(big){const c=PL.ac;if(!c||!PL.m)return;const t=c.currentTime;cons
 function plSwell(){const c=PL.ac;if(!c||!PL.lp)return;PL.lp.frequency.cancelScheduledValues(c.currentTime);PL.lp.frequency.linearRampToValueAtTime(2200,c.currentTime+5);
  [220,277.2,329.6,440].forEach((f,i)=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;const g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.07,c.currentTime+3+i*.4);o.connect(g).connect(PL.m);o.start();PL.nodes.push(o)})}
 function plStop(){try{const v=$('#plVid');v.pause();setTimeout(()=>{v.style.display='none'},1250)}catch(e){}PL.timers.forEach(clearTimeout);PL.timers=[];const c=PL.ac;if(c&&PL.m){PL.m.gain.cancelScheduledValues(c.currentTime);PL.m.gain.setValueAtTime(PL.m.gain.value,c.currentTime);PL.m.gain.linearRampToValueAtTime(0,c.currentTime+1.2);setTimeout(()=>{try{PL.nodes.forEach(n=>n.stop());c.close()}catch(e){}PL.nodes=[];PL.ac=null},1400)}
- const el=$('#prologue');el.style.transition='opacity 1.2s';el.style.opacity=0;setTimeout(()=>{el.classList.remove('on');el.style.opacity=1},1250);try{localStorage.setItem('hl-prologue2','1')}catch(e){}if(window.__plAfter){const f=window.__plAfter;window.__plAfter=null;setTimeout(f,1300)}}
+ const el=$('#prologue');el.style.transition='opacity 1.2s';el.style.opacity=0;setTimeout(()=>{el.classList.remove('on');el.style.opacity=1;try{SFX.musicKick()}catch(e){}},1250);try{localStorage.setItem('hl-prologue2','1')}catch(e){}if(window.__plAfter){const f=window.__plAfter;window.__plAfter=null;setTimeout(f,1300)}}
 function plRun(){$('#plStart').style.display='none';const v=$('#plVid');v.style.display='block';v.currentTime=0;v.muted=false;
  v.onended=()=>setTimeout(plStop,600);const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{v.muted=true;v.play().catch(()=>{})})}
-function playPrologue(){const el=$('#prologue');el.classList.add('on');el.style.opacity=1;$('#plStart').style.display='';$('#plTitle').classList.remove('show');$('#plTxt').classList.remove('show');['#plA','#plB'].forEach(s=>$(s).classList.remove('show'));
+function playPrologue(){try{SFX.pauseMusic()}catch(e){}const el=$('#prologue');el.classList.add('on');el.style.opacity=1;$('#plStart').style.display='';$('#plTitle').classList.remove('show');$('#plTxt').classList.remove('show');['#plA','#plB'].forEach(s=>$(s).classList.remove('show'));
  $('#plGo').onclick=plRun;$('#plNo').onclick=plStop;$('#plSkip').onclick=plStop}
-setTimeout(()=>{let seen=false;try{seen=localStorage.getItem('hl-prologue2')==='1'}catch(e){}if(!seen&&!location.search.includes('shim'))playPrologue()},0);
+setTimeout(()=>{if(!location.search.includes('shim')){window.__plShown=1;playPrologue()}},0);
 
 /* ---------- pro training (private) ---------- */
 const PRO=[
@@ -1116,7 +1138,25 @@ function openStats(){const p=prog(),l=lvlOf(p.xp),g=p.games||0,wr=g?Math.round(p
  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${tile(g,'Games')}${tile(p.wins||0,'Wins')}${tile(wr+'%','Win rate')}${tile(p.best||0,'Best Legacy')}${tile(avg,'Avg Legacy')}${tile(p.bestStreak||0,'Best streak')}${tile(p.streak||0,'Current streak')}${tile(p.raids||0,'Times Raided')}${tile(Object.keys(p.by||{}).length,'Bloodlines won with')}</div>
  <div class="dh">By Bloodline</div>${BLS.map(b=>{const gg=(p.gb||{})[b]||0,ww=(p.by||{})[b]||0;return `<div class="rank" style="--c:${BL[b]}"><span class="who">${b}<br><small style="color:var(--muted);font-weight:400">${gg} game${gg===1?'':'s'} · ${ww} win${ww===1?'':'s'}</small></span><span class="pts">${gg?Math.round(ww/gg*100):0}%</span></div>`}).join('')}
  <div class="dh">Recent games</div>${(p.recent||[]).length?(p.recent||[]).map(r=>`<div class="rank" style="--c:${BL[r.bl]}"><span class="n">${r.place}</span><span class="who">${r.won?'Won':'Place '+r.place+' of '+r.n} · ${r.bl}<br><small style="color:var(--muted);font-weight:400">${MN[r.mode]||r.mode} · ${new Date(r.d).toLocaleDateString()}${r.ag?' · Agenda: '+esc(r.ag)+(r.agOk?' ✓':''):''}</small></span><span class="pts">${r.leg}</span></div>`).join(''):'<p class="big">Play a game and it shows up here.</p>'}
- <div class="btns" style="margin-top:16px"><button class="btn ghost" onclick="openProfile()">Card backs</button></div>`;go('statScr')}
+ <div class="btns" style="margin-top:16px"><button class="btn ghost" onclick="openProfile()">Card backs</button></div>
+ <div class="dh">Save your progress</div><p class="big" style="margin:0 0 10px">Your progress lives on this device. Get a save code to keep it safe or move it to another phone or computer.</p><div class="btns"><button class="btn ghost" onclick="saveImport()">Load a save code</button><button class="btn pri" onclick="saveExport()">Get my save code</button></div>`;go('statScr')}
+/* ---------- save code ---------- */
+const SAVE_SKIP=['hl-snd'];
+async function _z(str,inv){if(typeof CompressionStream==='undefined')return null;const s=new Blob([str]).stream().pipeThrough(inv?new DecompressionStream('deflate-raw'):new CompressionStream('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer())}
+const _b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const _unb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function saveMake(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('hl-')&&!SAVE_SKIP.includes(k))o[k]=localStorage.getItem(k)}
+ const j=JSON.stringify(o);const z=await _z(j);return z?'HL1'+_b64(z):'HL0'+_b64(new TextEncoder().encode(j))}
+async function saveRead(code){code=String(code||'').replace(/\s+/g,'');if(!/^HL[01]/.test(code))throw new Error('bad');const raw=_unb64(code.slice(3));
+ const j=code[2]==='1'?new TextDecoder().decode(await _z(raw,true)):new TextDecoder().decode(raw);const o=JSON.parse(j);if(!o||typeof o!=='object')throw new Error('bad');return o}
+async function saveExport(){let code='';try{code=await saveMake()}catch(e){code=''}
+ await sheet(`<h3>Your save code</h3><p class="big" style="margin:0 0 10px">This code holds your level, stats, card backs, decks and where you are in the books. Copy it and keep it somewhere safe, like your Notes app. On another phone or computer, tap <b>Load a save code</b> and paste it in.</p><textarea id="svC" readonly style="width:100%;height:110px;background:#0e0d10;color:#f3e6c4;border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.4 monospace;word-break:break-all">${esc(code)}</textarea><div class="btns"><button class="btn ghost" id="svX">Close</button><button class="btn pri" id="svCopy">Copy code</button></div>`,d=>{
+  $('#svX').onclick=()=>d();$('#svCopy').onclick=async()=>{try{await navigator.clipboard.writeText(code);$('#svCopy').textContent='Copied'}catch(e){const t=$('#svC');t.select();document.execCommand&&document.execCommand('copy');$('#svCopy').textContent='Copied'}}})}
+async function saveImport(){await sheet(`<h3>Load a save code</h3><p class="big" style="margin:0 0 10px">Paste the code from your other device. This replaces the progress on this device.</p><textarea id="svI" placeholder="HL1..." style="width:100%;height:110px;background:#0e0d10;color:#f3e6c4;border:1px solid var(--line);border-radius:8px;padding:10px;font:12px/1.4 monospace;word-break:break-all"></textarea><p id="svMsg" style="color:#e07a6a;min-height:18px;margin:6px 0 0"></p><div class="btns"><button class="btn ghost" id="svX">Cancel</button><button class="btn pri" id="svGo">Load</button></div>`,d=>{
+  $('#svX').onclick=()=>d();$('#svGo').onclick=async()=>{let o;try{o=await saveRead($('#svI').value)}catch(e){$('#svMsg').textContent="That code didn't work. Make sure you copied the whole thing.";return}
+   Object.keys(localStorage).filter(k=>k.startsWith('hl-')&&!SAVE_SKIP.includes(k)).forEach(k=>localStorage.removeItem(k));Object.entries(o).forEach(([k,v])=>{if(k.startsWith('hl-'))localStorage.setItem(k,v)});
+   d();location.reload()}})}
+
 
 
 /* ---------- library ---------- */
@@ -1358,5 +1398,6 @@ function loreShow(i){const b=LORE_B<0?0:LORE_B;const B=window[LORE_LIB[b].v];if(
 </script>
 <script src="net.js"></script>
 <script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script>document.addEventListener('pointerdown',e=>{SFX.musicKick();if(e.target.closest('button,.opt,.bigcard'))SFX.tap()},true);</script>
 </body>
 </html>
