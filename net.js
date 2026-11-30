@@ -33,7 +33,7 @@ $('#olCreate').onclick=async()=>{if(!needName())return;code=Array.from({length:4
 $('#olJoin').onclick=async()=>{if(!needName())return;code=$('#olCode').value.trim().toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4){$('#olMsg').textContent='Room codes are 4 letters.';return}N.host=false;await enter()};
 async function enter(){$('#olMsg').textContent='Connecting…';const R=await getRoom();
  if(!R){$('#olMsg').textContent="Couldn't connect. Check your internet and try again.";return}
- try{room=await R.join('heirline-'+code.toLowerCase())}catch(e){$('#olMsg').textContent="Couldn't open the room. Try again in a moment.";return}
+ try{room=await R.join('heirline-'+code.toLowerCase())}catch(e){console.error(e);$('#olMsg').textContent=(!window.isSecureContext)?"Online play needs the secure version of the site. Open https://heirline-game.com (with the lock icon) and try again.":"Couldn't open the room. Try again in a moment.";return}
  myBl='';room.onPeers(onPeers,()=>{});await room.presence({nm:myName,role:N.host?'host':'player',bl:null,code});
  $('#lbCode').textContent=code;go('lobbyScr');drawLobby()}
 N.leave=()=>{if(room){room.leave().catch(()=>{});room=null}N.host=N.client=false;started=false;go('home')};
