@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HEIRLINE</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="HEIRLINE">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>@font-face{font-family:'Montserrat';src:url(fonts/Montserrat.ttf) format('truetype');font-weight:100 900;font-style:normal}@font-face{font-family:'Montserrat';src:url(fonts/Montserrat-Italic.ttf) format('truetype');font-weight:100 900;font-style:italic}@font-face{font-family:'Cinzel';src:url(fonts/Cinzel.ttf) format('truetype');font-weight:400 900}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--onyx:#0e0e10;--panel:#17161a;--line:#3a3226;--gold:#c9a54c;--gold2:#e8cf8a;--ivory:#f3ede2;--muted:#a59d8f;--em:#0f5c4a;
+--nyra:#9669eb;--obsidian:#d67c42;--velo:#28cdbe;--concord:#d62c46;--any:#e2b85c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--onyx);color:var(--ivory);font-family:Montserrat,system-ui,sans-serif;font-size:14px}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.cz{font-family:Cinzel,serif;letter-spacing:.04em}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen.on{display:flex}
+.btn{background:linear-gradient(#2a2418,#17140e);border:1px solid var(--gold);color:var(--gold2);border-radius:10px;padding:12px 18px;font-weight:600;letter-spacing:.03em}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:linear-gradient(#d9b75c,#a8862f);color:#17140e;border-color:#f0d58e}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ivory)}
+.btn[disabled]{opacity:.4}
+/* home */
+#home{background:#000 url(bg.jpg) center/cover}
+#home .veil{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:28px 24px 40px;background:linear-gradient(transparent 10%,rgba(14,14,16,.75) 45%,#0e0e10 80%)}
+#home h1{font-family:Cinzel,serif;font-size:46px;margin:0;color:var(--gold2);letter-spacing:.12em;text-shadow:0 2px 20px #000}
+#home .tag{color:var(--muted);text-align:center;max-width:340px;line-height:1.5;margin:0 0 10px}
+#home .btn{width:min(320px,100%)}
+.tile{display:inline-flex;align-items:center;justify-content:center;width:52px;height:72px;border-radius:9px;font:700 28px Cinzel,serif}
+.tile.gold{background:linear-gradient(160deg,#f6dc8e,#c8952f 55%,#8a5f17);color:#1a1206;box-shadow:inset 0 1px 0 #fff6,0 6px 18px -6px #e2b85c}
+.tile.black{background:linear-gradient(160deg,#2b2b30,#0b0b0d);color:#e2b85c;border:1.5px solid #e2b85c;box-shadow:0 6px 18px -8px #000}
+.tile.back{color:transparent}.tile.back.gold::after,.tile.back.black::after{content:'';width:16px;height:16px;border-radius:50%;border:2px solid currentColor;opacity:.55;color:#1a1206}.tile.back.black::after{color:#e2b85c}
+.trow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:6px 0 4px}.trow.small .tile{width:26px;height:36px;border-radius:5px}.trow.small .tile::after{width:8px;height:8px;border-width:1.5px}
+.tbtn{background:none;border:none;padding:0;cursor:pointer;transition:transform .12s}.tbtn:active{transform:scale(.94)}
+.dscore{display:flex;justify-content:space-between;font:600 14px Montserrat,sans-serif;margin:4px 0 8px}.dscore b{font-family:Cinzel,serif;font-size:20px;color:var(--gold2,#f3d37c);margin-left:4px}
+.led{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0 10px}.led .tile{width:64px;height:88px}
+.combo{position:absolute;top:4px;left:50%;transform:translateX(-50%);font:800 9px Montserrat,sans-serif;letter-spacing:.12em;padding:3px 6px;border-radius:5px;background:linear-gradient(160deg,#f6dc8e,#c8952f);color:#1a1206;box-shadow:0 2px 8px #000a;pointer-events:none}
+/* setup */
+.coach{font:600 10px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold,#e2b85c);margin-bottom:4px}
+.page{flex:1;overflow:auto;padding:18px 16px 30px}
+.page h2{font-family:Cinzel,serif;color:var(--gold2);margin:6px 0 14px;font-size:22px}
+.bl-opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}
+.bl-opt.sel{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 18px -6px var(--c)}
+.bl-opt img{width:58px;border-radius:6px}
+.bl-opt b{font-family:Cinzel,serif;color:var(--c);font-size:16px}
+.bl-opt small{display:block;color:var(--muted);margin-top:3px;line-height:1.4}
+.seg{display:flex;gap:8px;margin:6px 0 20px}.seg button{flex:1;padding:12px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}.seg button.sel{border-color:var(--gold);color:var(--gold2)}
+/* top bar */
+.bar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);background:#121114}
+.bar .t{font-family:Cinzel,serif;color:var(--gold2);font-size:15px}
+.bar .ph{flex:1;font-size:12px;color:var(--muted)}
+.bar button{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px}
+/* table */
+#table{flex:1;display:flex;flex-direction:column;min-height:0}
+.rivals{display:flex;gap:6px;padding:8px 6px}
+.rival{flex:1 1 0;min-width:0;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:7px}
+.rival.cur{box-shadow:0 0 0 1px var(--c),0 0 16px -4px var(--c)}
+.rival .nm{display:flex;justify-content:space-between;font-family:Cinzel,serif;color:var(--c);font-size:13px}
+.stats{display:flex;gap:2px 7px;font-size:10.5px;color:var(--muted);margin:3px 0 5px;flex-wrap:wrap}.stats b{color:var(--ivory)}
+.tags{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:4px}.tag2{font-size:9px;font-weight:700;letter-spacing:.05em;padding:2px 5px;border-radius:4px;background:#2a2418;color:var(--gold2)}.tag2.red{background:#4a1520;color:#ffb3bf}
+.row{display:flex;gap:3px;align-items:flex-end;flex-wrap:wrap}
+.mini{position:relative;width:30px;aspect-ratio:440/616;border-radius:3px;overflow:hidden;border:none;padding:0;background:#000;flex:none}
+.mini img,.card img,.th img{width:100%;height:100%;object-fit:cover;display:block}
+.pv{position:absolute;right:1px;bottom:1px;background:rgba(0,0,0,.85);color:var(--gold2);font-weight:700;font-size:10px;border-radius:3px;padding:0 3px;line-height:14px}
+.sep{width:1px;align-self:stretch;background:var(--line);margin:0 2px}
+.mid{flex:1;min-height:54px;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:4px 10px}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:3px 10px 3px 3px;font-size:11px}
+.chip img{width:22px;border-radius:3px}
+.ticker{display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;color:var(--muted);text-align:center;line-height:1.45;max-height:132px;overflow:hidden}
+.ticker div:last-child{color:var(--ivory)}
+.me{border-top:1px solid var(--line);background:linear-gradient(#141317,#0e0e10);padding:8px 10px 6px}
+.mehead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.mehead .nm{font-family:Cinzel,serif;color:var(--c);font-size:15px}
+.meter{display:flex;gap:2px;align-items:center}.meter i{width:7px;height:10px;border-radius:2px;background:#2b2b30}.meter i.on{background:var(--sig)}
+.big{font-size:12px;color:var(--muted)}.big b{color:var(--ivory);font-size:15px}
+.slots{display:flex;gap:6px;align-items:flex-end}
+.card{position:relative;flex:none;width:76px;aspect-ratio:440/616;border-radius:5px;overflow:hidden;border:none;padding:0;background:#1a1a1e}
+.card.empty{border:1px dashed var(--line);background:transparent}
+.card.used{opacity:.75}.card .pv{font-size:13px;line-height:18px;padding:0 5px}
+.card .asc{position:absolute;left:2px;top:2px;background:var(--gold);color:#000;font-size:8px;font-weight:700;padding:1px 3px;border-radius:3px}
+.lbl{font-size:10px;letter-spacing:.08em;color:var(--muted);margin:2px 0 3px;text-transform:uppercase}
+.hand{display:flex;gap:6px;overflow-x:auto;padding:4px 0 2px}
+.hand .card{width:86px}.hand .card.dim{filter:grayscale(.7) brightness(.6)}
+.endbar{display:flex;gap:8px;padding:6px 10px 8px}.endbar .btn{flex:1;padding:11px}
+.hint{font-size:11px;color:var(--muted);text-align:center;padding:0 10px}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(5,5,7,.82);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:env(safe-area-inset-top) 0 0}
+#modal.on{display:flex}
+.sheet{width:min(560px,100%);max-height:92vh;overflow:auto;background:#151418;border:1px solid var(--line);border-bottom:none;border-radius:16px 16px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{font-family:Cinzel,serif;color:var(--gold2);margin:0 0 8px;font-size:17px;line-height:1.3}
+.sheet p{color:#d6cfc3;line-height:1.55;margin:6px 0 10px}
+.sheet .bigcard{display:block;width:min(260px,70vw);margin:0 auto 12px;border-radius:10px;box-shadow:0 10px 40px -10px #000}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.opt img{width:40px;border-radius:4px}
+.opt.no{opacity:.45}
+.btns{display:flex;gap:8px;margin-top:12px}.btns .btn{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.grid button{padding:0;border:none;background:none;border-radius:6px;overflow:hidden}.grid img{width:100%;display:block}
+.chain{background:#0f0e11;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:12px;color:var(--muted)}
+.chain div{padding:2px 0}.chain b{color:var(--ivory)}
+.stepper{display:flex;align-items:center;justify-content:center;gap:18px;margin:10px 0}
+.stepper button{width:52px;height:52px;border-radius:50%;background:var(--panel);border:1px solid var(--gold);font-size:24px;color:var(--gold2)}
+.stepper b{font-family:Cinzel,serif;font-size:40px;min-width:50px;text-align:center;color:var(--gold2)}
+input.search{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0f0e11;color:var(--ivory);font:inherit;margin-bottom:10px}
+
+/* turn phases */
+.endbar .phases{display:flex;justify-content:center;gap:6px;align-items:center;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#8a8170;margin-bottom:4px}
+.endbar .phases span.on{color:#e2b85c;font-weight:700}.endbar .phases i{font-style:normal;color:#5a5244}
+.endbar .left{text-align:center;font-size:12px;color:#cfc6b2;margin-bottom:6px}
+.endbar .eb{display:flex;gap:8px;justify-content:center}
+/* show, don't explain */
+.card.can{box-shadow:0 0 0 2px #e2b85c,0 0 14px rgba(226,184,92,.7);animation:canpulse 1.6s ease-in-out infinite}
+.card.can.atk{box-shadow:0 0 0 2px #e05a4f,0 0 14px rgba(224,90,79,.75);animation:atkpulse 1.6s ease-in-out infinite}
+@keyframes canpulse{50%{box-shadow:0 0 0 2px #e2b85c,0 0 4px rgba(226,184,92,.3)}}
+@keyframes atkpulse{50%{box-shadow:0 0 0 2px #e05a4f,0 0 4px rgba(224,90,79,.3)}}
+.card.dim{filter:grayscale(.6) brightness(.6)}
+#hint b{color:#e2b85c}
+#endT.done{animation:canpulse 1.4s ease-in-out infinite;box-shadow:0 0 0 2px #e2b85c}
+/* card motion */
+#flash.on img{animation:flip .55s cubic-bezier(.2,.9,.3,1.25) both}
+#flash.on div{animation:rise .5s .2s ease both}
+@keyframes flip{0%{transform:perspective(900px) rotateY(95deg) scale(.7);filter:brightness(2.2)}60%{transform:perspective(900px) rotateY(-8deg) scale(1.04);filter:brightness(1.2)}100%{transform:none;filter:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#modal.on .sheet{animation:sheetup .28s cubic-bezier(.2,.9,.3,1) both}
+@keyframes sheetup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet .bigcard{animation:pop .4s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes pop{from{transform:scale(.8) rotate(-3deg);opacity:0}to{transform:none;opacity:1}}
+.card.deal{animation:deal .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes deal{from{transform:translate(60px,-80px) rotate(18deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.card.drop,.mini.drop{animation:drop .45s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes drop{0%{transform:translateY(-50px) scale(1.3);opacity:0}70%{transform:translateY(3px) scale(.97);opacity:1}100%{transform:none}}
+.hand .card:active{transform:translateY(-6px) scale(1.04);transition:transform .1s}
+/* flash */
+#flash{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:rgba(5,5,7,.82);z-index:30;cursor:pointer}
+#flash.on{display:flex;animation:flin .25s ease}@keyframes flin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+#flash small{color:var(--muted);font:12px Montserrat,sans-serif;transition:opacity .3s}#flash.wait small{opacity:0}
+#flash img{width:min(300px,78vw);border-radius:10px;box-shadow:0 0 60px -10px var(--gold)}
+#flash div{font-family:Cinzel,serif;color:var(--gold2);font-size:18px;text-shadow:0 2px 10px #000}
+@keyframes fl{0%{opacity:0;transform:scale(.92)}12%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+/* rules & library */
+.lib-h{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;margin:18px 0 2px;padding:0 2px 6px;border-bottom:2px solid var(--c)}.lib-h:first-child{margin-top:4px}.lib-h span{font-family:Cinzel,serif;font-size:19px;letter-spacing:.06em;color:var(--c)}.lib-h small{color:var(--muted);font-size:12px}.lib-sub{grid-column:1/-1;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin:8px 2px 0}.lib-sub small{color:var(--muted);letter-spacing:0;margin-left:4px}
+.rules{line-height:1.6;color:#ddd6ca}
+.rules h3{font-family:Cinzel,serif;color:var(--gold2);margin:26px 0 6px;font-size:18px;scroll-margin-top:10px}
+.rules h4{color:var(--ivory);margin:14px 0 4px;font-size:14px}
+.rules p{margin:6px 0}.rules ul,.rules ol{padding-left:20px;margin:6px 0}.rules li{margin:3px 0}
+.rules b{color:var(--ivory)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.toc a{font-size:12px;color:var(--gold2);border:1px solid var(--line);border-radius:14px;padding:4px 10px;text-decoration:none}
+table.t{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}table.t td,table.t th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}table.t th{color:var(--gold2);font-weight:600}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px}.filters button{flex:none;padding:7px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);font-size:12px}.filters button.sel{border-color:var(--gold);color:var(--gold2)}
+.over h2{text-align:center}.rank{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px;margin-bottom:8px}
+.rank .n{font-family:Cinzel,serif;font-size:22px;color:var(--gold2);width:24px}.rank .who{flex:1;font-weight:600}.rank .pts{font-family:Cinzel,serif;font-size:20px}
+.logp small{display:block;color:#9a917f;font-size:11px;margin-top:2px}.logp div{padding:5px 0;border-bottom:1px solid #222;font-size:12px;color:#cfc8bb}.logp .rd{color:var(--gold2);font-family:Cinzel,serif;border:none;padding-top:12px}
+#table .rival.ghost{opacity:.45}
+#table.duo .rival{padding:10px 12px}#table.duo .rival .nm{font-size:15px}#table.duo .rival .stats{font-size:12px}#table.duo .rival .mini{width:54px}#table.duo .rival .row{gap:6px;min-height:76px}
+@media(min-width:720px){.card{width:96px}.hand .card{width:104px}.mini{width:46px}.rivals{gap:8px;padding:8px}}
+
+/* rulebook scroll */
+#rulesScr{background:radial-gradient(ellipse at center,#1d1710 0%,#0b0907 75%)}
+#rulesBody.rules{position:relative;max-width:640px;margin:14px auto 22px;padding:0 30px 10px;color:#3a2a17;font-family:'IM Fell English',Georgia,serif;font-size:16px;line-height:1.65;
+ background:
+  radial-gradient(ellipse at 50% 50%,rgba(255,248,225,.55) 0%,rgba(255,248,225,0) 65%),
+  radial-gradient(ellipse at 0% 50%,rgba(120,80,30,.35) 0%,rgba(120,80,30,0) 18%),
+  radial-gradient(ellipse at 100% 50%,rgba(120,80,30,.35) 0%,rgba(120,80,30,0) 18%),
+  repeating-linear-gradient(0deg,rgba(110,75,30,.04) 0 2px,rgba(0,0,0,0) 2px 5px),
+  #e8d5a6;
+ box-shadow:inset 0 0 60px rgba(110,70,25,.45),0 0 30px rgba(0,0,0,.6);border-left:2px solid #c9ad74;border-right:2px solid #c9ad74}
+#rulesBody.rules::before,#rulesBody.rules::after{content:"";display:block;position:sticky;z-index:2;height:30px;margin:0 -44px;border-radius:15px;
+ background:linear-gradient(180deg,#7a5228 0%,#d9b77a 22%,#f3dfa8 40%,#b58a4c 62%,#5e3c1a 100%);box-shadow:0 4px 10px rgba(0,0,0,.55)}
+#rulesBody.rules::before{top:0;margin-bottom:14px}
+#rulesBody.rules::after{bottom:0;margin-top:18px}
+#rulesBody.rules h3{font-family:Cinzel,serif;color:#6e1f1a;font-size:19px;text-align:center;letter-spacing:1px;margin:28px 0 8px;padding-bottom:6px;border-bottom:1px solid rgba(110,31,26,.35)}
+#rulesBody.rules h3::before,#rulesBody.rules h3::after{content:"\2726";color:#9a6a2a;font-size:12px;margin:0 8px;vertical-align:middle}
+#rulesBody.rules h4{color:#4a2c10}
+#rulesBody.rules b{color:#2a1a08}
+#rulesBody.rules a{color:#6e1f1a}
+#rulesBody .toc a{color:#5a3612;border-color:rgba(90,54,18,.45);background:rgba(255,245,215,.35)}
+#rulesBody table.t td,#rulesBody table.t th{border-bottom:1px solid rgba(90,54,18,.3);color:#3a2a17}
+#rulesBody table.t th{color:#6e1f1a}
+#rulesBody p:first-of-type::first-letter{font-family:Cinzel,serif;font-size:2.6em;float:left;line-height:.9;margin:4px 6px 0 0;color:#6e1f1a}
+
+/* prologue */
+#prologue{position:fixed;inset:0;z-index:9999;background:#000;display:none;overflow:hidden;color:#f3ead6}
+#prologue.on{display:block}
+#prologue .pl-img{position:absolute;inset:-6%;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease}
+#prologue .pl-img.show{opacity:1}
+#prologue .pl-vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 35%,rgba(0,0,0,.85) 100%),linear-gradient(180deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,rgba(0,0,0,.92) 100%);pointer-events:none}
+#prologue .pl-bar{position:absolute;left:0;right:0;height:7%;background:#000;z-index:3}#prologue .pl-bar.t{top:0}#prologue .pl-bar.b{bottom:0}
+#prologue .pl-txt{position:absolute;left:8%;right:8%;bottom:13%;z-index:4;font-family:'IM Fell English',Georgia,serif;font-size:clamp(19px,5vw,30px);line-height:1.45;text-align:center;text-shadow:0 2px 12px #000,0 0 4px #000;opacity:0;transform:translateY(10px);transition:opacity 1s ease,transform 1s ease}
+#prologue .pl-txt.show{opacity:1;transform:none}
+#prologue .pl-title{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 2s ease;pointer-events:none}
+#prologue .pl-title.show{opacity:1}
+#prologue .pl-title h1{font-family:Cinzel,serif;font-size:clamp(44px,13vw,96px);letter-spacing:.12em;margin:0;background:linear-gradient(180deg,#fff3c4,#e2b85c 55%,#8a6420);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(226,184,92,.45))}
+#prologue .pl-title p{font-family:'IM Fell English',Georgia,serif;font-style:italic;font-size:clamp(16px,4.4vw,24px);color:#e8dcc0;margin:14px 20px 0;text-align:center}
+#prologue .pl-skip{position:absolute;top:calc(7% + 10px);right:12px;z-index:6;background:rgba(0,0,0,.5);color:#e2b85c;border:1px solid rgba(226,184,92,.5);border-radius:16px;padding:6px 14px;font-size:13px}
+#prologue .pl-start{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000}
+#prologue .pl-start h2{font-family:Cinzel,serif;color:#e2b85c;letter-spacing:.2em;margin:0;font-size:22px}
+#prologue .pl-start p{color:#bdb39c;margin:0;font-size:14px}
+
+#loreScr .page{max-width:640px;margin:0 auto;padding:18px 20px 90px}
+.bk-cover{text-align:center;padding:48px 10px 30px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 0%,#2a2215,#121014 70%);box-shadow:inset 0 0 60px #000}
+.bk-cover .orn{color:var(--gold);letter-spacing:.5em;font-size:12px}
+.bk-cover h2{font-family:Cinzel,serif;color:var(--gold2);font-size:30px;margin:14px 0 6px;letter-spacing:.06em}
+.bk-cover p{font-family:'IM Fell English',Georgia,serif;font-style:italic;color:#cfc4ad;font-size:17px;margin:0 0 26px}
+.bk-toc{list-style:none;padding:0;margin:22px 0 0;text-align:left}
+.bk-toc li{border-top:1px solid #2c261d}
+.bk-toc button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:baseline;width:100%;padding:12px 4px;box-sizing:border-box}
+.bk-toc small{color:var(--muted);font-size:11px;min-width:92px;text-transform:uppercase;letter-spacing:.12em}
+.bk-toc span{font-family:Cinzel,serif;color:var(--ivory);font-size:15px}
+.bk-ch .kick{text-align:center;color:var(--gold);font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin-top:10px}
+.bk-ch h2{text-align:center;font-family:Cinzel,serif;color:var(--gold2);font-size:26px;margin:8px 0 6px}
+.bk-ch .rule{text-align:center;color:var(--gold);margin-bottom:22px;letter-spacing:.4em}
+.bk-ch p{font-family:'IM Fell English',Georgia,serif;font-size:19px;line-height:1.62;color:#ece4d3;margin:0 0 16px;text-indent:1.4em}
+.bk-ch p.first{text-indent:0}
+.bk-ch p.first::first-letter{font-family:Cinzel,serif;font-size:1.7em;color:var(--gold2)}
+.bk-nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;align-items:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#0e0e10 35%)}
+.bk-nav button{flex:0 1 160px}
+.bk-nav .pg{color:var(--muted);font-size:12px;min-width:56px;text-align:center}
+
+/* ===== HEIRLINE skin v2: onyx and gold deco ===== */
+:root{--gold:#d7b25a;--gold2:#f1d993;--goldD:#8a6420;--line:#3b3222;--panel:#141217;--glass:rgba(20,18,24,.78)}
+body{background:#0a090c}
+.screen{background:
+ radial-gradient(120% 70% at 50% -10%,rgba(215,178,90,.10),transparent 60%),
+ radial-gradient(90% 60% at 50% 120%,rgba(120,60,160,.10),transparent 60%),
+ repeating-linear-gradient(135deg,rgba(215,178,90,.025) 0 1px,transparent 1px 22px),
+ #0a090c}
+/* buttons: cut-corner deco plates */
+.btn{position:relative;overflow:hidden;font-family:Cinzel,serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;
+ border:none;border-radius:0;padding:14px 20px;color:var(--gold2);
+ background:linear-gradient(180deg,#26201a,#120f0b);
+ clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+ box-shadow:inset 0 0 0 1px rgba(215,178,90,.65),inset 0 0 0 4px #120f0b,inset 0 0 0 5px rgba(215,178,90,.22);
+ transition:transform .15s ease,filter .15s ease}
+.btn:hover{filter:brightness(1.15)}
+.btn:active{transform:scale(.97)}
+.btn.pri{color:#1a1206;background:linear-gradient(180deg,#f8e3a0 0%,#d9b15a 45%,#a77a26 100%);
+ box-shadow:inset 0 0 0 1px #fff3c4,inset 0 0 0 4px rgba(120,80,20,.35),inset 0 -3px 0 4px rgba(90,60,10,.25)}
+.btn.pri::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.btn.ghost{background:transparent;color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(215,178,90,.35)}
+.btn small{text-transform:none;letter-spacing:0;font-family:Montserrat,sans-serif}
+/* home */
+#home{background:#000 url(bg.jpg) center/cover}
+#home .veil{justify-content:center;gap:14px;background:
+ radial-gradient(80% 50% at 50% 30%,rgba(10,9,12,.15),rgba(10,9,12,.85) 70%),
+ linear-gradient(rgba(10,9,12,.3),#0a090c 85%)}
+#home .crest{width:84px;height:84px;filter:drop-shadow(0 0 18px rgba(215,178,90,.45));animation:crest 6s ease-in-out infinite}
+#home .crest svg{width:100%;height:100%}
+@keyframes crest{50%{transform:translateY(-4px) rotate(45deg) rotate(-45deg);filter:drop-shadow(0 0 26px rgba(215,178,90,.7))}}
+#home h1{font-size:50px;letter-spacing:.2em;margin:0 0 0 .2em;background:linear-gradient(180deg,#fff2c4,#e2bd63 50%,#9c6f22);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 18px rgba(0,0,0,.9))}
+#home .deco{display:flex;align-items:center;gap:12px;width:min(320px,90%);color:var(--gold);font:700 10px Montserrat,sans-serif;letter-spacing:.35em}
+#home .deco i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+#home .deco i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+#home .tag{font-size:13px;max-width:320px;margin:0 0 6px}
+#home .btn.big{width:min(340px,100%);padding:18px;font-size:17px;letter-spacing:.3em}
+#home .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(340px,100%)}
+.mode{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 14px 12px;text-align:left;border:none;
+ background:linear-gradient(160deg,rgba(38,32,24,.92),rgba(16,14,12,.92));
+ clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+ box-shadow:inset 0 0 0 1px rgba(215,178,90,.4);transition:transform .15s,box-shadow .2s}
+.mode::before{content:'';position:absolute;left:14px;top:0;width:26px;height:2px;background:var(--gold)}
+.mode b{font-family:Cinzel,serif;color:var(--gold2);font-size:14px;letter-spacing:.06em}
+.mode small{color:var(--muted);font-size:11px}
+.mode:hover{box-shadow:inset 0 0 0 1px var(--gold),0 0 22px -8px var(--gold)}
+.mode:active{transform:scale(.97)}
+#home .links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;margin-top:6px;width:min(340px,100%)}
+#home .links button{background:none;border:none;color:var(--muted);font-size:12px;padding:6px 10px;letter-spacing:.04em}
+#home .links button+button{border-left:1px solid var(--line)}
+#home .links button:hover{color:var(--gold2)}
+/* bars */
+.bar{background:linear-gradient(180deg,#16131a,#0f0d11);border-bottom:none;box-shadow:0 1px 0 rgba(215,178,90,.35),0 6px 20px -10px #000;position:relative;z-index:2}
+.bar button:not(.ib){border:none;font-family:Cinzel,serif;color:var(--gold2);letter-spacing:.08em;padding:6px 10px;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);background:rgba(215,178,90,.08);box-shadow:inset 0 0 0 1px rgba(215,178,90,.35)}
+.gbar{gap:6px;padding:8px 10px}
+.gbar .gt{flex:1;display:flex;flex-direction:column;min-width:0}
+.gbar .t{font-size:16px;letter-spacing:.22em}
+.gbar .ph{font:600 10px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:38px;height:38px;flex:none;border:none;padding:8px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#2a2319,#100d0a);box-shadow:inset 0 0 0 1px rgba(215,178,90,.5),0 2px 8px #0008;transition:transform .15s,box-shadow .2s}
+.ib:hover{box-shadow:inset 0 0 0 1px var(--gold2),0 0 14px -2px rgba(215,178,90,.6)}
+.ib:active{transform:scale(.92)}
+.ib svg{width:100%;height:100%;fill:none;stroke:var(--gold2);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ib .x{display:none}.ib.off .w{display:none}.ib.off .x{display:inline}.ib.off svg{stroke:var(--muted)}
+/* rivals */
+.rival{position:relative;border:none;border-radius:0;background:linear-gradient(165deg,rgba(30,26,34,.95),rgba(14,12,16,.95));
+ clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% 100%,0 100%,0 10px);
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent),inset 0 3px 0 var(--c)}
+.rival.cur{box-shadow:inset 0 0 0 1px var(--c),inset 0 3px 0 var(--c),inset 0 0 30px -10px var(--c);animation:curglow 2s ease-in-out infinite}
+@keyframes curglow{50%{box-shadow:inset 0 0 0 1px var(--c),inset 0 3px 0 var(--c),inset 0 0 44px -8px var(--c)}}
+.rival .nm{font-size:14px;letter-spacing:.06em}
+.rival .nm span:last-child{font-size:16px;color:var(--gold2)}
+.mini{border-radius:3px;box-shadow:0 0 0 1px rgba(215,178,90,.4),0 3px 8px #000a}
+/* middle */
+.chip{border:none;border-radius:0;background:rgba(215,178,90,.07);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:inset 0 0 0 1px rgba(215,178,90,.4);font-family:Cinzel,serif;color:var(--gold2);letter-spacing:.04em}
+.ticker{font-size:12px}
+.ticker div{animation:tickin .35s ease both}
+@keyframes tickin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ticker div:last-child{color:var(--gold2);font-weight:600}
+/* my side */
+.me{position:relative;border-top:none;background:linear-gradient(180deg,rgba(24,20,28,.96),#0a090c)}
+.me::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 20%,var(--gold2) 50%,var(--gold) 80%,transparent)}
+.me::after{content:'';position:absolute;left:50%;top:-5px;width:10px;height:10px;background:var(--gold2);transform:translateX(-50%) rotate(45deg);box-shadow:0 0 10px var(--gold)}
+.mehead .nm{font-size:17px;letter-spacing:.08em}
+.mehead .big b{color:var(--gold2);font-family:Cinzel,serif;font-size:16px}
+.meter i{width:8px;height:12px;border-radius:1px;transform:skewX(-12deg)}
+.card{border-radius:6px;box-shadow:0 0 0 1px rgba(215,178,90,.35),0 6px 14px -4px #000}
+.card.empty{box-shadow:none;border:1px dashed rgba(215,178,90,.25);background:repeating-linear-gradient(135deg,rgba(215,178,90,.04) 0 6px,transparent 6px 12px)}
+.lbl{color:var(--gold);letter-spacing:.2em;font-weight:600}
+/* hand: fanned */
+.hand{gap:0;padding:18px 14px 8px;overflow-x:auto;overflow-y:visible;align-items:flex-end}
+.hand .card{width:84px;margin-left:-20px;transform-origin:50% 140%;
+ transform:rotate(calc((var(--i) - (var(--n) - 1)/2) * 1.6deg));
+ transition:transform .2s cubic-bezier(.2,.9,.3,1.2),box-shadow .2s,filter .2s}
+.hand .card:first-child{margin-left:0}
+.hand .card:hover,.hand .card:focus-visible{transform:translateY(-16px) scale(1.08);z-index:5}
+.hand .card:active{transform:translateY(-20px) scale(1.12);transition:transform .08s}
+.hand .card.can{box-shadow:0 0 0 2px var(--gold2),0 0 18px rgba(241,217,147,.7)}
+.hand .card.deal{animation:dealfan .55s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i) * 40ms)}
+@keyframes dealfan{from{transform:translate(120px,-160px) rotate(35deg) scale(.4);opacity:0}to{opacity:1}}
+.hand .card.picked{animation:pickup .32s ease-out forwards}
+@keyframes pickup{to{transform:translateY(-60px) scale(1.25);box-shadow:0 0 0 2px var(--gold2),0 0 40px var(--gold2);opacity:.2}}
+.card.drop,.mini.drop{animation:land .6s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes land{0%{transform:translateY(-90px) scale(1.5) rotate(-6deg);opacity:0;filter:brightness(2)}60%{transform:translateY(4px) scale(.96);opacity:1;filter:brightness(1.4)}100%{transform:none;filter:none}}
+.card.drop::after{content:'';position:absolute;inset:-6px;border-radius:10px;box-shadow:0 0 0 2px var(--gold2),0 0 30px var(--gold2);animation:ring .7s .25s ease-out both;pointer-events:none}
+@keyframes ring{from{opacity:1;transform:scale(.9)}to{opacity:0;transform:scale(1.25)}}
+/* end bar */
+.endbar{flex-wrap:wrap;justify-content:space-between;padding:6px 12px 10px}
+.endbar .phases{width:100%;margin-bottom:2px}
+.endbar .left{flex:1;text-align:left;margin:0;font-size:12px;line-height:1.4}
+
+.endbar{align-items:center}
+.endbar .phases{gap:4px}
+.endbar .phases span{padding:3px 8px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%);background:rgba(215,178,90,.06)}
+.endbar .phases span.on{background:linear-gradient(180deg,#f1d993,#b88a33);color:#1a1206}
+#endT{flex:none;width:80px;height:80px;padding:0 12px;border-radius:50%;clip-path:none;font-size:12px;letter-spacing:.1em;line-height:1.25;white-space:normal;word-spacing:100px;
+ background:radial-gradient(circle at 40% 30%,#fff1bf,#dcb45c 40%,#9a6d22 85%);
+ box-shadow:inset 0 0 0 2px #fff3c4,inset 0 0 0 6px rgba(120,80,20,.35),inset 0 0 0 7px rgba(255,240,190,.5),0 6px 22px -6px rgba(215,178,90,.8)}
+#endT.done{animation:seal 1.4s ease-in-out infinite}
+@keyframes seal{50%{box-shadow:inset 0 0 0 2px #fff3c4,inset 0 0 0 6px rgba(120,80,20,.35),inset 0 0 0 7px rgba(255,240,190,.5),0 0 34px 2px rgba(241,217,147,.9)}}
+.endbar .eb{align-items:center}
+/* modal: glass sheet with deco top */
+#modal{background:radial-gradient(80% 60% at 50% 100%,rgba(215,178,90,.08),rgba(5,5,7,.86))}
+.sheet{position:relative;background:linear-gradient(180deg,rgba(26,22,30,.97),rgba(12,11,14,.98));border:none;border-radius:0;
+ clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%,0 18px);
+ box-shadow:inset 0 0 0 1px rgba(215,178,90,.45),inset 0 2px 0 rgba(241,217,147,.6);padding-top:22px}
+.sheet::before{content:'';position:absolute;left:50%;top:8px;width:46px;height:3px;border-radius:2px;background:rgba(215,178,90,.5);transform:translateX(-50%)}
+.sheet h3{font-size:18px;letter-spacing:.04em;text-align:center}
+.sheet h3::after{content:'';display:block;width:80px;height:1px;margin:8px auto 4px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+#modal.on .sheet{animation:sheetup .38s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes sheetup{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+/* options: dealt in like cards */
+.opt{position:relative;border:none;border-radius:0;background:linear-gradient(160deg,rgba(40,34,26,.9),rgba(18,16,14,.9));
+ clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);box-shadow:inset 0 0 0 1px rgba(215,178,90,.3);
+ transition:transform .15s,box-shadow .2s}
+.opt:hover{box-shadow:inset 0 0 0 1px var(--gold),inset 4px 0 0 var(--gold)}
+.opt img{border-radius:3px;box-shadow:0 2px 8px #000}
+#modal.on .opt{animation:optin .4s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--i,0) * 45ms + 120ms)}
+@keyframes optin{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+#modal.on .grid button{animation:cardin .55s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(var(--i,0) * 70ms + 120ms)}
+@keyframes cardin{0%{opacity:0;transform:perspective(800px) translateY(50px) rotateY(90deg) scale(.7)}60%{opacity:1;transform:perspective(800px) rotateY(-10deg) scale(1.04)}100%{transform:none}}
+.grid button{border-radius:8px;box-shadow:0 0 0 1px rgba(215,178,90,.35),0 6px 14px -4px #000;transition:transform .18s,box-shadow .2s}
+.grid button:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 0 0 2px var(--gold2),0 10px 26px -6px rgba(215,178,90,.7)}
+/* the pick */
+.sheet.picking .opt:not(.chosen),.sheet.picking .grid button:not(.chosen),.sheet.picking .btns{transition:opacity .3s,transform .3s;opacity:0;transform:scale(.92) translateY(10px)}
+.sheet .chosen{z-index:3;animation:chosen .85s cubic-bezier(.2,.9,.3,1) forwards!important}
+@keyframes chosen{0%{transform:none}25%,70%{transform:scale(1.12);box-shadow:0 0 0 2px var(--gold2),0 0 40px var(--gold2);filter:brightness(1.25);opacity:1}100%{transform:translateY(-40px) scale(1.06);opacity:0;filter:brightness(1.8)}}
+.btns .btn{animation:optin .4s .2s both}
+/* flash: rays behind the card */
+#flash{background:radial-gradient(circle at 50% 45%,rgba(215,178,90,.22),rgba(5,5,7,.9) 60%)}
+#flash::before{content:'';position:absolute;width:140vmax;height:140vmax;left:50%;top:45%;transform:translate(-50%,-50%);
+ background:repeating-conic-gradient(from 0deg,rgba(241,217,147,.08) 0 6deg,transparent 6deg 18deg);animation:rays 18s linear infinite;pointer-events:none}
+@keyframes rays{to{transform:translate(-50%,-50%) rotate(360deg)}}
+#flash img{position:relative;box-shadow:0 0 0 1px var(--gold2),0 0 70px -6px var(--gold)}
+#flash div{position:relative;letter-spacing:.08em}
+/* setup screen tiles */
+.bl-opt{border:none;border-radius:0;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);box-shadow:inset 0 0 0 1px rgba(215,178,90,.25);background:linear-gradient(160deg,rgba(32,28,36,.95),rgba(14,12,16,.95));transition:transform .15s,box-shadow .2s}
+.bl-opt.sel{box-shadow:inset 0 0 0 1px var(--c),inset 4px 0 0 var(--c),0 0 24px -8px var(--c);transform:translateX(4px)}
+.seg button{border:none;border-radius:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:inset 0 0 0 1px rgba(215,178,90,.3);font-family:Cinzel,serif;font-size:16px}
+.seg button.sel{background:linear-gradient(180deg,#f1d993,#b88a33);color:#1a1206}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+
+.chip.tw{gap:6px;padding-left:8px;color:var(--muted)}
+.chip.tw svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.chip.tw.near{color:#f0b35a;box-shadow:inset 0 0 0 1px #f0b35a}
+.chip.tw.on{color:#fff;background:linear-gradient(180deg,#a3242f,#5e0f17);box-shadow:inset 0 0 0 1px #ff8a8a,0 0 18px rgba(214,44,70,.6);animation:twpulse 1.4s ease-in-out infinite}
+@keyframes twpulse{50%{box-shadow:inset 0 0 0 1px #ff8a8a,0 0 4px rgba(214,44,70,.3)}}
+.twtoast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 20px;background:linear-gradient(180deg,#7a1622,#3a0a10);color:#fff;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);box-shadow:inset 0 0 0 1px #ff8a8a;animation:twtoast 4.2s ease both;pointer-events:none;text-align:center}
+.twtoast b{font-family:Cinzel,serif;letter-spacing:.08em;font-size:15px}.twtoast span{font-size:12px;opacity:.85}
+@keyframes twtoast{0%{opacity:0;transform:translate(-50%,-20px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+.sheet p{white-space:pre-line}
+
+.opt.inc{justify-content:space-between;cursor:default}
+.yn{display:flex;gap:6px;flex:none}.yn button{border:none;padding:7px 10px;font:600 11px Montserrat,sans-serif;letter-spacing:.04em;background:rgba(255,255,255,.06);color:var(--muted);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.yn .y.on{background:linear-gradient(180deg,#f1d993,#b88a33);color:#1a1206}.yn .n.on{background:rgba(214,44,70,.25);color:#ffb3b3}
+.opt.pickable{justify-content:space-between}.opt .tick{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(215,178,90,.5);transition:all .15s}
+.opt.pickable.sel{box-shadow:inset 0 0 0 1px var(--gold2),inset 4px 0 0 var(--gold2)}.opt.pickable.sel .tick{background:radial-gradient(circle,#1a1206 0 3px,transparent 3.5px),linear-gradient(180deg,#f1d993,#b88a33);box-shadow:0 0 10px rgba(241,217,147,.6)}
+
+.crows{display:flex;flex-direction:column;gap:8px}
+.crow{display:flex;align-items:center;gap:10px;padding:8px 10px;background:linear-gradient(160deg,rgba(40,34,26,.9),rgba(18,16,14,.9));box-shadow:inset 3px 0 0 var(--c),inset 0 0 0 1px rgba(215,178,90,.25);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.crow b{font-family:Cinzel,serif;color:var(--c);min-width:74px;font-size:14px}
+.crow>div{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.cb{border:none;padding:8px 10px;font:600 11.5px Montserrat,sans-serif;color:var(--ivory);background:rgba(255,255,255,.06);clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);transition:all .15s}
+.cb.sel{background:linear-gradient(180deg,#f1d993,#b88a33);color:#1a1206;box-shadow:0 0 12px rgba(241,217,147,.5)}
+.cb.no{opacity:.3;pointer-events:none}
+
+.fscore{position:absolute;right:10px;top:-4px;font:800 22px Cinzel,serif;pointer-events:none;z-index:6;animation:fsc 1.5s cubic-bezier(.2,.9,.3,1) forwards;text-shadow:0 2px 10px #000}
+.fscore.up{color:#f6dc8e}.fscore.dn{color:#ff7a7a}
+@keyframes fsc{0%{opacity:0;transform:translateY(10px) scale(.6)}20%{opacity:1;transform:translateY(-6px) scale(1.25)}100%{opacity:0;transform:translateY(-34px) scale(1)}}
+.mini-flash{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);z-index:35;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;background:rgba(18,16,20,.94);box-shadow:inset 0 0 0 1px rgba(215,178,90,.5),0 10px 30px #000;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);animation:mf 2.6s ease both;pointer-events:none;max-width:92vw}
+.mini-flash img{width:40px;border-radius:3px}.mini-flash span{font:600 12.5px Montserrat,sans-serif;color:var(--gold2)}
+.mini-flash.wide{pointer-events:auto;align-items:flex-start;width:min(92vw,420px);animation:mfw .3s ease both;cursor:pointer}.mini-flash.wide img{width:58px}.mini-flash span b{display:block;font-weight:700}.mini-flash span i{display:block;font:500 12px/1.4 Montserrat,sans-serif;font-style:normal;color:#e9e1cf;margin-top:3px}
+@keyframes mfw{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes mf{0%{opacity:0;transform:translate(-50%,16px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-8px)}}
+.recap{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;background:rgba(5,5,7,.72);animation:flin .25s ease;cursor:pointer}
+.recap.out{opacity:0;transition:opacity .25s}
+.rc-in{width:min(340px,88vw);padding:18px 16px 14px;background:linear-gradient(180deg,rgba(28,24,32,.98),rgba(12,11,14,.98));box-shadow:inset 0 0 0 1px rgba(215,178,90,.5),inset 0 2px 0 rgba(241,217,147,.6);clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}
+.rc-t{font:700 16px Cinzel,serif;color:var(--gold2);text-align:center;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.rc-r{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:4px 0;background:rgba(255,255,255,.03);box-shadow:inset 3px 0 0 var(--c);animation:optin .4s both;animation-delay:calc(var(--i)*90ms + 100ms)}
+.rc-r.me{background:rgba(215,178,90,.1)}
+.rc-r b{font:700 14px Cinzel,serif;color:var(--muted);width:14px}.rc-r span{flex:1;font-family:Cinzel,serif;color:var(--c)}.rc-r em{font:700 18px Cinzel,serif;font-style:normal;color:var(--ivory)}
+.rc-r i{font-style:normal;font:700 13px Montserrat,sans-serif;width:38px;text-align:right;color:var(--muted)}.rc-r i.up{color:#f6dc8e}.rc-r i.dn{color:#ff7a7a}
+.rc-n{text-align:center;font-size:12px;color:var(--muted);margin-top:10px}
+
+/* ===== v3 table: fits the screen ===== */
+#game.v2{background:#07070a;overflow:hidden;height:100dvh}
+#game.v2:before{content:"";position:absolute;inset:-30px;background:url(bg.jpg) 50% 20%/cover;filter:blur(16px) saturate(.55) brightness(.28);z-index:0;pointer-events:none}
+#game.v2:after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,transparent 30%,rgba(0,0,0,.8) 100%);z-index:0;pointer-events:none}
+#game.v2>*{position:relative;z-index:1}
+#game.v2{--hand:clamp(86px,16.5dvh,176px);--heir:clamp(64px,16.5dvh,170px);--rmini:clamp(34px,9dvh,90px);--pt:clamp(30px,5.4dvh,48px)}
+#game.v2 .gbar{flex:none;background:transparent;border-bottom:1px solid rgba(201,169,106,.15);padding:6px 12px}
+#game.v2 .gbar .t{font-size:11px;letter-spacing:.34em;color:var(--gold2)}
+#game.v2 .gbar .ph{font:500 9px Montserrat,sans-serif;letter-spacing:.2em;color:#8a8170}
+#game.v2 .ib{width:28px;height:28px;padding:5px;background:none;box-shadow:none;opacity:.8}
+#game.v2 #table{flex:1;min-height:0;width:100%;max-width:600px;margin:0 auto;padding:0 10px;display:flex;flex-direction:column;overflow:hidden}
+/* rivals */
+#game.v2 .rivals{flex:none;display:flex;gap:8px;padding:6px 0 6px}
+#game.v2 .rival{flex:1 1 0;min-width:0;background:none;border:none;border-radius:0;padding:0;clip-path:none;box-shadow:none;animation:none;display:grid;grid-template-columns:var(--pt) 1fr;column-gap:7px;align-items:center}
+#game.v2 .rival.ghost{opacity:.45}
+#game.v2 .rtop{display:contents}
+#game.v2 .pt{width:var(--pt);height:calc(var(--pt)*1.28);background-size:220%;background-position:50% 10%;border:1px solid rgba(255,255,255,.14);border-bottom:2px solid var(--c);grid-row:1/span 3}
+#game.v2 .rival.cur .pt{box-shadow:0 0 0 1px var(--c),0 0 14px -2px var(--c)}
+#game.v2 .rival .lg{grid-column:2;display:flex;align-items:baseline;gap:5px;font-family:Cinzel,serif;font-size:clamp(16px,2.6dvh,24px);line-height:1;color:#f2ead8}
+#game.v2 .lg small{font:500 7px Montserrat,sans-serif;letter-spacing:.2em;color:#8a8170}
+#game.v2 .rival .nm{grid-column:2;display:block;font-family:Cinzel,serif;font-size:9px;letter-spacing:.16em;color:var(--c);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+#game.v2 .meta{display:flex;gap:7px;flex-wrap:wrap;font-size:9.5px;color:#9a907e;line-height:1.3}
+#game.v2 .meta b{color:#e9e3d6;font-weight:600}
+#game.v2 .rival .meta{grid-column:2}
+#game.v2 .rival .hb,#game.v2 .rival .sg{display:none}
+#game.v2 .rival .tags{grid-column:1/span 2;margin:3px 0 0}
+#game.v2 .tag2{background:none;border:1px solid rgba(201,169,106,.4);border-radius:2px;font-size:8px;font-weight:600;letter-spacing:.08em;padding:1px 4px}
+#game.v2 .tag2.red{border-color:rgba(196,64,90,.7);color:#f2b8c3;background:none}
+/* board */
+#game.v2 .board{flex:1 1 0;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:4px;border:1px solid rgba(201,169,106,.28);border-radius:4px;padding:8px;background:linear-gradient(180deg,rgba(18,17,24,.88),rgba(10,10,14,.94));box-shadow:0 18px 40px rgba(0,0,0,.6)}
+#game.v2 .rrow{display:flex;justify-content:space-around;gap:6px;flex-wrap:nowrap}
+#game.v2 .rg{flex:1 1 0;min-width:0;display:flex;justify-content:center;gap:3px;align-items:flex-end;padding-bottom:4px;border-bottom:1px solid var(--c);min-height:calc(var(--rmini) + 6px)}
+#game.v2 .rg .none{align-self:center;font-size:8px;letter-spacing:.18em;color:#5f584c;text-transform:uppercase}
+#game.v2 .mini{position:relative;height:var(--rmini);width:auto;aspect-ratio:440/616;flex:none;border-radius:3px;overflow:visible;background:none;border:none;padding:0;box-shadow:0 4px 10px rgba(0,0,0,.7)}
+#game.v2 .mini img{border-radius:3px}
+#game.v2 .mini.fd{height:calc(var(--rmini)*.62)}
+#game.v2 .pv{position:absolute;right:-4px;bottom:-4px;min-width:16px;text-align:center;font-family:Cinzel,serif;font-size:9px;font-weight:700;line-height:14px;background:#0b0b0f;border:1px solid var(--gold);border-radius:2px;color:var(--gold2);padding:0 2px}
+#game.v2 .mid{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0;overflow:hidden}
+#game.v2 .chips{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;overflow:hidden}
+#game.v2 .chip{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(10,10,14,.6);border:1px solid rgba(201,169,106,.28);border-radius:2px;clip-path:none;box-shadow:none;font:500 9.5px Montserrat,sans-serif;color:#d9d1c1;padding:3px 7px 3px 3px}
+#game.v2 .chip:not(:has(img)){padding:4px 8px}
+#game.v2 .chip img{width:16px}
+#game.v2 .chip svg{width:12px;height:12px}
+#game.v2 .chip.tw{border-color:rgba(196,64,90,.5)}
+#game.v2 .ticker{font-size:9.5px;letter-spacing:.03em;color:#7d7464;max-height:2.9em;line-height:1.45;overflow:hidden}
+#game.v2 .ticker div:last-child{color:#cbbfa6;font-weight:500}
+#game.v2 .divd{flex:none;position:relative;height:1px;margin:2px 14px;background:linear-gradient(90deg,transparent,rgba(201,169,106,.4),transparent)}
+#game.v2 .divd i{position:absolute;left:50%;top:-3px;width:6px;height:6px;transform:translateX(-50%) rotate(45deg);border:1px solid var(--gold);background:#0b0b0f}
+#game.v2 .mrow{flex:none;display:flex;justify-content:center;align-items:flex-end;gap:8px;padding-top:2px}
+#game.v2 .fdcol{display:flex;flex-direction:column;gap:4px}
+#game.v2 .fdcol .card{height:calc(var(--heir)*.44);width:auto;aspect-ratio:440/616;border-radius:3px;border:1px solid rgba(143,106,216,.55);background:linear-gradient(160deg,#1c1530,#0c0a14);padding:0;overflow:hidden}
+#game.v2 .fdcol .card.empty{border:1px dashed rgba(201,169,106,.16);background:none}
+#game.v2 .hslots{display:flex;gap:8px}
+#game.v2 .hslots .card{position:relative;height:var(--heir);width:auto;aspect-ratio:440/616;border-radius:5px;box-shadow:0 6px 14px rgba(0,0,0,.75);overflow:visible;padding:0;border:none;background:none}
+#game.v2 .hslots .card img{border-radius:5px}
+#game.v2 .hslots .card.empty{border:1px solid rgba(201,169,106,.18);box-shadow:none;display:grid;place-items:center}
+#game.v2 .hslots .card.empty span{font:500 8px Cinzel,serif;letter-spacing:.22em;color:rgba(201,169,106,.3)}
+#game.v2 .hslots .card.can{animation:none}
+#game.v2 .hslots .card.can:after{content:"";position:absolute;inset:-3px;border:1px solid var(--gold2);border-radius:7px;box-shadow:0 0 12px rgba(232,211,162,.4);pointer-events:none}
+#game.v2 .hslots .pv{font-size:11px;line-height:17px;min-width:20px;right:-5px;bottom:-5px}
+#game.v2 .hslots .asc{font-size:7px}
+/* my bar */
+#game.v2 .bar2{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 0 2px}
+#game.v2 #mestat{min-width:0;flex:1}
+#game.v2 .mehead{display:flex;align-items:center;gap:8px;margin:0;padding:0;background:none;border:none}
+#game.v2 .mehead .pt{grid-row:auto}
+#game.v2 .mehead .lg{display:flex;align-items:baseline;gap:5px;font-family:Cinzel,serif;font-size:clamp(18px,2.8dvh,26px);line-height:1;color:#f2ead8}
+#game.v2 .mehead .meta{margin-top:3px}
+#game.v2 .mehead .gold{margin-left:10px;padding-left:10px;border-left:1px solid rgba(201,169,106,.2)}
+#game.v2 .mehead .gold .lg{color:var(--gold2)}
+#game.v2 #mestat .tags{margin:4px 0 0}
+#game.v2 .endbar{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding:0;margin:0;background:none;border:none;min-height:0}
+#game.v2 .endbar .ebl{text-align:right}
+#game.v2 .endbar .phases,#game.v2 .endbar .yt:not(.dim){display:none}
+#game.v2 .endbar .yt.dim{font:500 9px Montserrat,sans-serif;letter-spacing:.14em;color:#8a8170;text-transform:uppercase}
+#game.v2 .endbar .left{font-size:9px;color:#8a8170;margin:0;text-align:right;letter-spacing:.02em}
+#game.v2 .endbar .eb{display:flex;gap:6px}
+#game.v2 .endbar .btn{flex:none}
+#game.v2 #endT{width:auto;height:auto;line-height:1;white-space:nowrap;word-spacing:normal;font-family:Cinzel,serif;font-weight:700;font-size:10px;letter-spacing:.24em;padding:9px 14px;border-radius:2px;color:#0b0b0e;background:linear-gradient(180deg,#ead6a6,#b8955a);clip-path:none;box-shadow:0 4px 12px rgba(0,0,0,.5);border:none;text-transform:uppercase;animation:none}
+#game.v2 #endT::after{display:none}
+#game.v2 #endT.done{animation:none;box-shadow:0 0 0 1px #ead6a6,0 0 16px rgba(234,214,166,.5)}
+#game.v2 #passI{font:500 9.5px Montserrat,sans-serif;letter-spacing:.04em;text-transform:none;padding:8px 10px;border-radius:2px}
+#game.v2 .hint{flex:none;font-size:9.5px;color:#7d7464;text-align:left;padding:3px 0 0;min-height:0;background:none;line-height:1.35}
+#game.v2 .hint b{color:#cbbfa6}
+/* hand */
+#game.v2 .me{flex:none;background:none;border:none;padding:0;margin:0}
+#game.v2 .me::before,#game.v2 .me::after{display:none}
+#game.v2 .hand{display:flex;justify-content:center;align-items:flex-end;flex-wrap:nowrap;overflow:visible;padding:calc(var(--hand)*.1) 6px max(22px,env(safe-area-inset-bottom));gap:0;height:calc(var(--hand)*1.1 + 30px)}
+#game.v2 .hand .card{flex:none;height:var(--hand);width:auto;aspect-ratio:440/616;border-radius:5px;box-shadow:0 8px 18px rgba(0,0,0,.8);transform-origin:50% 300%;transform:translateY(var(--y,0)) rotate(var(--a,0));transition:transform .16s ease,box-shadow .16s;position:relative;padding:0;border:none;background:none}
+#game.v2 .hand .card img{border-radius:5px}
+#game.v2 .hand .card.can:before{content:"";position:absolute;left:10%;right:10%;top:-2px;height:2px;background:var(--gold2);box-shadow:0 0 8px var(--gold2);border-radius:2px;z-index:2}
+#game.v2 .hand .card.dim{filter:brightness(.55) saturate(.7)}
+#game.v2 .hand .card:active,#game.v2 .hand .card:focus-visible{transform:translateY(-12%) rotate(0) scale(1.08);z-index:40!important;box-shadow:0 16px 32px #000}
+#game.v2 .hand .combo{position:absolute;left:50%;top:-9px;transform:translateX(-50%);font-size:7px;letter-spacing:.18em;padding:1px 5px;background:#0b0b0f;border:1px solid var(--gold);color:var(--gold2);border-radius:2px;white-space:nowrap}
+#game.v2 .hand .big{font-size:10px;color:#5f584c;align-self:center}
+@media (hover:hover){#game.v2 .hand .card:hover{transform:translateY(-12%) rotate(0) scale(1.08);z-index:40!important;box-shadow:0 16px 32px #000}}
+@media (max-height:700px){#game.v2 .ticker{max-height:1.45em}#game.v2 .hint{display:none}}
+@media (min-width:700px) and (min-height:700px){#game.v2{--pt:52px}#game.v2 .meta{font-size:11px}#game.v2 .rival .nm{font-size:10px}#game.v2 .chip{font-size:10.5px}}
+@media (min-width:900px){
+#game.v2 #table{max-width:min(1100px,150dvh);padding:0 24px}
+#game.v2{--pt:clamp(44px,7dvh,64px)}
+#game.v2 .gbar{padding:10px 24px}#game.v2 .gbar .t{font-size:14px}#game.v2 .gbar .ph{font-size:10px}
+#game.v2 .rivals{gap:24px;padding:12px 0}
+#game.v2 .rival .lg,#game.v2 .mehead .lg{font-size:clamp(24px,3.4dvh,34px)}
+#game.v2 .lg small{font-size:9px}
+#game.v2 .rival .nm{font-size:12px}#game.v2 .meta{font-size:12.5px;gap:10px}
+#game.v2 .chip{font-size:12px;padding:5px 10px 5px 5px}#game.v2 .chip img{width:22px}
+#game.v2 .ticker{font-size:12px}#game.v2 .hint{font-size:12px}
+#game.v2 .endbar .left{font-size:11.5px}#game.v2 #endT{font-size:12px;padding:12px 22px}
+#game.v2 .pv{font-size:11px;line-height:17px;min-width:20px}#game.v2 .hslots .pv{font-size:13px;line-height:20px;min-width:24px}
+#game.v2 .board{padding:14px 18px}#game.v2 .hslots{gap:14px}
+}
+#game.v2 .hand.scroll{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;gap:8px;padding-left:10px;padding-right:10px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x}
+#game.v2 .hand.scroll::-webkit-scrollbar{display:none}
+#game.v2 .hand.scroll .card{transform:none!important;margin-left:0!important;scroll-snap-align:start}
+#game.v2 .hand.scroll .card:active,#game.v2 .hand.scroll .card:focus-visible{transform:translateY(-6%)!important}
+#game.v2 .hand.scroll{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent)}
+#game.v2 .hscroll{position:absolute;left:0;right:0;bottom:3px;text-align:center;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#6d6556;pointer-events:none}
+#game.v2 .me{position:relative}
+@media (hover:hover){#game.v2 .hand.scroll .card:hover{transform:translateY(-6%)!important}}
+
+/* FX */
+.fxcoin{position:fixed;z-index:60;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none;perspective:200px}
+.fxcoin i{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6d0 0,#f3cf6b 32%,#c99a34 62%,#8a6420 100%);box-shadow:inset 0 0 0 2px rgba(255,240,190,.75),inset 0 0 0 4px rgba(120,80,20,.35),0 0 12px rgba(243,207,107,.75);animation:coinspin .45s linear infinite}
+.fxcoin i:after{content:"";position:absolute;inset:7px;border:1.5px solid rgba(120,80,20,.55);transform:rotate(45deg)}
+@keyframes coinspin{0%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+.fxcoin.up{animation:coinup 1.3s cubic-bezier(.2,.8,.3,1) both}
+@keyframes coinup{0%{transform:translateY(10px) scale(.3);opacity:0}20%{transform:translateY(-22px) scale(1.15);opacity:1}70%{transform:translateY(-40px) scale(1);opacity:1}100%{transform:translateY(-58px) scale(.6);opacity:0}}
+.fxcoin.down{animation:coindown 1.2s ease-in both}
+@keyframes coindown{0%{transform:translateY(-6px) scale(1);opacity:1}100%{transform:translateY(46px) scale(.5);opacity:0}}
+.fxcoin.fly{animation:coinfly .95s cubic-bezier(.45,.05,.35,1) both}
+@keyframes coinfly{0%{transform:translate(0,0) scale(.6);opacity:0}12%{opacity:1;transform:translate(0,-14px) scale(1.1)}100%{transform:translate(var(--dx),var(--dy)) scale(.8);opacity:.2}}
+.fxtxt{position:fixed;z-index:61;transform:translateX(-50%);pointer-events:none;font:700 11px Montserrat,sans-serif;letter-spacing:.08em;white-space:nowrap;text-shadow:0 2px 6px #000;animation:fxtxt 1.4s ease-out both}
+.fxtxt.gold{color:#f6dca0}.fxtxt.sig{color:#ff8a9c}
+@keyframes fxtxt{0%{opacity:0;margin-top:6px}15%{opacity:1}100%{opacity:0;margin-top:-34px}}
+.fxbump{animation:fxbump .45s ease}
+@keyframes fxbump{40%{transform:scale(1.18);filter:brightness(1.5)}}
+.fxsig{animation:fxsig .9s ease}
+@keyframes fxsig{20%,60%{box-shadow:0 0 0 2px #e0405a,0 0 22px #e0405a}0%,100%{box-shadow:none}}
+.fxleg{animation:fxleg .7s ease}
+@keyframes fxleg{30%{transform:scale(1.25);color:#fff6d0;text-shadow:0 0 14px rgba(246,220,160,.9)}}
+.fxbanner{position:fixed;left:0;right:0;top:40%;z-index:59;text-align:center;pointer-events:none;animation:fxban 1.8s ease both}
+.fxbanner b{display:block;font:700 clamp(22px,4.2dvh,40px) Cinzel,serif;letter-spacing:.32em;color:#f6dca0;text-transform:uppercase;text-shadow:0 0 24px rgba(246,220,160,.55),0 2px 0 #000}
+.fxbanner span{display:block;margin-top:6px;font:500 10px Montserrat,sans-serif;letter-spacing:.3em;color:#bdb19a;text-transform:uppercase}
+.fxbanner:before,.fxbanner:after{content:"";display:block;height:1px;margin:10px auto;width:min(70%,420px);background:linear-gradient(90deg,transparent,#c9a96a,transparent)}
+.fxbanner{background:linear-gradient(180deg,transparent,rgba(0,0,0,.55) 30%,rgba(0,0,0,.55) 70%,transparent);padding:10px 0}
+@keyframes fxban{0%{opacity:0;transform:scaleX(.6)}15%{opacity:1;transform:scaleX(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.fxcoin,.fxbanner,.fxtxt{display:none}}
+.sheet .flip.bigcard{background:none;box-shadow:none;perspective:1200px;cursor:pointer}
+.flip .fi{position:relative;transition:transform .6s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .front{display:block;width:100%;border-radius:10px;box-shadow:0 10px 40px -10px #000;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .cback{position:absolute;inset:0;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 30%,#1c1712,#08070a 80%);border:1px solid var(--bc);box-shadow:inset 0 0 0 4px #0b0a0d,inset 0 0 0 5px color-mix(in srgb,var(--bc) 55%,transparent),0 10px 40px -10px #000;overflow:hidden}
+.cback .cb-k{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--bc);opacity:.9}
+.cback .cb-n{font-family:var(--disp,serif);font-size:22px;color:#f3e6c4;margin-top:10px;line-height:1.15}
+.cback .cb-t{font-size:12px;color:#b9a98a;font-style:italic;margin-top:4px}
+.cback .cb-r{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--bc),transparent);margin:14px 0}
+.cback .cb-f{font-size:14px;line-height:1.5;color:#e9dfc9;font-style:italic;margin:0}
+.cback .cb-x{margin-top:14px;font-size:11.5px;line-height:1.6;color:#b9a98a}.cback .cb-x b{color:#e2b85c;font-weight:600}
+.cback .cb-h{position:absolute;bottom:10px;left:0;right:0;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#7d715e}
+.fliphint{text-align:center;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8d7f66;margin-top:8px}
+.sigm{display:inline-flex;align-items:center;gap:6px}.sigm .meter i{width:6px;height:10px}
+
+/* ===== v38: moments, deckbuilder, profile, how-to ===== */
+#moment{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;cursor:pointer}
+#moment.on{display:flex}
+#moment .mbg{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,8,14,.82),rgba(0,0,0,.96))}
+#moment .mc{position:relative;max-width:520px;width:100%}
+#moment .mt{font-family:Cinzel,serif;font-weight:700;letter-spacing:.18em;font-size:clamp(40px,12vw,84px);line-height:1;animation:mslam .45s cubic-bezier(.2,1.6,.4,1) both}
+#moment .ms{margin-top:14px;font-size:15px;color:#e9dfc9;animation:mfade .5s .25s both}
+#moment .mh{margin-top:18px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8d7f66;animation:mfade .4s .8s both}
+@keyframes mslam{0%{transform:scale(2.6);opacity:0;filter:blur(8px)}100%{transform:none;opacity:1;filter:none}}
+@keyframes mfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#moment.raid .mbg{background:radial-gradient(ellipse at center,rgba(120,0,10,.75),rgba(10,0,0,.97));animation:mred 1s ease-in-out infinite alternate}
+#moment.raid .mt{color:#ff3b4a;text-shadow:0 0 30px rgba(255,40,60,.7)}
+@keyframes mred{from{filter:brightness(.7)}to{filter:brightness(1.25)}}
+#moment .door{width:120px;height:170px;margin:0 auto 22px;border:3px solid #3a0c10;border-radius:6px 6px 0 0;background:linear-gradient(#1a0c0e,#0b0506);position:relative;box-shadow:0 0 60px rgba(255,30,50,.5)}
+#moment .door::before{content:'';position:absolute;left:-8px;right:-8px;top:-14px;height:8px;background:#ff2a3c;border-radius:4px;box-shadow:0 0 24px 6px rgba(255,40,60,.85);animation:mblink .5s steps(2) infinite}
+@keyframes mblink{50%{opacity:.35}}
+#moment.exile .mt{color:#d9d1c2;text-shadow:0 0 24px rgba(255,255,255,.25)}
+#moment .ecard{width:min(190px,48vw);margin:0 auto 20px;position:relative;animation:mexile 1.4s ease-in .2s both}
+#moment .ecard img{width:100%;border-radius:10px;display:block}
+@keyframes mexile{0%{filter:none;transform:none}60%{filter:grayscale(1) brightness(.8);transform:rotate(-2deg)}100%{filter:grayscale(1) brightness(.45);transform:translateY(16px) rotate(-4deg);opacity:.75}}
+#moment .ecard::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 46%,rgba(255,255,255,.85) 48%,transparent 50%);opacity:0;animation:mfade .2s .9s both}
+#moment.bets .mt{font-size:clamp(26px,7vw,40px);color:#e2b85c}
+#moment .vs{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px}
+#moment .side{flex:1;max-width:190px}
+#moment .side img{width:100%;max-width:120px;border-radius:8px;display:block;margin:0 auto 8px}
+#moment .side .nm{font-size:12px;color:#b9a98a;min-height:30px}
+#moment .bet{font-family:Cinzel,serif;font-size:46px;color:#f3d27a;animation:mslam .4s cubic-bezier(.2,1.6,.4,1) both}
+#moment .side:nth-child(3) .bet{animation-delay:.25s}
+#moment .tot{font-size:13px;color:#e9dfc9;animation:mfade .4s .6s both}
+#moment .side.win .tot{color:#ffe08a;font-weight:700}
+#moment .side.win img{box-shadow:0 0 0 2px #e2b85c,0 0 30px rgba(226,184,92,.6)}
+#moment .vsx{font-family:Cinzel,serif;color:#8d7f66;font-size:18px}
+#lbCode{cursor:pointer;border-bottom:1px dashed #c9a96a}#lbCode[data-cp]::after{content:' copied';font-size:11px;color:#9fe0a8;font-weight:400}
+#hint.go{border:1px solid rgba(226,184,92,.55);background:rgba(226,184,92,.08);border-radius:999px;padding:5px 12px;box-shadow:0 0 0 0 rgba(226,184,92,.5);animation:hintpulse 2.2s ease-in-out infinite}
+@keyframes hintpulse{50%{box-shadow:0 0 18px 2px rgba(226,184,92,.35)}}
+.deckbar{position:sticky;top:0;z-index:3;background:linear-gradient(#0b0a0d 80%,transparent);padding:10px 0 14px}
+.deckbar .cnt{font-family:Cinzel,serif;font-size:20px;color:#f3e6c4}.deckbar .cnt small{font-family:inherit;font-size:12px;color:#b9a98a;margin-left:8px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.dgrid button{position:relative;padding:0;border:2px solid transparent;border-radius:8px;background:none;opacity:.5;transition:opacity .15s,border-color .15s}
+.dgrid button img{width:100%;display:block;border-radius:6px}
+.dgrid button.in{opacity:1;border-color:#e2b85c}
+.dgrid button.in::after{content:'✓';position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:#e2b85c;color:#1a1206;font-size:13px;font-weight:700;display:grid;place-items:center}
+.dh{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#b9a98a;margin:16px 0 8px}
+.prof{width:min(340px,100%);margin:6px auto 0;cursor:pointer;text-align:center}
+.prof .lv{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#c9a96a}
+.prof .xb{height:4px;background:#2a2318;border-radius:4px;margin-top:6px;overflow:hidden}.prof .xb b{display:block;height:100%;background:linear-gradient(90deg,#a8822f,#f3d27a)}
+.backs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.backs button{padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:#e9dfc9;font-size:11px}
+.backs button img{width:100%;border-radius:4px;display:block;margin-bottom:4px}
+.backs button.sel{border-color:#e2b85c;box-shadow:0 0 0 1px #e2b85c}
+.backs button[disabled]{opacity:.4}
+body.bk-gold img[src*="cards/back"],.bk-gold{filter:sepia(.6) saturate(2.2) brightness(1.15)}
+body.bk-red img[src*="cards/back"],.bk-red{filter:sepia(1) hue-rotate(-40deg) saturate(3.2) brightness(.9)}
+body.bk-cedar img[src*="cards/back"],.bk-cedar{filter:sepia(.8) hue-rotate(50deg) saturate(1.8)}
+body.bk-violet img[src*="cards/back"],.bk-violet{filter:hue-rotate(40deg) saturate(1.6) brightness(1.1)}
+body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160deg) brightness(1.25)}
+#howto{position:fixed;inset:0;z-index:85;display:none;background:radial-gradient(ellipse at 50% 30%,#1b1612,#060507 75%);flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#howto.on{display:flex}
+#howto .hp{position:absolute;top:14px;left:16px;right:16px;display:flex;gap:4px}
+#howto .hp i{flex:1;height:3px;background:#2a2318;border-radius:3px;overflow:hidden}#howto .hp i b{display:block;height:100%;width:0;background:#e2b85c}
+#howto .hp i.done b{width:100%}#howto .hp i.cur b{animation:hfill var(--d) linear forwards}
+@keyframes hfill{to{width:100%}}
+#howto .hs{max-width:460px;width:100%;animation:mfade .5s both}
+#howto .hk{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#c9a96a}
+#howto h3{font-family:Cinzel,serif;font-size:26px;color:#f3e6c4;margin:8px 0 10px}
+#howto p{font-size:15px;line-height:1.55;color:#e9dfc9;margin:0}
+#howto .ill{height:210px;position:relative;margin:0 auto 22px;width:100%}
+#howto .ill img{position:absolute;width:96px;border-radius:7px;box-shadow:0 8px 24px -6px #000;left:50%;top:50%}
+#howto .hb{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:10px}
+.ill .a1{transform:translate(-150%,-40%) rotate(-12deg);animation:hfan1 1.2s .1s both}
+.ill .a2{transform:translate(-50%,-50%);animation:hfan2 1.2s .1s both}
+.ill .a3{transform:translate(50%,-40%) rotate(12deg);animation:hfan3 1.2s .1s both}
+@keyframes hfan1{from{transform:translate(-50%,-50%)}}@keyframes hfan3{from{transform:translate(-50%,-50%)}}@keyframes hfan2{from{transform:translate(-50%,20%);opacity:0}}
+.ill .up{animation:hup 1.6s .3s ease-in-out both}@keyframes hup{0%{transform:translate(-50%,10%)}60%,100%{transform:translate(-50%,-75%) scale(1.15)}}
+.ill .bigN{position:absolute;font-family:Cinzel,serif;font-size:56px;color:#f3d27a;top:50%;transform:translateY(-50%);animation:mslam .5s .5s both}
+.ill .sigm2{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:6px}
+.ill .sigm2 i{width:16px;height:28px;border-radius:3px;background:#2b2b30;animation:hsig .3s both}
+@keyframes hsig{to{background:#e2b85c}}
+.ill .sigm2 i.r{animation-name:hsigr}@keyframes hsigr{to{background:#ff3b4a;box-shadow:0 0 12px rgba(255,59,74,.7)}}
+</style>
+</head>
+<body>
+
+<div id="prologue"><video id="plVid" playsinline preload="auto" src="prologue/heirline-prologue.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:2;display:none"></video><div class="pl-img" id="plA"></div><div class="pl-img" id="plB"></div><div class="pl-vig"></div><div class="pl-bar t"></div><div class="pl-bar b"></div><div class="pl-txt" id="plTxt"></div><div class="pl-title" id="plTitle"><h1>HEIRLINE</h1><p>Every family has a line. Only one will hold.</p></div><button class="pl-skip" id="plSkip">Skip</button><div class="pl-start" id="plStart"><h2>PROLOGUE</h2><p>About a minute · sound on</p><button class="btn pri" id="plGo">Watch</button><button class="btn ghost" id="plNo">Skip to the game</button></div></div>
+<section id="home" class="screen on"><div class="veil">
+ <div class="crest" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#c8952f"/><stop offset="1" stop-color="#7a5414"/></linearGradient></defs><g fill="none" stroke="url(#gg)" stroke-width="2"><path d="M60 6 L110 60 L60 114 L10 60 Z"/><path d="M60 20 L96 60 L60 100 L24 60 Z" stroke-width="1.2"/><circle cx="60" cy="60" r="15"/><path d="M60 6V30M60 90v24M10 60h24M86 60h24" stroke-width="1.2"/></g><circle cx="60" cy="60" r="6" fill="url(#gg)"/></svg></div>
+ <h1 onclick="proTap()" style="cursor:default">HEIRLINE</h1>
+ <div class="deco"><i></i><span>ELARION · 2105</span><i></i></div>
+ <p class="tag">The Onyx Order watches everything. Four Bloodlines want the city. Outplay your rivals, keep your Signal low, and build a Legacy nobody can take.</p>
+ <button class="btn pri big" onclick="window.__plAfter=()=>setup('full');playPrologue()"><span>Play</span></button>
+ <div class="modes">
+  <button class="mode" id="starterBtn" onclick="setup('starter')"><b>Starter</b><small>Your first real game</small></button>
+  <button class="mode" onclick="setup('quick')"><b>Quick Match</b><small>1v1 · about 10 min</small></button>
+  <button class="mode" onclick="NET.open&&NET.open()"><b>Play Online</b><small>2 to 4 friends</small></button>
+  <button class="mode" onclick="tutorial()"><b>Learn to Play</b><small>Guided first round</small></button>
+ </div>
+ <button class="btn" id="proBtn" style="display:none;width:min(340px,100%)" onclick="openPro()">Pro Training</button>
+ <div class="prof" id="profBox" onclick="openStats()"></div>
+ <nav class="links"><button onclick="openHowTo()">How to Play (60 sec)</button><button onclick="openDecks()">My Decks</button><button onclick="openStats()">Stats</button><button onclick="openRules()">Rulebook</button><button onclick="openLore()">The Book of Elarion</button><button onclick="openLib()">Card Library</button><button onclick="playPrologue()">Prologue</button></nav>
+</div></section>
+
+<section id="loreScr" class="screen"><div class="bar"><button onclick="loreBack()">Back</button><span class="t">The Book of Elarion</span><span class="ph"></span></div><div class="page" id="loreBody"></div><div class="bk-nav" id="loreNav"></div></section>
+<section id="proScr" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t">Pro Training</span><span class="ph"></span></div><div class="page" id="proBody"></div></section>
+<div id="moment"><div class="mbg"></div><div class="mc" id="momentC"></div></div>
+<div id="howto"><div class="hp" id="hoP"></div><div class="hs" id="hoS"></div><div class="hb"><button class="btn ghost" onclick="closeHowTo()">Close</button><button class="btn pri" id="hoN">Next</button></div></div>
+<section id="statScr" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t">Your Stats</span><span class="ph"></span></div><div class="page" id="statBody"></div></section>
+<section id="deckScr" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t">My Decks</span><span class="ph"></span></div><div class="page">
+ <p class="big" style="margin:0 0 10px">Build your own 30-card deck for each Bloodline from its cards plus the Unsworn. You need at least 10 Heirs. Turn on "Use my deck" and your games will use it instead of a random deck.</p>
+ <div class="seg" id="dkBl"></div>
+ <div class="deckbar"><div class="cnt" id="dkCnt"></div><div class="btns" style="margin-top:8px;justify-content:flex-start;flex-wrap:wrap"><button class="btn ghost" id="dkAuto">Auto-fill</button><button class="btn ghost" id="dkClear">Clear</button><label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#e9dfc9"><input type="checkbox" id="dkUse"> Use my deck</label></div></div>
+ <div id="dkList"></div></div></section>
+<section id="setup" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t" id="setupT">New Game</span><span class="ph"></span></div>
+ <div class="page">
+  <h2>Choose your Bloodline</h2><div id="blList"></div>
+  <div id="rivBox"><h2>How many rivals?</h2>
+  <div class="seg" id="rivSeg"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3" class="sel">3</button></div>
+  <p class="big" style="margin:-8px 0 18px">Your rivals are played by the computer. Each one gets a different Bloodline.</p></div><p class="big" id="quickNote" style="display:none;margin:0 0 18px">One rival, 3 rounds, first to 30 Legacy. Everyone starts with 6 cards, 6 Gold and 3 Signal, so things heat up fast.</p>
+  <button class="btn pri" style="width:100%" onclick="start()">Start the game</button>
+ </div></section>
+
+<section id="game" class="screen v2">
+ <div class="bar gbar"><div class="gt"><span class="t">HEIRLINE</span><span class="ph" id="ph"></span></div><button class="ib" id="sndB" aria-label="Sound" onclick="SFX.toggle()"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button><button class="ib" aria-label="Log" onclick="showLog()"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg></button><button class="ib" aria-label="Rules" onclick="openRules()"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg></button><button class="ib" aria-label="Quit" onclick="quit()"><svg viewBox="0 0 24 24"><path d="M14 4H6v16h8"/><path d="M11 12h10M17 8l4 4-4 4"/></svg></button></div>
+ <div id="table">
+  <div class="rivals" id="rivals"></div>
+  <div class="board">
+   <div class="rrow" id="rrow"></div>
+   <div class="mid"><div class="chips" id="chips"></div><div class="ticker" id="ticker"></div></div>
+   <div class="divd"><i></i></div>
+   <div class="mrow" id="mrow"></div>
+  </div>
+  <div class="bar2"><div id="mestat"></div><div class="endbar" id="endbar"></div></div>
+  <div class="hint" id="hint"></div>
+  <div class="me" id="me"></div>
+ </div>
+</section>
+
+<section id="rulesScr" class="screen"><div class="bar"><button onclick="closeOverlay()">Back</button><span class="t">Rulebook</span><span class="ph"></span></div><div class="page rules" id="rulesBody"></div></section>
+<section id="libScr" class="screen"><div class="bar"><button onclick="closeOverlay()">Back</button><span class="t">Card Library</span><span class="ph" id="libCount"></span></div><div class="page"><div class="filters" id="libF"></div><div class="filters" id="libT"></div><div class="grid" id="libGrid"></div></div></section>
+<section id="overScr" class="screen"><div class="page over" id="overBody"></div></section>
+
+<div id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="flash"><img alt=""><div></div><small>Tap to continue</small></div>
+
+<script src="lore.js"></script>
+<script src="lore2.js"></script>
+<script src="flavor.js"></script>
+<script src="ctxt.js"></script>
+<script src="engine.js"></script>
+<script src="roomshim.js"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img=id=>`cards/${id}.jpg`;
+const BLINFO={Nyra:['Information','Sees hidden cards, reads hands, punishes bluffs.','ixa-archive-mind'],Obsidian:['Power','The strongest Heirs and the best defense. Slow start, hard to break.','obanor-iron-crown'],Velo:['Speed','Slips past the Order. Extra Challenges, lots of traps, low Signal.','seyo-ghost-runner'],Concord:['Alliances','Deals and votes. Wins Trials and gets paid when people work with it.','amare-unbroken-vote']};
+let pickBl='Nyra',nRiv=3,lastScreen='home',mode='full',coachOff=false;const seen={};
+function setup(m){mode=m;$('#setupT').textContent=m==='quick'?'Quick Match':m==='starter'?'Starter Game':'New Game';$('#rivBox').style.display=m==='quick'?'none':'';$('#quickNote').style.display=m==='quick'?'':'none';go('setup')}
+function tutorial(){mode='tutorial';pickBl='Obsidian';document.querySelectorAll('.bl-opt').forEach(x=>x.classList.toggle('sel',x.dataset.b==='Obsidian'));start()}
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');if(!['rulesScr','libScr'].includes(id))lastScreen=id}
+function closeOverlay(){go(lastScreen)}
+$('#blList').innerHTML=Object.entries(BLINFO).map(([b,[t,d,h]])=>`<button class="bl-opt${b===pickBl?' sel':''}" style="--c:${BL[b]}" data-b="${b}"><img src="${img(h)}" alt=""><div><b>${b}</b> · ${t}<small>${d}</small></div></button>`).join('');
+$('#blList').onclick=e=>{const b=e.target.closest('.bl-opt');if(!b)return;pickBl=b.dataset.b;document.querySelectorAll('.bl-opt').forEach(x=>x.classList.toggle('sel',x===b))};
+$('#rivSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;nRiv=+b.dataset.n;document.querySelectorAll('#rivSeg button').forEach(x=>x.classList.toggle('sel',x===b))};
+
+/* ---------- modal plumbing ---------- */
+let mres=null;
+
+/* ---------- sound ---------- */
+const SFX=(()=>{let ctx=null,on=true;try{on=localStorage.getItem('hl-snd')!=='0'}catch(e){}
+ const ac=()=>{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A()}if(ctx.state==='suspended')ctx.resume();return ctx};
+ function noise(t,dur,f,q,vol,type='bandpass'){const c=ac();if(!c)return;const n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);
+  const s=c.createBufferSource();s.buffer=b;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=c.createGain();g.gain.value=vol;s.connect(fl).connect(g).connect(c.destination);s.start(c.currentTime+t)}
+ function thump(t,f,vol){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,c.currentTime+t);o.frequency.exponentialRampToValueAtTime(f*.45,c.currentTime+t+.12);g.gain.setValueAtTime(vol,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+.16);o.connect(g).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+.2)}
+ const S={
+  select(){if(!on)return;noise(0,.05,3200,1.2,.35)},
+  place(){if(!on)return;noise(0,.09,1800,.8,.5);thump(0,140,.35)},
+  flip(){if(!on)return;noise(0,.18,900,.6,.35,'lowpass');noise(.08,.06,3000,1.5,.25)},
+  draw(n=1){if(!on)return;for(let i=0;i<Math.min(n,4);i++)noise(i*.09,.07,2400+Math.random()*600,1,.3)},
+  shuffle(){if(!on)return;for(let i=0;i<16;i++)noise(i*.045+Math.random()*.015,.04,2600+Math.random()*1200,1.4,.22);noise(.78,.12,1500,.8,.45);thump(.78,120,.25)},
+  coin(n=1){if(!on)return;const c=ac();if(!c)return;for(let i=0;i<Math.min(n,3);i++){const t=c.currentTime+i*.11;for(const[f,v]of[[2093,.12],[3136,.07]]){const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.35);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.36)}}},
+  alarm(){if(!on)return;const c=ac();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(520,t);o.frequency.linearRampToValueAtTime(380,t+.25);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.31)},
+  chime(){if(!on)return;const c=ac();if(!c)return;[523,659,784].forEach((f,i)=>{const t=c.currentTime+i*.09,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.0001,t+.6);o.connect(g).connect(c.destination);o.start(t);o.stop(t+.61)})},
+  toggle(){on=!on;try{localStorage.setItem('hl-snd',on?'1':'0')}catch(e){}S.label();if(on)S.select()},
+  label(){const b=document.getElementById('sndB');if(b){b.classList.toggle('off',!on);b.setAttribute('aria-label',on?'Sound on':'Sound off')}}};
+ return S})();
+setTimeout(()=>SFX.label(),0);
+function mini(c,t){document.querySelectorAll('.mini-flash').forEach(e=>e.remove());const ab=(window.CTXT||{})[c.id]||'';const el=document.createElement('div');el.className='mini-flash'+(ab?' wide':'');el.innerHTML=`<img src="${img(c.id)}" alt=""><span><b>${esc(t)}</b>${ab?`<i>${esc(ab)}</i>`:''}</span>`;el.onclick=()=>el.remove();document.body.appendChild(el);const keep=ab?Math.min(9000,3500+ab.length*25):2600;setTimeout(()=>el.remove(),keep);const sp=(typeof HL_SPEED!=='undefined'?HL_SPEED:0.6);return new Promise(r=>setTimeout(r,ab?Math.max(900,1800*sp/0.6):700))}
+function sheet(html,bind){return new Promise(res=>{$('#sheet').innerHTML=html;$('#sheet').querySelectorAll('.opt,.grid button,.bigcard').forEach((el,i)=>el.style.setProperty('--i',i));$('#modal').classList.add('on');$('#sheet').scrollTop=0;mres=v=>{$('#modal').classList.remove('on');mres=null;res(v)};bind&&bind(mres)})}
+function cardBack(c){const F=(window.FLAV||{})[c.id]||'';const bl=c.bl==='Any'?'Unsworn':c.bl==='Order'?'Onyx Order':c.bl;const BC={Nyra:'var(--nyra)',Obsidian:'var(--obsidian)',Velo:'var(--velo)',Concord:'var(--concord)'}[c.bl]||'#d9b25f';
+ const ex=[];try{const pre=c.id.split('-').slice(0,2).join('-');(typeof BONDS!=='undefined'?BONDS:[]).forEach(([a,b,n])=>{if(c.id.startsWith(a))ex.push(`<b>Bond · ${esc(n)}</b> with ${esc(bondName(b).split(',')[0])}`);else if(c.id.startsWith(b))ex.push(`<b>Bond · ${esc(n)}</b> with ${esc(bondName(a).split(',')[0])}`)});
+ (typeof TWINS!=='undefined'?TWINS:[]).forEach(t=>{const k=[t[0],t[1]];const i=k.findIndex(x=>c.id.startsWith(x));if(i>=0){const o=Object.values(C).concat(Object.values(typeof C2!=='undefined'?C2:{})).find(z=>z.id.startsWith(k[1-i]));if(o)ex.push(`<b>Twin</b> of ${esc(o.name.split(',')[0])}`)}})}catch(e){}
+ const parts=c.name.split(', ');return `<div class="cback" style="--bc:${BC}"><div class="cb-k">${esc(c.type)} · ${esc(bl)}</div><div class="cb-n">${esc(parts[0])}</div>${parts[1]?`<div class="cb-t">${esc(parts.slice(1).join(', '))}</div>`:''}<div class="cb-r"></div><p class="cb-f">${esc(F)||'<i>No story recorded.</i>'}</p>${ex.length?`<div class="cb-x">${ex.join('<br>')}</div>`:''}<div class="cb-h">Tap to flip back</div></div>`}
+const cardImg=c=>c?`<div class="flip bigcard" data-flip="1"><div class="fi"><img class="front" src="${img(c.id)}" alt="${esc(c.name)}">${cardBack(c)}</div><div class="fliphint">Tap the card to flip it</div></div>`:'';
+document.addEventListener('click',e=>{const f=e.target.closest('.flip');if(!f)return;e.stopPropagation();f.classList.toggle('on');try{SFX.select()}catch(_){}} ,true);
+function optsHtml(opts){return `<div class="opts">${opts.map((o,i)=>`<button class="opt${o.no?' no':''}" data-i="${i}">${o.c?`<img src="${img(o.c.id)}" alt="">`:''}<span>${esc(o.l)}${o.sub?`<br><small style="color:var(--muted)">${esc(o.sub)}</small>`:''}</span></button>`).join('')}</div>`}
+function pickFx(el,cb){const sh=el&&el.closest('.sheet');if(!sh||sh.classList.contains('picking'))return;sh.classList.add('picking');el.classList.add('chosen');try{SFX.flip()}catch(e){}setTimeout(()=>{sh.classList.remove('picking');cb()},850)}
+function bindOpts(done,opts){$('#sheet').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];if(!o.no)pickFx(b,()=>done(o.v))})}
+let busy=false,turnRes=null,me=null,MYSEAT=0;var NET=window.NET||{};
+UI={
+ log(t){tick(t)},
+ render(){render()},
+ async flash(c,t){if(!/\b(You|you|Your|your)\b/.test(t)){return mini(c,t)}SFX.flip();const f=$('#flash');f.querySelector('img').src=img(c.id);f.querySelector('div').textContent=t;f.classList.remove('on');void f.offsetWidth;f.classList.add('on');f.classList.add('wait');await new Promise(r=>{const st=Date.now();setTimeout(()=>f.classList.remove('wait'),1100);const t=setTimeout(done,14000);function done(){clearTimeout(t);f.onclick=null;r()}f.onclick=()=>{if(Date.now()-st>1100)done()}});f.classList.remove('on')},
+ ask:(text,c)=>sheet(`${cardImg(c)}<h3>${esc(text)}</h3><div class="btns"><button class="btn ghost" id="mN">No</button><button class="btn pri" id="mY">Yes</button></div>`,d=>{$('#mY').onclick=()=>d(true);$('#mN').onclick=()=>d(false)}),
+ pick:(title,opts,cancel)=>sheet(`<h3>${esc(title)}</h3>${optsHtml(opts)}${cancel?'<div class="btns"><button class="btn ghost" id="mC">Cancel</button></div>':''}`,d=>{bindOpts(d,opts);if(cancel)$('#mC').onclick=()=>d(null)}),
+ cards:(title,cards,o={})=>sheet(`<h3>${esc(title)}</h3><div class="grid">${cards.map((c,i)=>`<button data-i="${i}"><img src="${img(c.id)}" alt="${esc(c.name)}"></button>`).join('')}</div>${o.pick?'':'<div class="btns"><button class="btn pri" id="mOK">OK</button></div>'}`,d=>{if(o.pick)$('#sheet').querySelectorAll('.grid button').forEach(b=>b.onclick=()=>pickFx(b,()=>d(cards[+b.dataset.i])));else $('#mOK').onclick=()=>d(null)}),
+ number:(title,min,max)=>{let v=min;return sheet(`<h3>${esc(title)}</h3><p>Choose ${min} to ${max}. You have ${me.gold} Gold.</p><div class="stepper"><button id="mm">−</button><b id="mv">${v}</b><button id="mp">+</button></div><div class="btns"><button class="btn pri" id="mOK">Lock it in</button></div>`,d=>{const s=()=>$('#mv').textContent=v;$('#mm').onclick=()=>{v=Math.max(min,v-1);s()};$('#mp').onclick=()=>{v=Math.min(max,v+1);s()};$('#mOK').onclick=()=>d(v)})},
+ info:(title,text,cards=[])=>sheet(`${cards.length===1?cardImg(cards[0]):''}<h3>${esc(title)}</h3>${text?`<p>${esc(text)}</p>`:''}${cards.length>1?`<div class="grid">${cards.map(c=>`<button><img src="${img(c.id)}" alt="${esc(c.name)}"></button>`).join('')}</div>`:''}${!cards.length&&!text?'<p>Nothing to see.</p>':''}<div class="btns"><button class="btn pri" id="mOK">OK</button></div>`,d=>$('#mOK').onclick=()=>d()),
+ name:(title,list)=>sheet(`<h3>${esc(title)}</h3><input class="search" id="ns" placeholder="Search card names"><div class="opts" id="nl"></div>`,d=>{const draw=q=>{const f=list.filter(x=>x.name.toLowerCase().includes(q.toLowerCase())).slice(0,40);$('#nl').innerHTML=f.map(x=>`<button class="opt" data-id="${x.id}"><img src="${img(x.id)}" alt=""><span>${esc(x.name)}</span></button>`).join('');$('#nl').querySelectorAll('.opt').forEach(b=>b.onclick=()=>d(b.dataset.id))};draw('');$('#ns').oninput=e=>draw(e.target.value)}),
+ respond:async(chain,opts)=>{await UI.coach('chain');return sheet(`<h3>Respond?</h3><div class="chain">${chain.map((k,i)=>`<div>${i+1}. <b>${esc(k.o.name)}</b>: ${esc(k.c.name)}${k.t?' → '+esc(k.t.name):''}</div>`).join('')}</div><p>You can answer the last link with one of these. The last card in the chain resolves first.</p>${optsHtml(opts.map(s=>({l:s.c.name+(s.hand?' (from your hand, 1 Gold)':''),v:s,c:s.c})))}<div class="btns"><button class="btn ghost" id="mP">Pass</button></div>`,d=>{bindOpts(d,opts.map(s=>({v:s})));$('#mP').onclick=()=>d(null)})},
+ async council(p){const left=dealsLeft(p);const rs=rivals(p);const o=[];
+  rs.forEach(t=>{o.push({l:`Pact with ${t.name}`,sub:"Neither of you Challenges the other this round. Breaking it gives you +2 Signal.",v:{t,kind:'pact'}});
+   o.push({l:`Buy a card from ${t.name}`,sub:'Pay 3 Gold, take a random card from their hand.',v:{t,kind:'buy'},no:p.gold<3||!t.hand.length});
+   o.push({l:`Sell a card to ${t.name}`,sub:'Give them one card from your hand for 2 Gold.',v:{t,kind:'sell'},no:!p.hand.length||t.gold<2})});
+  const v=await sheet(`<h3>The Council</h3><p>Make up to ${left} deal${left>1?'s':''}. Gold and cards swap right away. Promises are just words: anyone can break a pact.</p>${optsHtml(o.filter(x=>!p.r.asked[x.v.t.i+x.v.kind]))}<div class="btns"><button class="btn ghost" id="mC">No more deals</button></div>`,d=>{bindOpts(d,o.filter(x=>!p.r.asked[x.v.t.i+x.v.kind]));$('#mC').onclick=()=>d(null)});
+  if(v&&v.kind==='sell'){v.card=await UI.cards(`Which card do you sell to ${v.t.name}?`,p.hand,{pick:true})}
+
+  return v},
+ councilAll:(p,inc,outs,left)=>{const acc=inc.map(()=>false);let picks=[];return sheet(`<h3>The Council</h3><p>${inc.length?'Answer the offers, then pick':'Pick'} up to ${left} deal${left===1?'':'s'} of your own. Tap <b>Done</b> when you're finished. Promises are just words: anyone can break a pact.</p>${inc.length?`<div class="lbl">Offers to you</div><div class="opts">${inc.map((o,i)=>`<div class="opt inc" data-n="${i}"><span>${esc(o.l)}${o.sub?`<br><small style="color:var(--muted)">${esc(o.sub)}</small>`:''}</span><span class="yn"><button class="y" data-n="${i}">Accept</button><button class="n on" data-n="${i}">Decline</button></span></div>`).join('')}</div>`:''}<div class="lbl" style="margin-top:12px">Your offers · <span id="cLeft">${left}</span> left</div><div class="crows">${outs.filter((o,i)=>i%3===0).map((o,r)=>`<div class="crow" style="--c:${BL[o.v.t.bl]}"><b>${esc(o.v.t.name)}</b><div>${[0,1,2].map(k=>{const i=r*3+k,x=outs[i];return `<button class="pickable cb${x.no?' no':''}" data-o="${i}">${['Pact','Buy · 3 Gold','Sell · +2 Gold'][k]}</button>`}).join('')}</div></div>`).join('')}</div><p style="font-size:12px;color:var(--muted);margin-top:8px"><b>Pact:</b> neither of you Challenges the other this round (breaking it costs 2 Signal). <b>Buy:</b> take a random card from their hand. <b>Sell:</b> give them a card you pick.</p><div class="btns"><button class="btn pri" id="cDone">Done</button></div>`,d=>{
+  $('#sheet').querySelectorAll('.yn button').forEach(b=>b.onclick=()=>{const n=+b.dataset.n;acc[n]=b.classList.contains('y');b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+  $('#sheet').querySelectorAll('.pickable').forEach(b=>b.onclick=()=>{const i=+b.dataset.o,o=outs[i];if(o.no)return;const k=picks.indexOf(i);if(k>=0)picks.splice(k,1);else{if(left<=0)return;picks.push(i);if(picks.length>left)picks.shift()}$('#sheet').querySelectorAll('.pickable').forEach(x=>x.classList.toggle('sel',picks.includes(+x.dataset.o)));$('#cLeft').textContent=left-picks.length});
+  $('#cDone').onclick=()=>d({acc,picks:picks.map(i=>outs[i].v)})})},
+ recap:(rd,rows)=>new Promise(res=>{const s=rows.slice().sort((a,b)=>b.leg-a.leg);const lead=s[0];const el=document.createElement('div');el.className='recap';
+  el.innerHTML=`<div class="rc-in"><div class="rc-t">Round ${rd} recap</div>${s.map((r,i)=>`<div class="rc-r${r.name==='You'?' me':''}" style="--c:${BL[r.bl]};--i:${i}"><b>${i+1}</b><span>${esc(r.name)}</span><em>${r.leg}</em><i class="${r.d>0?'up':r.d<0?'dn':''}">${r.d>0?'+':''}${r.d}</i></div>`).join('')}<div class="rc-n">${lead.name==='You'?'You lead the city.':esc(lead.name)+' leads by '+(lead.leg-(s[1]?s[1].leg:0))+'.'} Tap to continue</div></div>`;
+  document.body.appendChild(el);let done=false;const fin=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>{el.remove();res()},250)};setTimeout(()=>el.onclick=fin,500);setTimeout(fin,5200)}),
+ tiles(o){const t=v=>`<span class="tile ${v%2?'gold':'black'}">${v}</span>`,back=c=>`<span class="tile ${c} back"></span>`,dots=a=>a.slice().sort((x,y)=>(y%2)-(x%2)).map(v=>back(v%2?'gold':'black')).join('');
+  return sheet(`<div class="coach">The Duel · Round ${o.r} of 5</div><div class="dscore"><span>You <b>${o.me}</b></span><span>${esc(o.foe)} <b>${o.them}</b></span></div>
+  ${o.led?`<div class="led"><div>${esc(o.foe)} led</div>${back(o.led)}<div class="big">${o.led==='gold'?'Gold: a 1, 3 or 5':'Black: a 2 or 4'}</div></div>`:`<p>You lead. ${esc(o.foe)} will only see your tile's color.</p>`}
+  <div class="lbl">${esc(o.foe)} still holds</div><div class="trow small">${dots(o.theirs)}</div>
+  <div class="lbl">Your tiles</div><div class="trow">${o.tiles.map((v,i)=>`<button class="tbtn" data-i="${i}">${t(v)}</button>`).join('')}</div>
+  <p class="big" style="margin-top:10px">Higher tile wins. A 1 beats a 5. First to 3.</p>`,d=>$('#sheet').querySelectorAll('.tbtn').forEach(b=>b.onclick=()=>d(o.tiles[+b.dataset.i])))},
+ turn(p){return new Promise(r=>{turnRes=r;render()})},
+ coach(k){if(G&&G.pro)return proCoach(k);const t=TIPS[k];if(!t||seen[k]||coachOff||!G||G.mode!=='tutorial')return;seen[k]=1;return sheet(`<div class="coach">Learn to Play</div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p><div class="btns"><button class="btn ghost" id="mS">Skip tips</button><button class="btn pri" id="mOK">Got it</button></div>`,d=>{$('#mOK').onclick=()=>d();$('#mS').onclick=()=>{coachOff=true;d()}})}
+};
+
+
+/* ---------- prologue ---------- */
+const PROLOGUE=[
+ ['p01',6,'Elarion, 2105. The tallest city ever built. Glass, gold, and a promise: room for everyone.',[1.05,1.18,'0% 0%','-3% 2%']],
+ ['p02',6,"It didn't build itself. Four families raised it from the ashes of the old world.",[1.15,1.05,'2% 0%','-2% -2%']],
+ ['p03',6,'Obsidian forged its bones. Every beam, every wall, every bridge.',[1.05,1.16,'0% 3%','0% -2%']],
+ ['p04',6,'Velo laid its roads, and learned every shortcut the maps forgot.',[1.08,1.18,'-3% 0%','3% -1%']],
+ ['p05',6,'Nyra kept its secrets. Every name. Every debt. Every whisper.',[1.18,1.06,'0% -2%','0% 2%']],
+ ['p06',6,'Concord gave it a voice, and a seat at the table for every family.',[1.05,1.15,'2% 2%','-1% -2%']],
+ ['p07',6,'Then the Onyx Order came. They spoke softly. They promised safety.',[1.04,1.14,'0% 4%','0% -3%']],
+ ['p08',8,'They built the Veyl. Ten thousand eyes in the sky that never close. The louder you are, the closer they look.',[1.06,1.2,'0% 0%','0% 3%']],
+ ['p09',5,'They crowned a king who answers to no one.',[1.2,1.06,'0% -4%','0% 0%']],
+ ['p10',6,"And they sent their Inspector, to remind the families who's really in charge.",[1.05,1.15,'0% 2%','0% -3%']],
+ ['p11',8,'Now the founders are old, and their heirs are hungry. The Order has made one thing clear: Legacy decides who rules.',[1.04,1.18,'0% 4%','0% -4%']],
+ ['p12',8,'So make your deals. Break them when you have to. Keep your secrets close and your Signal low. Everyone at this table wants the same city.',[1.15,1.04,'-2% 0%','2% 0%']]];
+let PL={timers:[],ac:null,nodes:[]};
+function plAudio(){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;const c=new A();PL.ac=c;const m=c.createGain();m.gain.value=0;m.connect(c.destination);m.gain.linearRampToValueAtTime(.32,c.currentTime+4);PL.m=m;
+ const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=520;lp.Q.value=4;lp.connect(m);
+ const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.07;lg.gain.value=260;lfo.connect(lg).connect(lp.frequency);lfo.start();PL.nodes.push(lfo);
+ [55,55.4,82.4,110.2].forEach((f,i)=>{const o=c.createOscillator();o.type=i<2?'sawtooth':'triangle';o.frequency.value=f;const g=c.createGain();g.gain.value=i<2?.22:.12;o.connect(g).connect(lp);o.start();PL.nodes.push(o)});
+ PL.lp=lp}catch(e){}}
+function plHit(big){const c=PL.ac;if(!c||!PL.m)return;const t=c.currentTime;const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(big?70:90,t);o.frequency.exponentialRampToValueAtTime(big?30:45,t+1.2);g.gain.setValueAtTime(big?.9:.45,t);g.gain.exponentialRampToValueAtTime(.001,t+(big?3:1.6));o.connect(g).connect(PL.m);o.start(t);o.stop(t+3.2)}
+function plSwell(){const c=PL.ac;if(!c||!PL.lp)return;PL.lp.frequency.cancelScheduledValues(c.currentTime);PL.lp.frequency.linearRampToValueAtTime(2200,c.currentTime+5);
+ [220,277.2,329.6,440].forEach((f,i)=>{const o=c.createOscillator();o.type='sine';o.frequency.value=f;const g=c.createGain();g.gain.value=0;g.gain.linearRampToValueAtTime(.07,c.currentTime+3+i*.4);o.connect(g).connect(PL.m);o.start();PL.nodes.push(o)})}
+function plStop(){try{const v=$('#plVid');v.pause();setTimeout(()=>{v.style.display='none'},1250)}catch(e){}PL.timers.forEach(clearTimeout);PL.timers=[];const c=PL.ac;if(c&&PL.m){PL.m.gain.cancelScheduledValues(c.currentTime);PL.m.gain.setValueAtTime(PL.m.gain.value,c.currentTime);PL.m.gain.linearRampToValueAtTime(0,c.currentTime+1.2);setTimeout(()=>{try{PL.nodes.forEach(n=>n.stop());c.close()}catch(e){}PL.nodes=[];PL.ac=null},1400)}
+ const el=$('#prologue');el.style.transition='opacity 1.2s';el.style.opacity=0;setTimeout(()=>{el.classList.remove('on');el.style.opacity=1},1250);try{localStorage.setItem('hl-prologue2','1')}catch(e){}if(window.__plAfter){const f=window.__plAfter;window.__plAfter=null;setTimeout(f,1300)}}
+function plRun(){$('#plStart').style.display='none';const v=$('#plVid');v.style.display='block';v.currentTime=0;v.muted=false;
+ v.onended=()=>setTimeout(plStop,600);const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{v.muted=true;v.play().catch(()=>{})})}
+function playPrologue(){const el=$('#prologue');el.classList.add('on');el.style.opacity=1;$('#plStart').style.display='';$('#plTitle').classList.remove('show');$('#plTxt').classList.remove('show');['#plA','#plB'].forEach(s=>$(s).classList.remove('show'));
+ $('#plGo').onclick=plRun;$('#plNo').onclick=plStop;$('#plSkip').onclick=plStop}
+setTimeout(()=>{let seen=false;try{seen=localStorage.getItem('hl-prologue2')==='1'}catch(e){}if(!seen&&!location.search.includes('shim'))playPrologue()},0);
+
+/* ---------- pro training (private) ---------- */
+const PRO=[
+ {bl:'Obsidian',riv:1,name:'Build the Wall',sub:'Obsidian vs 1 rival',skill:'Board control. Stack big Heirs, protect them, then attack in rounds 4 to 6.',
+  t:{event1:'Read the Event before anything. If it punishes Moves or Challenges, plan around it this round.',
+   council:'1v1 Council: a pact keeps your rival off you early while you build. Take it if it\'s offered, but plan to break it in round 4 or later.',
+   turn1:'Round 1 plan: play your biggest Heir, set a Cover-Up face down, and do NOT Challenge. Keep at least 1 Gold.',
+   turn2:'Round 2 plan: second Heir. If you have Pour the Foundation or Close Ranks, push your Heirs to 6+ Presence. Only Challenge with a 2 point edge.',
+   turn3:'Round 3 plan: fill your third slot. If the Inspector is in front of you, slide it back now.',
+   turn4:'Attack window opens. Hammer Down or Overtime lets you win two Challenges in one turn. Every Exile slows their Legacy for the rest of the game.',
+   turn5:'Keep the pressure on, but if your Signal is 5 or more, skip Moves and Challenge with Heirs only.',
+   turn6:'Last big attack round. After this, protect what you have.',
+   turn7:'Stop attacking unless it\'s free. Lower your Signal and keep Cover-Ups up.',
+   turn8:'Final turn. Union Dues or any Legacy you can grab safely. Don\'t give them a last-second Challenge.',
+   trial:'Trials are worth 5 Legacy. Obsidian is slow at scoring, so take Trials seriously.',duel:'Duels: the loser drops 5 Legacy AND their strongest Heir. Play it safe if you\'re ahead.'}},
+ {bl:'Nyra',riv:2,name:'Stay Quiet, Know Everything',sub:'Nyra vs 2 rivals',skill:'Information and patience. Let the other two fight, push the leader into a raid.',
+  t:{event1:'Read the Event. Nyra wins by planning ahead, and Events are the easiest thing to plan around.',
+   council:'Make a pact with whoever is NOT in the lead. You\'re safer, and the leader has to go through your partner.',
+   turn1:'Round 1 plan: a cheap Heir, then peek at a rival\'s face-down cards with Second Look, Cold Read or Dossier. Keep your Signal at 1 or 2.',
+   turn2:'Round 2 plan: set a Glitch. Nyra Glitches cost no Signal, so they\'re free pressure.',
+   turn3:'Round 3 plan: build quietly. If you can see the next Event or a Trial is coming, save Gold for it.',
+   turn4:'Now hit the leader. Burn Notice and Paper Trail raise their Signal. Your goal is to push them to 10 so the Order raids them.',
+   turn5:'Keep feeding the leader Signal. Never Challenge them yourself if you don\'t have to.',
+   turn6:'Check the Signal meters. Whoever is at 8 or 9 is one push from a raid. Make it happen.',
+   turn7:'Time to score for yourself. Julian Ellery and Seraphine Dubois pay off when rivals get louder.',
+   turn8:'Final turn. Stay quiet, take safe Legacy, and let the raids you caused decide it.',
+   trial:'Trials are where quiet players catch up. 5 Legacy is huge for Nyra.',duel:'Avoid Duels if you can. Nyra Heirs are small and losing one hurts.'}},
+ {bl:'Concord',riv:3,name:'Run the Table',sub:'Concord vs 3 rivals',skill:'Politics and the King. Make deals, hold the King, let everyone else fight.',
+  t:{event1:'Read the Event. Concord makes its living in the Council, so notice anything that blocks deals.',
+   council:'Use every deal you have. Concord gets more than anyone. Pacts with two rivals means two people who can\'t safely attack you.',
+   turn1:'Round 1 plan: play an Heir that gives extra deals, like Lorraine Merriweather or Bernadette Hughes. Finishing round 1 in last place is fine, because the King goes to last place.',
+   turn2:'If the King is in front of you, read his Demand. Holding him to the end is worth 10 Legacy, and Concord can afford the limits.',
+   turn3:'Keep the King happy. Earmark gives you Gold for Tribute, and Quid Pro Quo gives you Legacy.',
+   turn4:'Coalition with whoever is in second place, then aim Impeachment or Recount at the leader.',
+   turn5:'If anyone breaks a pact with you, Percival Dunn pays you 3 Legacy. Let them.',
+   turn6:'Count to the end. Who can reach 60 before round 8? That player is everyone\'s target, so point the table at them.',
+   turn7:'Protect the King. Odette Marchand can bring him back once per game.',
+   turn8:'Final turn. Keep Diplomatic Immunity face down so nobody can knock you out of first.',
+   trial:'Win Trials. Valencia Sutton turns a Trial win into 8 Legacy.',duel:'Stay out of Duels. Concord Heirs aren\'t built to fight.'}}];
+let proSeen={};
+function proDone(){try{return JSON.parse(localStorage.getItem('hl-prodone')||'[]')}catch(e){return[]}}
+function proTap(){window.__pt=(window.__pt||0)+1;clearTimeout(window.__ptT);window.__ptT=setTimeout(()=>window.__pt=0,1500);if(window.__pt>=3){try{localStorage.setItem('hl-pro','1')}catch(e){}window.__proOn=1;$('#proBtn').style.display='';window.__pt=0}}
+function proInit(){let on=window.__proOn;try{on=on||localStorage.getItem('hl-pro')==='1'}catch(e){}if(on)$('#proBtn').style.display=''}
+function openPro(){const d=proDone();$('#proBody').innerHTML=`<p style="color:#cfc6b2;margin:0 0 14px">Three coached games. A Pro Coach pops in every round with exactly what to do and reads the table with you. Play them in order.</p>`+PRO.map((L,i)=>`<button class="btn" style="text-align:left;display:block;width:100%;margin:0 0 10px;padding:14px" onclick="startPro(${i})"><div style="font-family:Cinzel,serif;color:#e2b85c">${d.includes(i)?'✓ ':''}Game ${i+1}: ${L.name}</div><div style="font-size:12px;opacity:.8;margin-top:3px">${L.sub}</div><div style="font-size:12px;opacity:.7;margin-top:6px;font-weight:400">${L.skill}</div></button>`).join('');go('proScr')}
+async function startPro(i){const L=PRO[i];proSeen={};mode='full';pickBl=L.bl;nRiv=L.riv;newGame(L.bl,L.riv,false,'full');G.pro=i+1;G.proI=i;coachOff=false;$('#ticker').innerHTML='';go('game');SFX.shuffle();render();
+ await UI.info(`Pro Training · Game ${i+1}: ${L.name}`,`You play ${L.bl} against ${L.riv} rival${L.riv>1?'s':''}. ${L.skill} The Pro Coach will check in every round.`);
+ const res=await run();if(res.rank[0]===me){try{const d=proDone();if(!d.includes(i)){d.push(i);localStorage.setItem('hl-prodone',JSON.stringify(d))}}catch(e){}}showOver(res)}
+function proLive(){const out=[];if(!me)return'';const lead=G.players.slice().sort((a,b)=>b.legacy-a.legacy)[0];
+ if(me.signal>=8)out.push(`Your Signal is ${me.signal}. You're close to a raid. Lower it this turn or play nothing loud.`);else if(me.signal>=5)out.push(`Your Signal is ${me.signal}. At 6 the Veyl locks on. Be careful with Moves.`);
+ if(hasInsp(me))out.push(me.gold>=3?'The Inspector is in front of you. Slide it to a rival (3 Gold) before you do anything else.':'The Inspector is in front of you and you can\'t afford to slide it yet. Save 3 Gold.');
+ if(hasKing(me)&&G.kingD&&DEMANDS[G.kingD])out.push(`The King demands ${DEMANDS[G.kingD].n}: ${DEMANDS[G.kingD].t}`);
+ const second=G.players.filter(q=>q!==me).sort((a,b)=>b.legacy-a.legacy)[0];if(lead===me&&second&&me.legacy>second.legacy&&G.round<=4&&G.round>=1)out.push('You\'re in the lead early, which makes you the Inspector\'s next stop. Consider slowing down.');
+ else if(lead!==me&&lead.legacy>=45)out.push(`${lead.name} has ${lead.legacy} Legacy and could hit 60. They're the target now.`);
+ if(G.cur===me&&(me.r||{}).phase==='recruit'&&me.hand.some(c=>c.type==='Heir'&&!canPlay(me,c)))out.push('You have a playable Heir. Play it first, before any Move.');
+ if(me.gold<=1&&G.cur===me)out.push('You\'re nearly out of Gold. Don\'t spend your last one unless it wins something.');
+ return out.join(' ')}
+function proCoach(k){if(proSeen[k]||coachOff)return;const L=PRO[G.proI];if(!L)return;const base=L.t[k]||(k.startsWith('cleanup')?'End of round. Check every Signal meter and who is leading.':k.startsWith('event')?'New Event. Read it and adjust your plan.':null);if(!base)return;proSeen[k]=1;const live=proLive();
+ return sheet(`<div class="coach">Pro Coach · Game ${G.proI+1}</div><h3>${esc(L.name)}: round ${G.round}</h3><p>${esc(base)}</p>${live?`<p style="color:#e2b85c">${esc(live)}</p>`:''}<div class="btns"><button class="btn ghost" id="mS">Mute coach</button><button class="btn pri" id="mOK">Got it</button></div>`,d=>{$('#mOK').onclick=()=>d();$('#mS').onclick=()=>{coachOff=true;d()}})}
+setTimeout(proInit,0);
+
+const TIPS={
+ welcome:['Welcome to Elarion','This is a guided game against one rival, 3 rounds long. Tips like this one will pop up the first time each part of the game comes up. Tap Got it to keep going, or Skip tips if you already know how to play. You play Obsidian, the Bloodline with the strongest Heirs. Whoever has the most Legacy at the end of round 3 wins.'],
+ event1:['Reading the table','Your rival sits at the top. The middle is the board: their Heirs above the line, yours below it. Your hand is at the bottom, and if you have a lot of cards you can swipe it sideways. Your Gold, Signal and Legacy are in the bar above your hand. Every round starts with an Event that hits everyone. Tap the Event chip in the middle to read it again any time.'],
+ turn1:['Your first turn','Every turn you draw 2 cards. Tap a card in your hand to see it, then tap Play. Start with an Heir. Heirs are your people on the board, and the big number on them is their Presence, which is their strength. You can play 1 Heir a turn and have up to 3 on the board. The cost in the top corner is in Gold. Your Gold is in the bar above your hand.'],
+ 'after-Heir':['Your Heir is on the board','Heirs stay on the board until they lose a Challenge. Tap one any time to see its options: Challenge, its ability, or Ascend. In round 1 nobody can Challenge, so build your board. You still have cards, so try setting a Glitch or Cover-Up face down, or play a Move.'],
+ 'after-Glitch':['That\'s a Glitch','A Glitch is a trap. It sits face down in one of your 2 slots until a rival does the thing printed on it, then the game asks if you want to spring it. Your rival only sees the back of the card. When you\'re done, tap End turn.'],
+ 'after-Cover-Up':['That\'s a Cover-Up','A Cover-Up is a shield. It sits face down and cancels something aimed at you when the time is right, or cancels a rival\'s Cover-Up. You have 2 face-down slots, so choose what you keep there. When you\'re done, tap End turn.'],
+ 'after-Move':['Moves score now, but they\'re loud','A Move happens once and goes to your discard pile. It scores the Legacy in its gold crest right away. Most Moves also add Signal, shown by the eye pips on the card. Signal is how much the Order is watching you. Keep an eye on the meter next to your Gold.'],
+ rival1:['Your rival\'s turn','Now your rival plays. Their cards show up in the middle and the feed under the board tells you what happened. If they do something one of your face-down cards can answer, the game will stop and ask you. Otherwise, just watch.'],
+ cleanup1:['End of the round','Everyone gains 2 Gold. Then the Order checks Signal. At 6 or more you are Watched and gain 1 extra Signal every round. At 10 you get Raided: red lights hit your door, the power and water go off, you lose 8 Legacy and your Signal resets. Three Raids and the Order erases you from the game.'],
+ council:['The Council','Before turns, you can make 1 deal with a rival. Pact: neither of you Challenges the other this round. It isn\'t enforced, but breaking it costs you 2 Signal. Buy: pay 3 Gold for a random card from their hand. Sell: give them a card for 2 Gold. Heirs are never traded. You can always skip.'],
+ turn2:['Time to Challenge','From round 2 you can Challenge. Tap one of your Heirs and pick Challenge, then pick a rival Heir. Higher Presence wins. Watch out: their face-down cards could be traps. You get 1 Challenge a turn.'],
+ attack:['How a Challenge works','Your Heir\'s Presence goes up against the rival Heir\'s Presence, plus any boosts from cards. Highest total wins and a tie goes to the defender. The winner scores 3 Legacy and the losing Heir is Exiled. Pick fights you can win, and use Moves and Glitches to tip the close ones.'],
+ defend:['You\'re being Challenged','Your rival is coming for one of your Heirs. A tie goes to you, the defender. If you have a face-down Cover-Up that can answer a Challenge, the game will ask if you want to flip it first.'],
+ rival2:['Watch what they Challenge','Your rival can Challenge now too. Heirs with low Presence are easy targets. Bonds, bets and Cover-Ups are how you protect them.'],
+ chain:['A chain','Someone played a card and you can answer it with one of your face-down cards. If you do, they can answer you back. When nobody answers, the chain resolves from the last card back to the first, so the last word wins. Every answer that resolves scores 1 extra Legacy. You can always pass.'],
+ cleanup2:['One round left','Round 3 always ends with a Trial, so save some Gold for it. In a full game, Trials only happen when the Arbiter is called: a crackdown Event, someone rising too fast, or a loud city.'],
+ watched:['You\'re Watched','Your Signal is 6 or more, so the Order adds 1 more at the end of every round. Go quiet: play Heirs and face-down cards instead of loud Moves, and look for cards that lower Signal. Hit 10 and you get Raided.'],
+ ascend:['Ascension','Ascension lets one Heir give everything to another. Tap the Heir you want to keep and pick Ascend. You need: round 2 or later, two Heirs of the same Bloodline that were both on your board before this round, 3 Gold, and room for 2 more Signal. The kept Heir gets half the other one\'s Presence and both abilities, and you score 2 Legacy. Only one Ascended Heir at a time.'],
+ turn3:['Last round','Bonds: some Heirs are linked. Get both on your board and they each gain 1 Presence. If your Ascend button is greyed out, it tells you which rule you\'re missing. Spend what you need, but keep a little Gold for the Final Trial.'],
+ rival3:['Their last turn','Your rival gets one more turn before the Final Trial. Hold your face-down cards for the moments that matter.'],
+ trial:['The Arbiter calls a Trial','A Trial is a mind game everyone plays in secret. You get its rules right before it starts. The winner gets 5 Legacy. Last place is Marked and loses 3 Legacy. You can pay the Arbiter 1 Gold for a clue about your rival before you commit.'],
+ duel:['The Duel','The Arbiter picks one of three head-to-head games at random: The Count, Three Doors or The Squeeze. You get the rules right before it starts. The loser drops 5 Legacy and loses their strongest Heir.']};
+function tick(t){const d=document.createElement('div');d.textContent=t;const tk=$('#ticker');tk.appendChild(d);while(tk.children.length>7)tk.firstChild.remove()}
+
+/* ---------- table render ---------- */
+const meter=(n,c)=>`<span class="meter" style="--sig:${n>=8?'#ff4d6a':n>=5?'#f0a64a':c}">${Array.from({length:10},(_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</span>`;
+function tags(p){const t=[];if(p.out)return'<div class="tags"><span class="tag2 red">ERASED · GHOST</span></div>';if(p.g&&p.g.raids)t.push(`<span class="tag2 ${p.g.raids>=2?'red':''}">RAIDS ${p.g.raids}/3</span>`);if(hasInsp(p))t.push('<span class="tag2 red">HAS THE INSPECTOR</span>');if(hasKing(p))t.push('<span class="tag2">HAS THE KING'+(G.kingD&&DEMANDS[G.kingD]?': '+DEMANDS[G.kingD].n.toUpperCase():'')+'</span>');if(p.marked)t.push('<span class="tag2 red">MARKED</span>');if(p.r&&p.r.detained)t.push('<span class="tag2 red">DETAINED</span>');if(p.signal>=8)t.push('<span class="tag2 red">RAID RISK</span>');else if(p.signal>=6)t.push('<span class="tag2">WATCHED</span>');if(p.held&&p.held.length)t.push(`<span class="tag2">HOLDING ${p.held.length}</span>`);return t.length?`<div class="tags">${t.join('')}</div>`:''}
+function trialWatch(){try{if(!G||G.mode==='starter'||G.phase==='Over'||!G.round)return null;const P=G.players,why=trialCall();
+ if(why)return{on:1,label:'Trial tonight',why};const mi=Math.round(WIN*.6),avg=P.reduce((s,p)=>s+p.signal,0)/P.length;
+ const climb=P.filter(p=>!p.out&&(p.r||{}).startLeg<mi).reduce((m,p)=>Math.max(m,p.legacy),0);
+ const lr=G.rounds-G.round;const near=climb>=mi-6||avg>=4.5||lr===1;
+ return{on:0,near,label:`Trial watch · ${climb}/${mi} · Signal ${avg.toFixed(1)}/6`,climb,mi,avg,lr}}catch(e){return null}}
+let LEGP=null;function floatScores(P){if(!LEGP||LEGP.g!==G){LEGP={g:G,v:P.map(p=>p.legacy)};return}
+ const riv=[...document.querySelectorAll('#rivals .rival')];let ri=0;P.forEach((p,i)=>{const d=p.legacy-LEGP.v[i];const host=p===me?document.querySelector('#mestat .mehead'):riv[ri];if(p!==me)ri++;if(d&&host){const f=document.createElement('span');f.className='fscore '+(d>0?'up':'dn');f.textContent=(d>0?'+':'')+d;host.style.position='relative';host.appendChild(f);setTimeout(()=>f.remove(),1500)}});LEGP.v=P.map(p=>p.legacy)}
+
+/* ---------- table FX: coins, signal, legacy, banners ---------- */
+let FXS=null;
+function fxHost(p,P){if(p===me)return document.querySelector('#mestat .gold')||document.querySelector('#mestat');const RV=P.filter(q=>q!==me);return document.querySelectorAll('#rivals .rival')[RV.indexOf(p)]}
+function fxPort(p,P){if(p===me)return document.querySelector('#mestat .pt');const h=fxHost(p,P);return h&&h.querySelector('.pt')}
+function fxCenter(el){const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]}
+function coinEl(x,y){const c=document.createElement('div');c.className='fxcoin';c.style.left=x+'px';c.style.top=y+'px';c.innerHTML='<i></i>';document.body.appendChild(c);return c}
+function fxCoinPop(el,n){if(!el)return;const[x,y]=fxCenter(el);const k=Math.min(3,Math.abs(n));for(let i=0;i<k;i++){const c=coinEl(x+(i-(k-1)/2)*14,y);c.classList.add(n>0?'up':'down');c.style.animationDelay=(i*90)+'ms';setTimeout(()=>c.remove(),1500+i*90)}
+ const t=document.createElement('div');t.className='fxtxt gold';t.textContent=(n>0?'+':'−')+Math.abs(n)+' Gold';t.style.left=Math.max(40,Math.min(innerWidth-40,x))+'px';t.style.top=(y-18)+'px';document.body.appendChild(t);setTimeout(()=>t.remove(),1500);el.classList.remove('fxbump');void el.offsetWidth;el.classList.add('fxbump')}
+function fxCoinFly(a,b,n){if(!a||!b)return;const[x1,y1]=fxCenter(a),[x2,y2]=fxCenter(b);const k=Math.min(3,n);for(let i=0;i<k;i++){const c=coinEl(x1,y1);c.classList.add('fly');c.style.setProperty('--dx',(x2-x1)+'px');c.style.setProperty('--dy',(y2-y1)+'px');c.style.animationDelay=(i*120)+'ms';setTimeout(()=>c.remove(),1100+i*120)}
+ setTimeout(()=>{b.classList.remove('fxbump');void b.offsetWidth;b.classList.add('fxbump');const[x,y]=fxCenter(b);const t=document.createElement('div');t.className='fxtxt gold';t.textContent='+'+n+' Gold';t.style.left=x+'px';t.style.top=(y-18)+'px';document.body.appendChild(t);setTimeout(()=>t.remove(),1400)},800)}
+function fxBanner(txt,sub){const b=document.createElement('div');b.className='fxbanner';b.innerHTML=`<b>${txt}</b>${sub?`<span>${sub}</span>`:''}`;document.body.appendChild(b);setTimeout(()=>b.remove(),1900)}
+function fxDiffs(P){if(!FXS||FXS.g!==G){FXS={g:G,gold:P.map(p=>p.gold),sig:P.map(p=>p.signal),leg:P.map(p=>p.legacy),my:isMyTurn(),round:G.round};return}
+ const dg=P.map((p,i)=>p.gold-FXS.gold[i]);const gains=[],losses=[];dg.forEach((d,i)=>{if(d>0)gains.push(i);if(d<0)losses.push(i)});
+ let coins=0;
+ if(gains.length===1&&losses.length===1&&dg[gains[0]]===-dg[losses[0]]){fxCoinFly(fxHost(P[losses[0]],P),fxHost(P[gains[0]],P),dg[gains[0]]);coins=dg[gains[0]]}
+ else{gains.forEach(i=>{fxCoinPop(fxHost(P[i],P),dg[i]);coins=Math.max(coins,dg[i])});losses.forEach(i=>fxCoinPop(fxHost(P[i],P),dg[i]))}
+ if(coins||losses.length)try{SFX.coin(Math.max(1,coins))}catch(e){}
+ let alarm=0;P.forEach((p,i)=>{const d=p.signal-FXS.sig[i];if(d>0){const el=fxPort(p,P);if(el){el.classList.remove('fxsig');void el.offsetWidth;el.classList.add('fxsig');const[x,y]=fxCenter(el);const t=document.createElement('div');t.className='fxtxt sig';t.textContent='+'+d+' Signal';t.style.left=Math.max(44,Math.min(innerWidth-44,x))+'px';t.style.top=(y-10)+'px';document.body.appendChild(t);setTimeout(()=>t.remove(),1500)}if(p===me||p.signal>=RAID-2)alarm=1}
+  const dl=p.legacy-FXS.leg[i];if(dl>0){const h=p===me?document.querySelector('#mestat .lg'):(fxHost(p,P)||{}).querySelector&&fxHost(p,P).querySelector('.lg');if(h){h.classList.remove('fxleg');void h.offsetWidth;h.classList.add('fxleg')}}});
+ if(alarm)try{SFX.alarm()}catch(e){}
+ const my=isMyTurn();if(G.round!==FXS.round&&G.round<=G.rounds){fxBanner('Round '+['','I','II','III','IV','V','VI','VII','VIII'][G.round],G.event&&C[G.event]?C[G.event].name:'')}
+ else if(my&&!FXS.my){fxBanner('Your turn');try{SFX.chime()}catch(e){}}
+ FXS={g:G,gold:P.map(p=>p.gold),sig:P.map(p=>p.signal),leg:P.map(p=>p.legacy),my,round:G.round}}
+const LEAD={Nyra:'philippa-sloane-the-keeper-of-names',Obsidian:'ondine-graves-the-matriarch',Velo:'danielle-rowe-the-matriarch',Concord:'lorraine-merriweather-the-chief-of-staff'};
+let PREV=null;function render(){if(!G)return;const P=G.players;me=P[MYSEAT]||P[0];const pv=PREV&&PREV.g===G?PREV:{g:G,hand:me.hand.slice(),board:me.board.map(h=>h.c.id),rb:{}};$('#table').classList.toggle('duo',P.length===2);
+ $('#ph').textContent=G.phase==='Over'?'Game over':`${G.mode==='quick'?'Quick · ':G.mode==='tutorial'?'Tutorial · ':G.mode==='starter'?'Starter · ':''}Round ${Math.max(1,Math.min(G.round,G.rounds))} of ${G.rounds} · ${G.phase}`;
+ const RV=P.filter(p=>p!==me),sgw=p=>Math.min(100,Math.round(p.signal/RAID*100));
+ $('#rivals').innerHTML=RV.map(p=>`<div class="rival${G.cur===p?' cur':''}${p.out?' ghost':''}" style="--c:${BL[p.bl]}"><div class="rtop"><div class="pt" style="background-image:url(${img(LEAD[p.bl]||LEAD.Nyra)})"></div><div class="lg">${p.legacy}<small>LEGACY</small></div></div><div class="nm">${esc(p.name)}</div><div class="meta"><span>Gold <b>${p.gold}</b></span><span>Signal <b>${p.signal}</b></span></div><div class="hb">${'<i></i>'.repeat(Math.min(10,p.hand.length))}</div><div class="sg"><b style="width:${sgw(p)}%"></b></div>${tags(p)}</div>`).join('');
+ $('#rrow').innerHTML=RV.map(p=>`<div class="rg" style="--c:${BL[p.bl]}">${p.board.map((h,i)=>`<button class="mini" data-r="${p.i}" data-h="${i}"><img src="${img(h.c.id)}" alt=""><span class="pv">${pres(p,h)}</span></button>`).join('')||'<span class="none">No Heirs</span>'}${p.set.map((s,i)=>`<button class="mini fd" data-r="${p.i}" data-s="${i}"><img src="${img(s.shown?s.c.id:'back')}" alt=""></button>`).join('')}</div>`).join('');
+ $('#chips').innerHTML=[G.event&&['Event',G.event],G.trial&&['Trial',G.trial]].filter(Boolean).map(([k,id])=>`<button class="chip" data-c="${id}"><img src="${img(id)}" alt="">${k}: ${esc(C[id].name)}</button>`).join('')+`<button class="chip" data-ag="1" style="padding-left:10px">Your Agenda</button>`;
+ {const tw=trialWatch();if(tw){$('#chips').insertAdjacentHTML('afterbegin',`<button class="chip tw${tw.on?' on':''}${tw.near?' near':''}" data-tw="1"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M4 7h16M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg>${tw.label}</button>`);if(tw.on&&!window.__twOn){window.__twOn=1;try{SFX.flip()}catch(e){}const t=document.createElement('div');t.className='twtoast';t.innerHTML='<b>The Arbiter is watching</b><span>A Trial will be called at the end of this round</span>';document.body.appendChild(t);setTimeout(()=>t.remove(),4200)}if(!tw.on)window.__twOn=0}}
+ const my=isMyTurn();
+ $('#mrow').innerHTML=`<div class="fdcol">${[0,1].map(i=>{const s=me.set[i];return s?`<button class="card fd" data-ms="${i}"><img src="${img(s.c.id)}" alt=""></button>`:'<div class="card fd empty"></div>'}).join('')}</div><div class="hslots">${[0,1,2].map(i=>{const h=me.board[i];return h?`<button class="card${h.used&&Object.values(h.used).includes(G.round)?' used':''}${my&&!busy&&canChal(me)&&heirCan(me,h)&&targets(me).length?' can atk':''}" data-mh="${i}"><img src="${img(h.c.id)}" alt="${esc(h.c.name)}"><span class="pv">${pres(me,h)}</span>${h.asc?'<span class="asc">ASCENDED</span>':''}</button>`:'<div class="card empty"><span>HEIR</span></div>'}).join('')}</div>`;
+ {const n=me.hand.length;$('#mestat').innerHTML=`<div class="mehead" style="--c:${BL[me.bl]}"><div class="pt" style="background-image:url(${img(LEAD[me.bl]||LEAD.Nyra)})"></div><div><div class="lg">${me.legacy}<small>LEGACY</small></div><div class="meta"><span>${me.bl}</span><span class="sigm">Signal ${meter(me.signal,BL[me.bl])}<b>${me.signal}</b></span><span>Hand <b>${n}</b></span></div></div><div class="gold"><div class="lg">${me.gold}<small>GOLD</small></div></div></div>${tags(me)}`;$('#me').innerHTML=`<div class="hand">${me.hand.map((c,i)=>{const a=i-(n-1)/2;return `<button class="card${my&&canPlay(me,c)?' dim':''}${my&&!busy&&!canPlay(me,c)?' can':''}" data-hc="${i}" style="--a:${(a*2.4).toFixed(1)}deg;--y:${(a*a*1.1).toFixed(1)}px;z-index:${i+1}"><img src="${img(c.id)}" alt="${esc(c.name)}">${my&&!canPlay(me,c)&&comboHint(me,c)?'<span class="combo">COMBO</span>':''}</button>`}).join('')||'<span class="big">No cards in hand</span>'}</div>`;
+  const hd=$('#me .hand'),cs=[...hd.querySelectorAll('.card')];hd.classList.remove('scroll');if(cs.length>1){const W=hd.clientWidth-12,cw=cs[0].offsetWidth||80,ov=Math.max(-cw*.08,(cs.length*cw-W)/(cs.length-1));
+   if(ov>cw*.38){hd.classList.add('scroll');const sl=window.__handScroll||0;hd.scrollLeft=sl;hd.onscroll=()=>{window.__handScroll=hd.scrollLeft};hd.onwheel=e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){hd.scrollLeft+=e.deltaY;e.preventDefault()}};
+    if(!hd.parentNode.querySelector('.hscroll'))hd.insertAdjacentHTML('afterend','<div class="hscroll">Swipe to see all '+cs.length+' cards</div>')}
+   else cs.forEach((el,k)=>{if(k)el.style.marginLeft=(-ov)+'px'})}}
+ $('#hint').innerHTML=my?(busy||NET.waiting?'Resolving…':nextStep()):G.phase==='Over'?'':G.cur?`${G.cur.name} is taking their turn…`:'';
+ floatScores(P);try{fxDiffs(P)}catch(e){}
+ {const hn=me.hand.filter(c=>!pv.hand.includes(c)).length,bn=me.board.filter(h=>!pv.board.includes(h.c.id)).length;let rbn=0;P.forEach(p=>{if(p!==me){const o=pv.rb[p.i]||[];if(p.board.some(h=>!o.includes(h.c.id)))rbn++}});
+  document.querySelectorAll('#me .hand .card').forEach((el,i)=>{if(!pv.hand.includes(me.hand[i]))el.classList.add('deal')});document.querySelectorAll('#me [data-mh]').forEach(el=>{if(!pv.board.includes(me.board[+el.dataset.mh].c.id))el.classList.add('drop')});
+  document.querySelectorAll('#rrow .mini[data-h]').forEach(el=>{const p=P[+el.dataset.r];if(PREV&&!(pv.rb[p.i]||[]).includes(p.board[+el.dataset.h].c.id))el.classList.add('drop')});
+  if(PREV){if(hn)SFX.draw(hn);if(bn||rbn)SFX.place()}PREV={g:G,hand:me.hand.slice(),board:me.board.map(h=>h.c.id),rb:Object.fromEntries(P.map(p=>[p.i,p.board.map(h=>h.c.id)]))}}
+ {const ph=(G.online&&NET.client?(window.__tp||''):((me.r||{}).phase))||'recruit';const PH=[['recruit','Recruit'],['scheme','Scheme'],['challenge','Challenge']];
+ const strip=my?`<div class="yt">Your turn</div><div class="phases">${PH.map(([k,l])=>`<span class="${k===ph?'on':''}">${l}</span>`).join('<i>›</i>')}</div><div class="left">${me.gold} Gold · ${(me.r||{}).heir?'Heir played':'Heir ready'} · ${Math.max(0,chalMax(me)-((me.r||{}).chal||0))} Challenge${chalMax(me)-((me.r||{}).chal||0)===1?'':'s'} left</div>`:'';
+ const ib=my&&hasInsp(me)&&me.gold>=3?`<button class="btn ghost" id="passI"${busy||NET.waiting?' disabled':''}>Slide the Inspector (3 Gold)</button>`:'';
+ $('#endbar').innerHTML=my?`<div class="ebl">${strip}</div><div class="eb">${ib}<button class="btn pri${nextStep().startsWith('<b>Nothing')?' done':''}" id="endT"${busy||NET.waiting?' disabled':''}>End turn</button></div>`:(G.cur&&G.phase!=='Over'?`<div class="ebl"><div class="yt dim">${esc(G.cur.name)}'s turn</div></div>`:'');
+ if(my&&!busy&&!NET.waiting&&$('#passI'))$('#passI').onclick=()=>doAct({a:'insp'})}if(my&&!busy&&!NET.waiting)$('#endT').onclick=()=>{if(NET.client)return NET.act({a:'end'});const r=turnRes;turnRes=null;render();r()}}
+function nextStep(){const ph=(me.r||{}).phase||'recruit';const playable=me.hand.filter(c=>!canPlay(me,c));const heir=playable.some(c=>c.type==='Heir');const other=playable.some(c=>c.type!=='Heir');const atk=canChal(me)&&me.board.some(h=>heirCan(me,h))&&targets(me).length;
+ let t;if(heir&&ph==='recruit')t='<b>Next:</b> play an Heir. The glowing cards in your hand are ones you can play.';
+ else if(other)t=atk?'<b>Next:</b> play a glowing card, or tap a glowing Heir on your board to Challenge.':'<b>Next:</b> play a glowing card from your hand.';
+ else if(atk)t='<b>Next:</b> tap a glowing Heir on your board to Challenge a rival.';
+ else t='<b>Nothing left to do.</b> Tap End turn.';
+ if(hasInsp(me)&&me.gold>=3)t+=' You can also slide the Inspector away.';return t}
+function isMyTurn(){return!!G&&G.cur===me&&(NET.client?!!NET.myTurn:!!turnRes)}
+function doAct(a,c){if(NET.client)return NET.act(a);act(async()=>{const n=me.board.length,s=me.set.length;await runAct(me,a);if(a.a==='play'&&c&&(me.board.length>n||me.set.length>s||c.type==='Move'))await UI.coach('after-'+c.type)})}
+async function runAct(p,a){const h=p.board[a.h];
+ if(a.a==='play'){const c=p.hand[a.i];if(c&&!canPlay(p,c))await play(p,c)}
+ else if(a.a==='insp'){await passInsp(p)}
+  else if(a.a==='ch'){if(h&&canChal(p)&&heirCan(p,h)){p.r.phase='challenge'}if(h&&canChal(p)&&heirCan(p,h)){const x=await pickTarget(p,h);if(x)await challenge(p,h,x.t,x.h)}}
+ else if(a.a==='ab'){if(h)await useAct(p,h,a.k)}
+ else if(a.a==='asc'){if(h){const g=await choose(p,`Which Heir gives everything to ${h.c.name}? (3 Gold, +2 Signal)`,p.board.filter(x=>x!==h&&!giveWhy(p,h,x)).map(x=>({l:`${x.c.name} (${x.c.pres} Presence → +${Math.ceil(x.c.pres/2)})`,v:x,c:x.c})),null,true);if(g)await ascend(p,h,g)}}}
+async function act(fn){if(busy)return;busy=true;render();try{await fn()}finally{busy=false;render();if(over()&&turnRes){const r=turnRes;turnRes=null;r()}}}
+$('#table').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||$('#modal').classList.contains('on'))return;const d=b.dataset,my=isMyTurn()&&!busy&&!NET.waiting;
+ if(d.c)return UI.info(C[d.c].name,TRIAL_TXT[d.c]||'',[C[d.c]]);
+ if(d.tw){const tw=trialWatch();if(!tw)return;return UI.info(tw.on?'A Trial is coming':'Trial watch',tw.on?`${tw.why} When this round ends, everyone plays the Trial. The winner scores 5 Legacy. Last place is Marked and loses 3 Legacy.`:`The Arbiter calls a Trial at the end of the round if any of these happen:\n\n• A crackdown Event flips (The Address, Drone Sweep, Detained).\n• Someone crosses ${tw.mi} Legacy this round. Closest right now: ${tw.climb}.\n• The table's average Signal reaches 6. Right now: ${tw.avg.toFixed(1)}.\n• It's the last round.${tw.lr===1?' That is next round.':''}\n\nRight now, none of these has happened.`)}
+ if(d.ag)return UI.info(`Your Agenda: ${me.agenda.name}`,`${me.agenda.text} Worth ${me.agenda.pts} Legacy at the end of round ${G.rounds}. Only you can see this.`);
+ if(d.r!==undefined){const p=G.players[+d.r];if(d.h!==undefined){const h=p.board[+d.h];return UI.info(h.c.name,`${p.name}'s Heir. Presence ${pres(p,h)}${h.asc?'. Ascended.':''}${bondOf(p,h)?'. Bond: '+bondOf(p,h)[2]+'.':''}`,[h.c])}const s=p.set[+d.s];return s.shown?UI.info(s.c.name,`${p.name}'s face-down card, revealed.`,[s.c]):UI.info('Face-down card',`${p.name} set this card face down. It could be a Glitch or a Cover-Up.`)}
+ if(d.ms!==undefined){const s=me.set[+d.ms];return UI.info(s.c.name,'Your face-down card. It goes off automatically when its trigger happens. You will be asked first.',[s.c])}
+ if(d.hc!==undefined){SFX.select();const c=me.hand[+d.hc];const why=my?canPlay(me,c):'';const can=my&&!why;
+  const go2=await sheet(`${cardImg(c)}<h3>${esc(c.name)}</h3><p>${c.type} · ${c.bl}${c.bl2?' / '+c.bl2+' (Double-Line)':''}${c.from?' (Crossed from '+c.from+')':''}${c.cost?` · Costs ${costOf(me,c)} Gold`:''}${c.type==='Heir'?` · Presence ${c.pres}`:''}</p>${my&&why?`<p style="color:#ffb3bf">${esc(why)}</p>`:''}${!my?'<p>You can play cards on your turn.</p>':''}<div class="btns"><button class="btn ghost" id="mC">Close</button>${can?`<button class="btn pri" id="mY">${c.type==='Glitch'||c.type==='Cover-Up'?'Set face down':'Play'}</button>`:''}</div>`,dn=>{$('#mC').onclick=()=>dn(false);if(can)$('#mY').onclick=()=>dn(true)});
+  if(go2){if(c.type!=='Heir')SFX.place();doAct({a:'play',i:+d.hc},c)}return}
+ if(d.mh!==undefined){SFX.select();const h=me.board[+d.mh];if(!my)return UI.info(h.c.name,`Presence ${pres(me,h)}${h.asc?'. Ascended.':''}${bondOf(me,h)?'. Bond: '+bondOf(me,h)[2]+' (+1 Presence).':''}`,[h.c]);
+  const o=[];const ch=canChal(me)&&heirCan(me,h)&&targets(me).length;
+  o.push({l:'Challenge a rival Heir',sub:ch?`Presence ${pres(me,h)}. Challenges left this turn: ${chalMax(me)-me.r.chal}.`:G.r.noChal?'No Challenges this round (The Address).':!heirCan(me,h)?(is(h,'brick')?"Brick can't make Challenges.":'Snared by Snap Trap.'):canChal(me)?'No rival Heirs you can Challenge.':'No Challenges left this turn.',v:'ch',no:!ch});
+  actsOf(h).forEach(k=>{const A=ACT[k],u=(h.used||{})[k]===G.round;o.push({l:'Ability: '+A.n,sub:u?'Already used this round.':A.can(me)?'Once per round.':'Not possible right now.',v:'a:'+k,no:u||!A.can(me)})});
+  const aw=ascWhy(me,h);o.push({l:'Ascend',sub:aw||`Costs 3 Gold and adds 2 Signal. Give up another ${blsOf(h.c).join('/')} Heir: ${h.c.name} gains half its Presence and its ability. Scores 2 Legacy.`,v:'asc',no:!!aw});
+  const v=await sheet(`${cardImg(h.c)}<h3>${esc(h.c.name)} · Presence ${pres(me,h)}</h3>${optsHtml(o)}<div class="btns"><button class="btn ghost" id="mC">Close</button></div>`,dn=>{bindOpts(dn,o);$('#mC').onclick=()=>dn(null)});
+  if(v==='ch')doAct({a:'ch',h:+d.mh});
+  else if(v&&v.startsWith('a:'))doAct({a:'ab',h:+d.mh,k:v.slice(2)});
+  else if(v==='asc')doAct({a:'asc',h:+d.mh})}
+});
+function showLog(){if($('#modal').classList.contains('on'))return;UI.info('Game log','',[]).then(()=>{});$('#sheet').innerHTML=`<h3>Game log</h3><div class="logp">${G.log.map(l=>{let ex='';const m=String(l).match(/(?:: plays | flips | springs )(.+?)(?: on .+)?$/);if(m&&typeof C!=='undefined'){const c=Object.values(C).find(z=>z.name===m[1]||z.name.split(',')[0]===m[1]);if(c&&(window.CTXT||{})[c.id])ex=`<small>${esc(CTXT[c.id])}</small>`}return `<div class="${/^ROUND/.test(l)?'rd':''}">${esc(l)}${ex}</div>`}).join('')}</div><div class="btns"><button class="btn pri" id="mOK">Close</button></div>`;$('#mOK').onclick=()=>mres();const s=$('#sheet');s.scrollTop=s.scrollHeight}
+function quit(){if($('#modal').classList.contains('on'))return location.reload();UI.ask('Leave this game? It will not be saved.').then(y=>{if(y)location.reload()})}
+async function start(){CUSTOM=(mode==='full'||mode==='quick')?customFor(pickBl):null;newGame(pickBl,mode==='full'||mode==='starter'?nRiv:1,false,mode);$('#ticker').innerHTML='';go('game');SFX.shuffle();render();
+ if(mode==='tutorial')await UI.coach('welcome');else if(mode==='starter')await UI.info(`Starter Game: you play ${pickBl}`,`Just Heirs and Moves this time. Play Heirs, Challenge your rivals, and keep your Signal under 10 so the Order doesn't Raid you. Most Legacy after ${G.rounds} rounds wins, or reach ${G.win} first.`);else await UI.info(`You play ${pickBl}`,`Your secret Agenda is "${G.players[0].agenda.name}": ${G.players[0].agenda.text} Win by having the most Legacy after ${G.rounds} rounds, or by reaching ${G.win} first. Open the Rulebook anytime from the top bar.`);
+ const res=await run();showOver(res)}
+function showOver(res){CUSTOM=null;const r=res.rank;const won=r[0]===me;const aw=award(res);
+ $('#overBody').innerHTML=`<h2>${won?'Elarion is yours':r[0].name+' takes Elarion'}</h2><p class="big" style="text-align:center;margin-bottom:16px">${G.kol?`${r[0].name==='You'?'You are':r[0].name+' is'} the last line standing.`:res.early?`Someone hit ${G.win} Legacy. The game ends on the spot.`:`${G.rounds===3?'Three':G.rounds===6?'All six':'All eight'} rounds are done. Final bonuses are in.`}${G.mode==='starter'?'<br><br>Nice. The full game adds the King, Trials, Council deals, Glitches, Cover-Ups and the Unsworn. Try it next.':''}${G.mode==='tutorial'?'<br><br>That\'s the whole game. A full game is 6 rounds against up to 3 rivals, first to 45 Legacy. Try a Quick Match next, or jump into a full game.':''}</p>
+ ${r.map((p,i)=>`<div class="rank" style="--c:${BL[p.bl]}"><span class="n">${i+1}</span><span class="who">${p.name}<br><small style="color:var(--muted);font-weight:400">${p.bl} · Agenda: ${p.agenda.name}</small></span><span class="pts">${p.out?'OUT':p.legacy}</span></div>`).join('')}
+ ${res.notes.length?`<p class="big">${res.notes.map(esc).join('<br>')}</p>`:''}${aw?`<p class="big" style="text-align:center;color:#e2b85c">+${aw.gain} XP${aw.up?` · Level ${aw.after}!`:''}${aw.un.length?` · New card back: ${aw.un.map(b=>b[1]).join(', ')}`:''}</p>`:''}<div class="btns"><button class="btn pri" onclick="setup(G.mode==='tutorial'?'quick':G.mode==='starter'?'full':G.mode)">${G.mode==='tutorial'?'Quick Match':G.mode==='starter'?'Play the full game':'Play again'}</button>${G.mode==='tutorial'?'<button class="btn" onclick="setup(\'full\')">Full game</button>':''}<button class="btn ghost" onclick="go('home')">Home</button></div>`;go('overScr')}
+
+
+/* ===== v38 ===== */
+window.HL_SPEED=(()=>{try{const v=localStorage.getItem('hl-speed');return v?+v:0.6}catch(e){return 0.6}})();
+UI.moment=async(kind,d)=>{try{if(G&&G.online&&NET.client)return;const el=$('#moment'),c=$('#momentC');let html='',ms=2200;
+ if(kind==='raid'){if(!(d.p===me||G.players.filter(p=>!p.ai).length))return;html=`<div class="door"></div><div class="mt">RAIDED</div><div class="ms">${d.p===me?'Your door':esc(d.p.name)+"'s door"} goes red. The power and water cut out.<br>-${typeof RAIDLOSS!=='undefined'?RAIDLOSS:8} Legacy · raid ${d.p.g.raids||1} of 3</div>`;try{SFX.alarm()}catch(e){}}
+ else if(kind==='exile'){const by=G.exBy;if(!(d.o===me||by===me))return;html=`<div class="ecard"><img src="${img(d.h.c.id)}" alt=""></div><div class="mt">EXILED</div><div class="ms">${esc(d.h.c.name.split(',')[0])} is walked to the old road gate.${d.o===me?'':' '+esc(d.o.name)+' loses an Heir.'}</div>`;ms=2000}
+ else if(kind==='bets'){const wa=d.ta>d.td;html=`<div class="mt">THE BETS ARE IN</div><div class="vs"><div class="side${wa?' win':''}"><img src="${img(d.ah.c.id)}" alt=""><div class="nm">${esc(d.a.name)}<br>${esc(d.ah.c.name.split(',')[0])}</div><div class="bet">${d.ba}</div><div class="tot">fights at ${d.ta}</div></div><div class="vsx">VS</div><div class="side${wa?'':' win'}"><img src="${img(d.dh.c.id)}" alt=""><div class="nm">${esc(d.d.name)}<br>${esc(d.dh.c.name.split(',')[0])}</div><div class="bet">${d.bd}</div><div class="tot">fights at ${d.td}${d.ta===d.td?' (tie goes to defender)':''}</div></div></div>`;ms=2600;try{SFX.coin()}catch(e){}}
+ else return;
+ c.innerHTML=html+'<div class="mh">Tap to continue</div>';el.className='on '+kind;await new Promise(r=>{let done=false;const f=()=>{if(done)return;done=true;el.className='';el.onclick=null;r()};el.onclick=f;setTimeout(f,ms)})}catch(e){}};
+/* hint glow */
+const _render0=render;render=function(){_render0.apply(this,arguments);try{const h=$('#hint');if(h)h.classList.toggle('go',isMyTurn()&&!busy)}catch(e){}};
+/* online: tap the room code to copy */
+document.addEventListener('click',e=>{const c=e.target.closest('#lbCode');if(!c)return;const t=c.textContent.trim();try{navigator.clipboard.writeText(t);c.dataset.cp='1';setTimeout(()=>delete c.dataset.cp,1200)}catch(_){}});
+/* ---------- decks ---------- */
+let dkB='Nyra',dkIds=new Set();
+const dkPool=bl=>Object.values(C).filter(c=>(inBl(c,bl)||c.bl==='Any')&&['Heir','Move','Glitch','Cover-Up'].includes(c.type)&&c.id!==KING&&c.id!==ARI).sort((a,b)=>(a.type!=='Heir')-(b.type!=='Heir')||(a.bl==='Any')-(b.bl==='Any')||a.name.localeCompare(b.name));
+const dkLoad=bl=>{try{const v=JSON.parse(localStorage.getItem('hl-deck-'+bl)||'[]');return new Set(v.filter(id=>C[id]))}catch(e){return new Set()}};
+const dkSave=()=>{try{localStorage.setItem('hl-deck-'+dkB,JSON.stringify([...dkIds]))}catch(e){}};
+const dkValid=ids=>{const a=[...ids].map(i=>C[i]).filter(Boolean);return a.length===30&&a.filter(c=>c.type==='Heir').length>=10};
+function openDecks(){go('deckScr');$('#dkBl').innerHTML=['Nyra','Obsidian','Velo','Concord'].map(b=>`<button data-b="${b}" class="${b===dkB?'sel':''}" style="--c:${BL[b]}">${b}</button>`).join('');
+ $('#dkBl').onclick=e=>{const b=e.target.closest('button');if(!b)return;dkB=b.dataset.b;openDecks()};dkIds=dkLoad(dkB);
+ try{$('#dkUse').checked=localStorage.getItem('hl-deck-use')==='1'}catch(e){}$('#dkUse').onchange=e=>{try{localStorage.setItem('hl-deck-use',e.target.checked?'1':'0')}catch(_){}};
+ $('#dkAuto').onclick=()=>{const P=dkPool(dkB);const hs=shuffle(P.filter(c=>c.type==='Heir'&&!dkIds.has(c.id))),ot=shuffle(P.filter(c=>c.type!=='Heir'&&!dkIds.has(c.id)));let nh=[...dkIds].filter(i=>C[i].type==='Heir').length;while(dkIds.size<30&&nh<12&&hs.length){dkIds.add(hs.pop().id);nh++}while(dkIds.size<30&&(ot.length||hs.length))dkIds.add((ot.length?ot:hs).pop().id);dkSave();dkDraw()};
+ $('#dkClear').onclick=()=>{dkIds.clear();dkSave();dkDraw()};dkDraw()}
+function dkDraw(){const P=dkPool(dkB),a=[...dkIds].map(i=>C[i]),nh=a.filter(c=>c.type==='Heir').length,ok=dkValid(dkIds);
+ $('#dkCnt').innerHTML=`${a.length}/30<small>Heirs ${nh}${nh<10?' (need 10+)':''} · ${ok?'<span style="color:#9fe0a8">Ready</span>':'Not ready'}</small>`;
+ const grp=[['Heirs',c=>c.type==='Heir'&&c.bl!=='Any'],['Moves, Glitches and Cover-Ups',c=>c.type!=='Heir'&&c.bl!=='Any'],['Unsworn Heirs',c=>c.type==='Heir'&&c.bl==='Any'],['Unsworn cards',c=>c.type!=='Heir'&&c.bl==='Any']];
+ $('#dkList').innerHTML=grp.map(([t,f])=>{const L=P.filter(f);return L.length?`<div class="dh">${t} · ${L.filter(c=>dkIds.has(c.id)).length}/${L.length}</div><div class="dgrid">${L.map(c=>`<button data-id="${c.id}" class="${dkIds.has(c.id)?'in':''}"><img loading="lazy" src="${img(c.id)}" alt="${esc(c.name)}"></button>`).join('')}</div>`:''}).join('');
+ $('#dkList').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;if(dkIds.has(id))dkIds.delete(id);else{if(dkIds.size>=30){UI.info('Deck is full','Your deck already has 30 cards. Tap a card to take it out first.');return}dkIds.add(id)}dkSave();dkDraw()}}
+function customFor(bl){try{if(localStorage.getItem('hl-deck-use')!=='1')return null;const s=dkLoad(bl);return dkValid(s)?{bl,ids:[...s]}:null}catch(e){return null}}
+/* ---------- profile / progression ---------- */
+const BACKS=[['classic','Classic',1],['gold','Gold Leaf',2],['red','Red Door',3],['cedar','Cedar',4],['violet','Violet Archive',5],['ice','Long White Bridge',7]];
+const TITLES=['Newcomer','Runner','Hand','Keeper','Broker','Councilor','Heir','Elder','Crown'];
+const prog=()=>{try{return Object.assign({xp:0,games:0,wins:0,by:{}},JSON.parse(localStorage.getItem('hl-prog')||'{}'))}catch(e){return{xp:0,games:0,wins:0,by:{}}}};
+const lvlOf=xp=>Math.floor(xp/250)+1;
+function applyBack(){try{const b=localStorage.getItem('hl-back')||'classic';document.body.classList.remove(...BACKS.map(x=>'bk-'+x[0]));if(b!=='classic')document.body.classList.add('bk-'+b)}catch(e){}}
+function drawProf(){const p=prog(),l=lvlOf(p.xp),t=TITLES[Math.min(TITLES.length-1,l-1)],f=(p.xp%250)/250*100;const el=$('#profBox');if(el)el.innerHTML=`<div class="lv">Level ${l} · ${t} · ${p.wins} win${p.wins===1?'':'s'}</div><div class="xb"><b style="width:${f}%"></b></div>`}
+function openProfile(){const p=prog(),l=lvlOf(p.xp),cur=(()=>{try{return localStorage.getItem('hl-back')||'classic'}catch(e){return'classic'}})();
+ const nx=BACKS.find(b=>b[2]>l);
+ sheet(`<h3>Level ${l} · ${TITLES[Math.min(TITLES.length-1,l-1)]}</h3><p class="big">${p.xp} XP · ${p.games} games · ${p.wins} wins. You earn 40 XP a game, 100 more for a win, plus your final Legacy.${nx?` Next card back at level ${nx[2]}: ${nx[1]}.`:''}</p>
+ <div class="dh">Card back</div><div class="backs">${BACKS.map(([k,n,lv])=>`<button data-k="${k}" class="${k===cur?'sel':''}"${lv>l?' disabled':''}><img class="bk-${k}" src="cards/back.jpg" alt="">${n}${lv>l?`<br><small>Level ${lv}</small>`:''}</button>`).join('')}</div>
+ <div class="dh">Wins by Bloodline</div><p class="big">${['Nyra','Obsidian','Velo','Concord'].map(b=>`${b}: ${(p.by[b]||0)}`).join(' · ')}</p>
+ <div class="btns"><button class="btn pri" id="mOK">Done</button></div>`,d=>{$('#mOK').onclick=()=>d();$('#sheet').querySelector('.backs').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;try{localStorage.setItem('hl-back',b.dataset.k)}catch(_){}applyBack();$('#sheet').querySelectorAll('.backs button').forEach(x=>x.classList.toggle('sel',x===b))}})}
+function award(res){try{if(!G)return null;const p=prog(),won=res.rank[0]===me,before=lvlOf(p.xp);const gain=40+(won?100:0)+Math.max(0,me.legacy|0);p.xp+=gain;p.games++;if(won){p.wins++;p.by[me.bl]=(p.by[me.bl]||0)+1}p.gb=p.gb||{};p.gb[me.bl]=(p.gb[me.bl]||0)+1;p.leg=(p.leg||0)+(me.legacy|0);p.best=Math.max(p.best||0,me.legacy|0);p.raids=(p.raids||0)+((me.g&&me.g.raids)||0);p.streak=won?(p.streak||0)+1:0;p.bestStreak=Math.max(p.bestStreak||0,p.streak);p.modes=p.modes||{};p.modes[G.mode]=(p.modes[G.mode]||0)+1;p.recent=[{d:Date.now(),bl:me.bl,mode:G.mode,won,leg:me.legacy|0,place:res.rank.indexOf(me)+1,n:G.players.length,ag:me.agenda&&me.agenda.name,agOk:!!(me.agenda&&me.agenda.ok&&(()=>{try{return me.agenda.ok(me)}catch(e){return false}})())}].concat(p.recent||[]).slice(0,12);localStorage.setItem('hl-prog',JSON.stringify(p));const after=lvlOf(p.xp);const un=BACKS.filter(b=>b[2]>before&&b[2]<=after);drawProf();return{gain,after,up:after>before,un}}catch(e){return null}}
+/* ---------- how to play in 60 seconds ---------- */
+const HOWTO=[
+ ['Goal','Build a Legacy','Most Legacy after 6 rounds wins, or be first to 45. Legacy comes from playing cards, winning Challenges and your secret Agenda.','<div class="bigN" style="left:50%;transform:translate(-50%,-50%)">45</div>'],
+ ['Every turn','Draw 2 cards','Your turn starts and you draw 2. Cards that glow in your hand are ones you can afford right now.','<img class="a1" src="cards/keisha-rowe-the-router.jpg"><img class="a2" src="cards/ondine-graves-the-matriarch.jpg"><img class="a3" src="cards/the-peach.jpg">'],
+ ['Step 1','Play an Heir','Tap an Heir and Play it. Heirs stay on the board. The big number is Presence, their strength. One Heir a turn, three on the board.','<img class="up" src="cards/danielle-rowe-the-matriarch.jpg">'],
+ ['Step 2','Set traps and shields','Glitches and Cover-Ups go face down. They wait, then go off when a rival does what the card says, even on their turn.','<img class="a1" src="cards/back.jpg"><img class="a3" src="cards/back.jpg">'],
+ ['Step 3','Make a Move, carefully','A Move happens once and scores right away. Most add Signal, the eye dots. Signal is how hard the Order is watching you.','<div class="sigm2"><i style="animation-delay:.2s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.8s"></i><i class="r" style="animation-delay:1s"></i></div>'],
+ ['Step 4','Challenge','Tap your Heir and pick a rival Heir. Higher Presence wins 3 Legacy and the loser is Exiled.','<div class="bigN" style="left:22%">3</div><div class="bigN" style="right:22%;animation-delay:.8s">1</div>'],
+ ['Watch out','Ten Signal means a Raid','At 10 Signal the red lights hit your door: -8 Legacy. Three Raids and you\'re out. Tap End turn when you\'re done.','<div class="door" style="width:90px;height:130px;margin:30px auto 0;border:3px solid #3a0c10;background:#0b0506;position:relative;box-shadow:0 0 50px rgba(255,30,50,.5)"></div>']];
+let hoI=0,hoT=null;const HOD=8000;
+function openHowTo(){hoI=0;$('#howto').classList.add('on');hoShow()}
+function closeHowTo(){clearTimeout(hoT);$('#howto').classList.remove('on')}
+function hoShow(){clearTimeout(hoT);const[k,t,p,ill]=HOWTO[hoI];$('#hoP').innerHTML=HOWTO.map((_,i)=>`<i class="${i<hoI?'done':i===hoI?'cur':''}" style="--d:${HOD}ms"><b></b></i>`).join('');
+ $('#hoS').innerHTML=`<div class="ill">${ill}</div><div class="hk">${k}</div><h3>${t}</h3><p>${p}</p>`;const S=$('#hoS');S.style.animation='none';void S.offsetWidth;S.style.animation='';
+ $('#hoN').textContent=hoI===HOWTO.length-1?'Play Learn to Play':'Next';$('#hoN').onclick=()=>{if(hoI===HOWTO.length-1){closeHowTo();tutorial()}else{hoI++;hoShow()}};
+ if(hoI<HOWTO.length-1)hoT=setTimeout(()=>{hoI++;hoShow()},HOD)}
+applyBack();drawProf();
+function openStats(){const p=prog(),l=lvlOf(p.xp),g=p.games||0,wr=g?Math.round(p.wins/g*100):0,avg=g?Math.round((p.leg||0)/g):0;
+ const tile=(v,k)=>`<div style="background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-family:Cinzel,serif;font-size:24px;color:#f3e6c4">${v}</div><div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#b9a98a;margin-top:4px">${k}</div></div>`;
+ const BLS=['Nyra','Obsidian','Velo','Concord'];const MN={full:'Full',quick:'Quick',starter:'Starter',tutorial:'Learn to Play'};
+ $('#statBody').innerHTML=`<p class="big" style="margin:0 0 12px">Level ${l} · ${TITLES[Math.min(TITLES.length-1,l-1)]} · ${p.xp} XP</p>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${tile(g,'Games')}${tile(p.wins||0,'Wins')}${tile(wr+'%','Win rate')}${tile(p.best||0,'Best Legacy')}${tile(avg,'Avg Legacy')}${tile(p.bestStreak||0,'Best streak')}${tile(p.streak||0,'Current streak')}${tile(p.raids||0,'Times Raided')}${tile(Object.keys(p.by||{}).length,'Bloodlines won with')}</div>
+ <div class="dh">By Bloodline</div>${BLS.map(b=>{const gg=(p.gb||{})[b]||0,ww=(p.by||{})[b]||0;return `<div class="rank" style="--c:${BL[b]}"><span class="who">${b}<br><small style="color:var(--muted);font-weight:400">${gg} game${gg===1?'':'s'} · ${ww} win${ww===1?'':'s'}</small></span><span class="pts">${gg?Math.round(ww/gg*100):0}%</span></div>`}).join('')}
+ <div class="dh">Recent games</div>${(p.recent||[]).length?(p.recent||[]).map(r=>`<div class="rank" style="--c:${BL[r.bl]}"><span class="n">${r.place}</span><span class="who">${r.won?'Won':'Place '+r.place+' of '+r.n} · ${r.bl}<br><small style="color:var(--muted);font-weight:400">${MN[r.mode]||r.mode} · ${new Date(r.d).toLocaleDateString()}${r.ag?' · Agenda: '+esc(r.ag)+(r.agOk?' ✓':''):''}</small></span><span class="pts">${r.leg}</span></div>`).join(''):'<p class="big">Play a game and it shows up here.</p>'}
+ <div class="btns" style="margin-top:16px"><button class="btn ghost" onclick="openProfile()">Card backs</button></div>`;go('statScr')}
+
+
+/* ---------- library ---------- */
+let libB='All',libT='All';
+function openLib(){if(!['rulesScr','libScr'].some(i=>$('#'+i).classList.contains('on'))){}go2('libScr');drawLib()}
+function go2(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on')}
+function drawLib(){const SP=['cassius-reign-king-of-halcyon','marlowe-kane-the-inspector'],ty=c=>SP.includes(c.id)?'Special':c.type;const B=['All','Nyra','Obsidian','Velo','Concord','Any','Shared','Order'],T=['All','Heir','Move','Glitch','Cover-Up','Event','Trial'];
+ $('#libF').innerHTML=B.map(b=>`<button class="${b===libB?'sel':''}" data-b="${b}">${b==='Any'?'Unsworn':b}</button>`).join('');$('#libT').innerHTML=T.map(t=>`<button class="${t===libT?'sel':''}" data-t="${t}">${t}</button>`).join('');
+ const L2=Object.values(C).filter(c=>(libB==='All'||c.bl===libB)&&(libT==='All'||ty(c)===libT));$('#libCount').textContent=`${L2.length} cards`;
+ const GN={Nyra:'Nyra',Obsidian:'Obsidian',Velo:'Velo',Concord:'Concord',Any:'The Unsworn',Shared:'City Events and Trials',Order:'The Onyx Order'},GC={Nyra:'var(--nyra)',Obsidian:'var(--obsidian)',Velo:'var(--velo)',Concord:'var(--concord)',Any:'var(--any)',Shared:'var(--ivory)',Order:'#e8e3d8'},TN={Special:'The King and the Inspector',Heir:'Heirs',Move:'Moves',Glitch:'Glitches','Cover-Up':'Cover-Ups',Event:'Events',Trial:'Trials'};
+ const card=c=>`<button data-id="${c.id}"><img loading="lazy" src="${img(c.id)}" alt="${esc(c.name)}"></button>`;let h='';
+ B.slice(1).forEach(b=>{const inB=L2.filter(c=>c.bl===b);if(!inB.length)return;
+  h+=`<div class="lib-h" style="--c:${GC[b]}"><span>${GN[b]}</span><small>${inB.length} cards</small></div>`;
+  ['Special'].concat(T.slice(1)).forEach(t=>{const g=inB.filter(c=>ty(c)===t).sort((x,y)=>(x.cost||0)-(y.cost||0)||x.name.localeCompare(y.name));if(!g.length)return;
+   h+=`<div class="lib-sub">${TN[t]} <small>${g.length}</small></div>`+g.map(card).join('')})});
+ {const P2=typeof C2!=='undefined'?Object.values(C2):[];if(P2.length&&libB==='All'&&libT==='All'){h+=`<div class="lib-h" style="--c:var(--gold2)"><span>Part 2 · Locked</span><small>${P2.length} cards</small></div><div class="lib-sub">Cards from Still Here and The Card Room. Coming in Part 2.</div>`;h+=P2.map(c=>(typeof LORE_OWNER!=='undefined'&&LORE_OWNER)?`<button data-lock="1" style="opacity:.55"><img loading="lazy" src="${img(c.id)}" alt="${esc(c.name)}"></button>`:`<button data-lock="1" disabled style="opacity:.35;cursor:default"><img loading="lazy" src="cards/back.jpg" alt="Locked"></button>`).join('')}}
+ $('#libGrid').innerHTML=h}
+$('#libF').onclick=e=>{const b=e.target.closest('button');if(b){libB=b.dataset.b;drawLib()}};$('#libT').onclick=e=>{const b=e.target.closest('button');if(b){libT=b.dataset.t;drawLib()}};
+$('#libGrid').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.lock||!C[b.dataset.id])return;const c=C[b.dataset.id];const bond=BONDS.find(([a,x])=>c.id.startsWith(a)||c.id.startsWith(x));const partner=bond&&Object.values(C).find(x=>x!==c&&(x.id.startsWith(bond[0])||x.id.startsWith(bond[1])));
+ UI.info(c.name,`${c.type} · ${c.bl}${c.type==='Heir'?` · Presence ${c.pres}`:''}${c.cost?` · Costs ${c.cost} Gold`:''}${c.leg?` · Scores ${c.leg} Legacy when it resolves`:''}${bond?`. Bond "${bond[2]}" with ${partner.name}.`:''}${TRIAL_TXT[c.id]?' '+TRIAL_TXT[c.id]:''}`,[c])};
+
+/* ---------- rulebook ---------- */
+function bondName(k){return(Object.values(C).find(c=>c.id.startsWith(k))||{}).name||k}
+function openRules(){$('#twinTxt').textContent=TWIN_TXT;$('#twinList').innerHTML='<table>'+TWINS.map(t=>`<tr><td><b>${t[2]}</b></td><td>${[t[0],t[1]].map(k=>{const c=Object.values(C).find(c=>c.id.startsWith(k));return c.name.split(',')[0]+' ('+c.bl+')'}).join(' and ')}</td></tr>`).join('')+'</table>';$('#comboList').innerHTML='<table>'+COMBOS.map(cb=>`<tr><td><b>${cb.name}</b><br><small style="color:var(--muted)">${cb.bl}</small></td><td>${cb.req.map(r=>(r[0]==='board'?'Have '+C[r[1]].name.split(',')[0]+' on your board':'Play '+C[r[1]].name)).join(' + ')}. ${cb.txt}</td></tr>`).join('')+'</table>';go2('rulesScr');$('#rulesScr .page').scrollTop=0}
+$('#rulesBody').innerHTML=`
+<div class="toc">${[['Quick start','rq']].concat(['Goal','Setup','A round','Your turn','Card types','Challenges','Chains','Blood Ties','Ascension','The Council','Trials','Being Marked','Signal','Events','Scoring','Agendas','Glossary'].map((s,i)=>[s,'r'+i])).map(([s,id])=>`<a href="#${id}" onclick="event.preventDefault();document.getElementById('${id}').scrollIntoView({behavior:'smooth'})">${s}</a>`).join('')}</div>
+<p>Elarion, 2105. The Onyx Order runs the city and watches everyone through the Veyl. Four Bloodlines are fighting to take it over without getting crushed. That's HEIRLINE.</p>
+<h3 id="rq">Quick start: your first turn, step by step</h3>
+<ol><li><b>Read the table.</b> Rivals sit along the top with their Gold, Signal and Legacy. The middle is the board: rival Heirs above the line, yours below it. Your hand is along the bottom. Swipe it sideways when it's full.</li>
+<li><b>Draw.</b> You draw 2 cards automatically at the start of your turn.</li>
+<li><b>Play an Heir.</b> Tap an Heir in your hand, then Play. Pay its Gold cost (top corner). The big number is its Presence. 1 Heir a turn, 3 on the board max.</li>
+<li><b>Set a trap or a shield.</b> Tap a Glitch or Cover-Up and set it face down. You have 2 slots. It goes off later, when its trigger happens, even on a rival's turn.</li>
+<li><b>Play Moves if you can afford the Signal.</b> A Move scores its Legacy right away, but most add Signal. Stay under 10 or you get Raided.</li>
+<li><b>Challenge</b> (round 2 on). Tap one of your Heirs, pick Challenge, then pick a rival Heir. Higher Presence wins 3 Legacy and Exiles the loser.</li>
+<li><b>Use abilities.</b> Tap an Heir to use its ability. Each one works once per round.</li>
+<li><b>End turn.</b> Tap End turn when you're done. If a rival does something your face-down card can answer, the game will stop and ask you.</li></ol>
+<p>The best way to learn is <b>Learn to Play</b> on the home screen. It walks you through every one of these with tips as they come up.</p>
+<h3 id="r0">How you win</h3>
+<p>Score <b>Legacy</b>. The player with the most Legacy after 6 rounds wins. If anyone reaches <b>45 Legacy</b> at any point, the game ends right there and they win.</p>
+<p><b>Or be the last one left.</b> Your third raid erases you from the game. If everyone else gets erased, you win on the spot, no matter the score.</p>
+<p>Ties go to the player with less Signal.</p>
+<p><b>Quick Match:</b> 1v1, 3 rounds, first to 30 Legacy. Everyone starts with 6 cards, 6 Gold and 3 Signal. Round 3 always ends with the Final Trial. A Quick Match takes about 10 minutes.</p>
+<p><b>Play Online:</b> one person taps Play Online, enters their name and creates a room. Everyone else taps Play Online and types the 4-letter code. Each player picks a Bloodline, the host picks Full or Quick and how many computer players fill empty seats, then taps Start. Everyone plays on their own phone. The host's phone runs the game, so the host has to keep the game open until it ends. If someone else leaves, the computer takes over their seat.</p>
+<p><b>Starter Game:</b> the best way to play your first real game. 2 to 4 players, 6 rounds, first to 40 Legacy. Decks are only Heirs and Moves from your Bloodline: no Glitches, Cover-Ups, Unsworn or Onyx Order cards. There are no Events, no Council deals, no King, no Trials and no Agendas. You just play Heirs, Challenge, and watch your Signal so you don't get Raided. Each Bloodline gets one simple bonus: <b style="color:var(--nyra)">Nyra</b> draws 3 cards a turn instead of 2 and gains 1 Legacy at the start of each turn. <b style="color:var(--velo)">Velo</b> gains 2 Legacy and 1 Gold for every Move it plays. <b style="color:var(--obsidian)">Obsidian</b> and <b style="color:var(--concord)">Concord</b> play as they are, because their Heirs are already the strongest. Once you've played a Starter Game, the full game adds the King, Trials, Council deals and everything else.</p>
+<p><b>Learn to Play:</b> a guided 3-round game. Tips pop up as each system comes into play. There's no Council in the first round.</p>
+<h3 id="r1">Setup</h3>
+<ul><li>2 to 4 players. Each picks a Bloodline: <b style="color:var(--nyra)">Nyra</b>, <b style="color:var(--obsidian)">Obsidian</b>, <b style="color:var(--velo)">Velo</b> or <b style="color:var(--concord)">Concord</b>.</li>
+<li>Each player gets a 30-card deck: 12 Heirs and 18 Moves, Glitches and Cover-Ups from their Bloodline, with Unsworn cards mixed in.</li>
+<li><b>Onyx Order cards.</b> Shuffle the 8 Onyx Order cards (Margot Pembrooke, The Crown Files, Sold Out, Blood Money, Deal with the Order, Scorched Earth, Snitch Line, Frame Job) and deal 1 face down into each deck. They help you now and cost you later.</li>
+<li>Everyone starts with 5 cards, 5 Gold, 0 Signal and 0 Legacy.</li>
+<li><b>Opening Heir.</b> Before round 1, everyone puts their weakest cheap Heir (cost 3 or less) from their hand onto the board for free and draws a card to replace it. That way there's something to Challenge from the very first turn. (Not in Learn to Play or Starter games.)</li>
+<li><b>Your own deck.</b> In My Decks on the home screen you can build your own 30-card deck: any cards from your Bloodline plus Unsworn cards, at least 10 Heirs.</li>
+<li>Everyone gets 1 secret <b>Agenda</b>. Nobody else knows what you're chasing.</li></ul>
+<p><b>Playing 1v1.</b> With only one rival, a few things change so the game plays as a head-to-head:</p>
+<ul><li>The Trials are Sealed Bid, The Ante, The Oath and The Pot. The voting Trials (Closed Vote, The Tribunal, Judgment) only show up with 3 or more players.</li>
+<li>Cards built for a crowded table are left out of 1v1 decks: Wiretap, Alliance, Unanimous, Augustin Crane and Laurent Hayes. The Kingmaker Agenda is left out too.</li></ul>
+<h3 id="r2">A round</h3>
+<ol><li><b>Event.</b> The Order flips an Event card. It hits everyone.</li>
+<li><b>The Council.</b> Make deals with your rivals.</li>
+<li><b>Turns.</b> Each player takes a turn. The first player rotates every round.</li>
+<li><b>The Trial (only when the Arbiter calls one).</b> The Arbiter runs a mind game everyone has to play. The winner scores 5 Legacy. Last place is Marked and loses 3 Legacy.</li>
+<li><b>Cleanup.</b> Everyone gains 2 Gold. Anyone at 6 or more Signal gains 1 more. Anyone at 10 Signal gets raided. A third raid erases you.</li></ol>
+<h3 id="r3">Your turn</h3>
+<p>Draw 2 cards. Then do any of these, in any order:</p>
+<ul><li>Play <b>1 Heir</b>. You can have up to 3 Heirs on your board.</li>
+<li>Play any number of <b>Moves</b>, paying their Gold cost.</li>
+<li>Set <b>Glitches and Cover-Ups</b> face down. You have 2 face-down slots.</li>
+<li>Make <b>1 Challenge</b>.</li>
+<li>Use each Heir's <b>ability</b> once per round.</li>
+<li><b>Ascend</b> once per round, from round 2 on (3 Gold, +2 Signal, same Bloodline, see Ascension).</li></ul>
+<p>Every card has a Legacy value printed in the gold crest. You score it when the card resolves. Most cards also have a Signal value. That's how much attention the play gets you from the Order.</p>
+<h3 id="r4">Card types</h3>
+<table class="t"><tr><th>Type</th><th>What it does</th></tr>
+<tr><td><b>Heir</b></td><td>The people who carry your Bloodline. Each has a Presence score and usually an ability. They stay on your board.</td></tr>
+<tr><td><b>Move</b></td><td>A one-time action. Pay Gold, it happens, it goes to your discard pile.</td></tr>
+<tr><td><b>Glitch</b></td><td>A trap. Set it face down. It goes off when a rival does the thing printed on it.</td></tr>
+<tr><td><b>Cover-Up</b></td><td>A shield. Set it face down. It cancels something aimed at you, or cancels a rival's Cover-Up.</td></tr></table>
+<p>Frame color tells you the Bloodline. Violet is Nyra, copper is Obsidian, teal is Velo, crimson is Concord, and gold means any Bloodline or shared.</p>
+<h3 id="r5">Challenges</h3>
+<ul><li>Pick one of your Heirs and one rival Heir. Compare Presence, including any boosts from cards. Higher Presence wins. A tie goes to the defender.</li>
+<li>The winner scores <b>3 Legacy</b>.</li>
+<li>The losing Heir is Exiled. You can never take a rival's Heir and use it.</li>
+<li>You get 1 Challenge per turn. Some cards give you more.</li>
+<li>If a rival has Brick, Tower Warden on their board, you have to Challenge Brick first.</li></ul>
+<h3 id="r6">Chains</h3>
+<p>This is where it gets deep. Any time someone plays a Heir or a Move, declares a Challenge, or aims an ability at someone, every other player gets a chance to respond, in turn order.</p>
+<ul><li>You respond by flipping one of your face-down cards whose trigger matches what just happened.</li>
+<li>Then everyone gets a chance to respond to <b>your</b> response. A Cover-Up can cancel another player's Cover-Up.</li>
+<li>When nobody else responds, the chain resolves from the <b>last card to the first</b>. So the last word wins.</li>
+<li>A cancelled card does nothing and scores nothing.</li>
+<li><b>Chain bonus:</b> every response that resolves scores its owner 1 extra Legacy.</li>
+<li>Phase Shift is the only Move you can play from your hand as a response, when your Heir is Challenged.</li></ul>
+<p><b>Example.</b> Velo Challenges your Heir. You flip Snap Trap to cancel it. Velo flips Override to cancel your Snap Trap. Nobody else answers, so it resolves backward: Override cancels Snap Trap, and the Challenge goes through.</p>
+<h3 id="r7">Blood Ties</h3>
+<p>Elarion's families run deeper than its Bloodlines. Everything about who is related to who lives here: Bonds, Twins, Two Faces and the family tree. The Arbiter knows every connection. The cards hint at them, if you look closely enough.</p>
+<h4>Bonds</h4>
+<p>Some Heirs work better together. When both Heirs in a Bond are on your board, they each get <b>+1 Presence</b>. The first time you complete each Bond, you score <b>2 Legacy</b>.</p>
+<table class="t"><tr><th>Bond</th><th>Heirs</th></tr>${BONDS.map(([a,b,n])=>`<tr><td><b>${n}</b></td><td>${esc(bondName(a))} + ${esc(bondName(b))}</td></tr>`).join('')}</table>
+<h4>Double-Line Heirs</h4>
+<p>Some Heirs are born with two Bloodlines, one from each parent. Their frame is split down the middle in both colors. A Double-Line Heir can be dealt into either Bloodline's deck, but only one copy exists per game. On your board, it counts as both Bloodlines for every card, Bond and streak: Nathaniel Graves (Obsidian and Nyra), Lenora Whitmore (Concord and Velo) and Dante Ellis (Velo and Obsidian). Marrying into a Bloodline doesn't make you Double-Line.</p>
+<h4>Twins</h4>
+<p id="twinTxt"></p>
+<p>If you play a twin and their sibling is still in a rival's deck, blood calls: the twin jumps into that rival's hand and they can play it right away for free. One call per set of twins each game.</p>
+<div id="twinList"></div>
+<h4>Two Faces</h4>
+<p>Memphis Blake has the King's face, because he's the King's secret brother. The first time Memphis is on the table while someone holds the King, the secret comes out. How it plays out depends on the table:</p>
+<ul><li><b>The Inspector is with either player:</b> the Order knows. Memphis is Exiled and his player gains 3 Signal.</li><li><b>Someone at the table plays Memphis's true Bloodline:</b> the brother who got away. His player gains 3 Legacy and lowers their Signal by 3. Whoever holds the King gains 2 Signal.</li><li><b>The two players have a pact, or one player has both:</b> brothers, reunited. Both players draw 2, or a single player draws 2 and gains 2 Legacy.</li><li><b>Otherwise:</b> nobody knows yet, and nothing happens.</li></ul>
+<p>It can only happen once per game.</p>
+<h4>Family</h4>
+<p>Some Heirs are parents, children, siblings, cousins, aunts and uncles. Nobody tells you who. When related Heirs meet in a Challenge, blood changes the fight:</p>
+<ul><li><b>Parent and child:</b> the winner scores no Legacy for the win. No one cheers.</li><li><b>Any other relatives:</b> the Veyl looks away and both players lower their Signal by 1.</li></ul>
+<h3 id="r8">Ascension</h3>
+<p>Ascension is a blood rite. One Heir gives everything they are to another Heir of the same Bloodline. It's the strongest thing you can do to a single Heir, so it has rules.</p>
+<h4>To Ascend, all of these have to be true</h4>
+<ul><li><b>It's round 2 or later.</b> Nobody Ascends in round 1.</li>
+<li><b>It's your turn.</b> Tap the Heir you want to keep and pick Ascend.</li>
+<li><b>Both Heirs have been on your board since before this round.</b> An Heir you played this round can't Ascend or be given up. Plan a round ahead.</li>
+<li><b>They share a Bloodline.</b> A Nyra Heir can only take a Nyra Heir. Double-Line Heirs count as both of their Bloodlines. Unsworn Heirs can give to anyone or take from anyone.</li>
+<li><b>You pay 3 Gold.</b></li>
+<li><b>You can take the Signal.</b> Ascending adds <b>2 Signal</b>, because the Order notices a rite. If that would put you at 10, you can't do it.</li>
+<li><b>You aren't Marked.</b></li>
+<li><b>You don't already have an Ascended Heir on your board.</b> Only one at a time. If yours is Exiled, you can Ascend again.</li>
+<li><b>You haven't Ascended this round.</b></li></ul>
+<h4>What happens</h4>
+<ul><li>The Heir you give up goes to your discard pile. It's not Exiled, so it doesn't count as a loss in a Challenge.</li>
+<li>The Heir you keep gains half the given Heir's printed Presence, rounded up, for the rest of the game.</li>
+<li>It <b>keeps the given Heir's ability too</b>. Now it has both abilities, and each one can be used once per round.</li>
+<li>It's marked <b>ASCENDED</b>. It can't Ascend again, and it can't be given up.</li>
+<li>You score <b>2 Legacy</b>. Naomi Pierce on your board also gives you 2 Gold back.</li></ul>
+<h4>Things to know</h4>
+<ul><li>Bonds and Combos that needed the given Heir on your board stop counting once it's gone.</li>
+<li>If your Ascended Heir is Exiled or Held, everything it inherited goes with it.</li>
+<li>The Crowned Agenda scores if you end the game with an Ascended Heir still on your board.</li></ul>
+<p><b>Example.</b> It's round 3. Obsidian has two Obsidian Heirs on the board, one with Presence 4 and one with Presence 3, both played in round 2. Obsidian taps the Presence 4 Heir, picks Ascend, pays 3 Gold and takes 2 Signal. The Presence 3 Heir goes to the discard. The kept Heir becomes Presence 6 (4 + 2), keeps its own ability, gains the other one, and Obsidian scores 2 Legacy.</p>
+<h3 id="r9">The Council</h3>
+<p>Before turns, everyone can make deals. You get 1 deal per round unless a card gives you more.</p>
+<ul><li><b>Pact:</b> you two agree not to Challenge each other this round. It's not enforced. Breaking it gives you +2 Signal, because word gets around.</li>
+<li><b>Buy:</b> pay a rival 3 Gold and take a random card from their hand.</li>
+<li><b>Sell:</b> give a rival a card from your hand for 2 Gold.</li>
+</ul>
+<p>Heirs are never traded or sold.</p>
+<p>Gold and cards swap the moment a deal is accepted. Everyone else sees that a deal happened, but not what was in it.</p>
+<h3 id="r10">Trials</h3>
+<p>There's no schedule. At the end of a round, the Arbiter calls a Trial if any of these happened:</p>
+<ul><li><b>A crackdown Event</b> flipped this round: The Address, Drone Sweep or Detained.</li>
+<li><b>Someone rose too fast:</b> a player crossed 27 Legacy this round (18 in a Quick Match).</li>
+<li><b>The city got too loud:</b> everyone's Signal averages 6 or more.</li>
+<li><b>It's the last round.</b> The game always ends with the Final Trial.</li></ul>
+<p>There's never more than one Trial a round. Most games get about 3 or 4, but it could be 1 or 5, so watch the triggers. Pushing past 27 Legacy or letting Signal climb can drag everyone into a Trial when you least want one.</p>
+<p> Before you commit, you can pay the Arbiter <b>1 Gold for a clue</b> about one rival.</p>
+<table class="t"><tr><th>Trial</th><th>How it works</th></tr>${TRIALS.map(t=>`<tr><td><b>${esc(C[t].name)}</b></td><td>${esc(TRIAL_TXT[t])}</td></tr>`).join('')}</table>
+<p>The winner scores <b>5 Legacy</b>. Last place is <b>Marked</b> and loses <b>3 Legacy</b>.</p>
+<p><b>Spoils.</b> After any Trial, the winner can make one of the Marked player's Heirs <b>Held</b>. It leaves their board and sits out until the end of next round, then goes back onto their board. Nobody can use a Held Heir.</p>
+<h3 id="r11">Being Marked</h3>
+<p>Whoever comes last in a Trial is <b>Marked</b>. The Arbiter takes <b>3 Legacy</b> from them on the spot, and the Trial winner can make one of their Heirs Held (see Spoils). There are no Duels.</p>
+<h3 id="rc">Combos</h3>
+<p>Play the right cards in the same turn and you score a Combo on top of what the cards already do. Each Combo scores once per turn. A card in your hand that would finish a Combo shows a gold <b>COMBO</b> tag. "On your board" means that Heir is already in play.</p>
+<div id="comboList"></div>
+<p><b>Bloodline Streak:</b> play 3 cards from your own Bloodline in one turn and score +2 Legacy.</p>
+<h3 id="rchain">Chain reactions</h3>
+<p>Some cards have a <b>Trigger</b> line, like "Trigger: your Signal goes down." When that happens, the game asks if you want to play the card straight from your hand, even on a rival's turn. You still pay its Gold. Trigger Heirs jump onto your board for free. Trigger Moves can only be played this way.</p>
+<p>One trigger can set off another. Every card played this way in a round is a link in your chain. <b>Chain 3:</b> +2 Legacy. <b>Chain 5:</b> +4 Legacy and draw 2. Some cards fire when a chain hits 2 or 3 links, and Filibuster can end a rival's chain.</p>
+<p>Example: Block Party lowers your Signal. Sade Okoro jumps in and you draw. That draw sets off Kai Mercer, who lowers your Signal again.</p>
+<h3 id="rinsp">The Inspector</h3>
+<p>Marlowe Kane works for the Onyx Order and is bad news for everyone. At the end of round 1 the Order places the Inspector face up in front of whoever has the most Legacy. While the Inspector sits in front of you, you lose 2 Legacy and gain 1 Signal at the end of every round. On your turn, pay 3 Gold to slide the Inspector to a rival (not straight back to whoever just gave it to you that round). Whoever has the Inspector when the game ends loses 5 Legacy.</p>
+<h3 id="rdarnell">Memphis Blake</h3>
+<p>Memphis Blake's Bloodline is a secret. At setup, shuffle the four Bloodline tokens and place one face down under Memphis's card spot without looking. It counts as his real Bloodline for the whole game. Flip it at the end: if he's on that Bloodline's board, they score 5 Legacy.</p>
+<h3 id="ragent">Order agents</h3>
+<p>There are 2 Onyx Order agents, Lucien Black, the Informant and Mara Reign, the Collaborator. Before the game, they're shuffled into 2 random players' decks, so nobody knows who has them. They use the white and gold Order frame and don't belong to any Bloodline. They help whoever plays them and hurt everyone else.</p>
+<h3 id="rking">The King</h3>
+<p>Cassius Reign, King of Elarion, rules the city in the Onyx Order's name, and he has to be catered to. He isn't a Move. He's a special card that sits face up in front of a player, like the Inspector. At the end of round 1 he is placed face up in front of whoever has the least Legacy. While the King sits in front of you, you can't Challenge, you can play only 1 card a turn, and your chain Triggers don't fire. Each round, flip the top card of the Demand deck: <b>Tribute</b> (have 2 Gold to pay him), <b>Show of Strength</b> (play an Heir), <b>Quiet</b> (don't let your Signal rise) or <b>Offering</b> (give him a card from your hand). When the Demand deck runs out, shuffle it. If you fail, the King moves to whoever has the least Legacy. Whoever has the King when the game ends scores 10 Legacy.</p>
+<h3 id="rturn">Your turn</h3>
+<p>Every turn goes in the same order. <b>1. Draw:</b> draw 2 cards. <b>2. Recruit:</b> play up to 1 Heir. <b>3. Scheme:</b> play Moves and set up to 2 face-down cards. <b>4. Challenge:</b> your Heirs attack. <b>5. End.</b> You can skip a step, but you can't go back: once you play a Move you can't play an Heir, and once you Challenge you can't play more Moves or set cards. Abilities on your Heirs can be used at any time during your turn.</p>
+<h3 id="rperk">Bloodline perks</h3>
+<p>Each Bloodline has a built-in perk that is always on. They keep the four lines close to even.</p>
+<p><b>Obsidian, Built to Last:</b> your Heirs have +1 Presence, and every Glitch or Cover-Up you set with a Legacy value gives you +1 Legacy more.</p>
+<p><b>Velo, Running Hot:</b> every Move you play after your first in a round scores +1 Legacy. The third one raises your Signal by 1.</p>
+<p><b>Nyra, Hush Money:</b> +1 Gold at the end of every round. <b>Information has a price:</b> every time a Nyra card lets you look at a rival's hand or face-down cards, you gain 1 Signal.</p>
+<p><b>Concord, Dues:</b> +1 Gold at the end of rounds 3 and 6. <b>Deals pay:</b> every deal a Concord player makes gives both players +1 Legacy.</p>
+<h3 id="r12">Signal and raids</h3>
+<p>Signal is how visible you are to the Onyx Order. It goes from 0 to 10. The biggest plays usually raise it the most.</p>
+<p><b>The Veyl locks on.</b> At cleanup, if you're at 6 or more Signal, you gain 1 more. Once you're loud, you get louder on your own until you do something about it.</p>
+<p>If you're at <b>10 Signal at cleanup, you get raided</b>: -8 Legacy, and your Signal only drops to 7. The Order keeps watching you after a raid, so you have to work to get quiet again.</p>
+<p><b>Three raids and you're erased.</b> Your third raid takes you out of the game. In a 1v1, your rival wins. With 3 or 4 players, you stay in as a ghost: you can still make deals and vote in Trials, but you don't take turns and can't win. Knowing when to go quiet is half the game.</p>
+<h3 id="r13">Events</h3>
+<table class="t"><tr><th>Event</th><th>Effect</th></tr><tr><td colspan="2" style="color:var(--muted)">Crackdown Events also make the Arbiter call a Trial at the end of the round.</td></tr>
+<tr><td>Celebration</td><td>Everyone lowers their Signal by 1. Whoever has the lowest Signal scores 3 Legacy.</td></tr>
+<tr><td>Drone Sweep <b>(crackdown)</b></td><td>Anyone at 6 or more Signal reveals all their face-down cards.</td></tr>
+<tr><td>The Address <b>(crackdown)</b></td><td>No one can make Challenges this round.</td></tr>
+<tr><td>Public Broadcast</td><td>Every player reveals 1 face-down card of their choice.</td></tr>
+<tr><td>Lockdown</td><td>No deals at the Council this round.</td></tr>
+<tr><td>Detained <b>(crackdown)</b></td><td>The player with the most Signal can't play Heirs this round.</td></tr>
+<tr><td>Last Train</td><td>Every player passes 1 card from their hand to the player on their left.</td></tr>
+<tr><td>Skip Town</td><td>Each player may return 1 Heir to their hand and lower their Signal by 1.</td></tr>
+<tr><td>The Summit</td><td>Every player gets 1 extra deal at the Council.</td></tr>
+<tr><td>Clear Skies</td><td>Every player lowers their Signal by 2.</td></tr><tr><td>Curfew</td><td>No one can set face-down cards this round.</td></tr><tr><td>Market Crash</td><td>Everyone loses half their Gold, rounded down.</td></tr><tr><td>Skybridge</td><td>Whoever has the least Legacy gets 1 extra Challenge this round and can't be Challenged. If it's a tie, nothing happens.</td></tr><tr><td>Legacy Reactor</td><td>Everyone secretly picks how much Gold to feed it (up to 6). Reveal together and pay it. Everyone who paid gains 1 Signal. The single highest payer gains 4 Legacy. If there's a tie for highest, nobody gets it.</td></tr><tr><td>Order Parade</td><td>Every player with an Heir of 5 or more Presence gains 1 Signal.</td></tr><tr><td>Heat Wave</td><td>Every Heir gets -1 Presence this round.</td></tr><tr><td>Rolling Blackout</td><td>No one can look at face-down cards or hands this round. Everyone lowers their Signal by 1.</td></tr><tr><td>Market Day</td><td>Every player draws 1 card and gains 1 Gold.</td></tr><tr><td>Open Season</td><td>Everyone can make 1 extra Challenge this round.</td></tr><tr><td>Census</td><td>Whoever has the most Heirs on the board gains 2 Signal. Whoever has the fewest draws 1 card.</td></tr></table>
+<h3 id="r14">Final scoring</h3>
+<p>If nobody hit the target, after the last round:</p>
+<ul><li>Score your Agenda if you completed it.</li><li>Most Heirs on the board: +3 Legacy.</li><li>Lowest Signal: +3 Legacy.</li></ul>
+<h3 id="r15">Agendas</h3>
+<table class="t"><tr><th>Agenda</th><th>Goal</th><th>Legacy</th></tr>${AGENDAS.map(a=>`<tr><td><b>${a.name}</b></td><td>${esc(a.text)}</td><td>${a.pts}</td></tr>`).join('')}</table>
+<h3 id="r16">Glossary</h3>
+<table class="t">
+<tr><td><b>Legacy</b></td><td>Your score.</td></tr><tr><td><b>Gold</b></td><td>Money. Pays for cards, bids, antes and deals. Max 20.</td></tr>
+<tr><td><b>Presence</b></td><td>An Heir's strength in Challenges.</td></tr><tr><td><b>Signal</b></td><td>How visible you are to the Order. 6 means the Veyl locks on. 10 means a raid. Three raids and you're erased.</td></tr>
+<tr><td><b>Erased</b></td><td>Out of the game after your third raid.</td></tr><tr><td><b>Ghost</b></td><td>An erased player in a 3 or 4 player game. Can still deal and vote in Trials, but takes no turns and can't win.</td></tr><tr><td><b>Exile</b></td><td>An Heir leaves the board for good.</td></tr>
+<tr><td><b>Held</b></td><td>An Heir taken off its owner's board. It sits out until the end of next round, then goes back onto its owner's board. Nobody can use it.</td></tr>
+<tr><td><b>Marked</b></td><td>Came last in a Trial and lost 3 Legacy.</td></tr><tr><td><b>Bloodline</b></td><td>Your faction: Nyra, Obsidian, Velo or Concord.</td></tr></table>
+<p style="color:var(--muted);margin-top:24px">Inspired by The Genius, Yu-Gi-Oh and BitLife. All characters are original.</p>`;
+</script>
+<script>
+let LORE_I=-1,LORE_B=-1,LORE_OWNER=false,LORE_LOADING={};
+const LORE_LIB=[
+ {v:'LORE_BOOK',src:null,n:'Part One',d:'Where it all begins.',locked:false},
+ {v:'LORE_BOOK_2',src:null,n:'Part Two',d:'The Unsworn. As told by Arielle and Zuri.',locked:false},
+ {v:'LORE_BOOK_3',src:'lore3.js',n:'Part Three',d:'Two Kings. As told by Zuri and Cassius.',locked:true},
+ {v:'LORE_BOOK_4',src:'lore4.js',n:'Part Four',d:'The Uncounted. As told by Tessa and Arielle.',locked:true},
+ {v:'LORE_BOOK_5',src:'lore5.js',n:'Part Five',d:'Still Here. As told by Zuri, Odile, Philippa, Mara and Helene.',locked:true},
+ {v:'LORE_BOOK_6',src:'lore6.js',n:'Part Six',d:'The Naming. As told by Zuri, Arielle, Tessa, Cassius, Mara and Memphis.',locked:true},
+ {v:'LORE_CARDROOM',src:'lorecr.js',n:'Spin-off',d:'The Card Room. As told by Memphis.',locked:true},
+ {v:'LORE_STILL_HERE_1',src:'lore7.js',n:'Still Here · Book One',d:'The next generation, 2126. As told by Evie, Amari and Dess.',locked:true}];
+(async()=>{try{const c=window.claude;const u=c&&c.use?await c.use('user'):null;LORE_OWNER=!!(u&&await Promise.resolve(u.isOwner()))}catch(e){LORE_OWNER=false}
+ if(document.getElementById('loreScr').classList.contains('on')&&LORE_B<0)loreLib()})();
+function loreCan(b){return !LORE_LIB[b].locked||LORE_OWNER}
+function loreLoad(b,cb){const L=LORE_LIB[b];if(window[L.v])return cb();if(!loreCan(b)||!L.src)return;if(LORE_LOADING[b])return;LORE_LOADING[b]=1;
+ const sc=document.createElement('script');sc.src=L.src;sc.onload=()=>{LORE_LOADING[b]=0;cb()};sc.onerror=()=>{LORE_LOADING[b]=0};document.body.appendChild(sc)}
+function openLore(){LORE_B=-1;loreLib();go('loreScr')}
+function loreLib(){LORE_B=-1;const body=document.getElementById('loreBody'),nav=document.getElementById('loreNav');nav.innerHTML='';nav.style.display='none';
+ body.innerHTML=`<div class="bk-cover"><div class="orn">◆ ◆ ◆</div><h2>The Book of Elarion</h2><p>The story behind the game.</p></div><ul class="bk-toc">${LORE_LIB.map((L,j)=>{const ok=loreCan(j);return `<li><button ${ok?`onclick="loreOpen(${j})"`:'disabled style="opacity:.45;cursor:default"'}><small>${L.n}</small><span>${ok?L.d:'Locked. Coming soon.'}${L.locked&&ok?' <em style="color:var(--gold2);font-size:12px">(only you can see this)</em>':''}</span></button></li>`}).join('')}</ul>`;
+ window.scrollTo(0,0)}
+function loreOpen(b){if(!loreCan(b))return;LORE_B=b;loreLoad(b,()=>{let i=-1;try{const v=localStorage.getItem('hl-lore-pg'+(b?'-'+(b+1):''));if(v!==null)i=+v}catch(e){}loreShow(isNaN(i)?-1:i)})}
+function loreBack(){if(LORE_B<0)go('home');else if(LORE_I>=0)loreShow(-1);else loreLib()}
+function loreShow(i){const b=LORE_B<0?0:LORE_B;const B=window[LORE_LIB[b].v];if(!B)return;const ch=B.chapters;LORE_I=Math.max(-1,Math.min(ch.length-1,i));try{localStorage.setItem('hl-lore-pg'+(b?'-'+(b+1):''),LORE_I)}catch(e){}
+ const body=document.getElementById('loreBody'),nav=document.getElementById('loreNav');
+ if(LORE_I<0){body.innerHTML=`<div class="bk-cover"><div class="orn">◆ ◆ ◆</div><h2>${B.title}</h2><p>${B.sub}</p><button class="btn pri" style="max-width:240px;margin:0 auto" onclick="loreShow(0)">Begin reading</button></div><ul class="bk-toc">${ch.map((c,j)=>`<li><button onclick="loreShow(${j})"><small>${c.k}</small><span>${c.t}</span></button></li>`).join('')}</ul>`;nav.innerHTML='';nav.style.display='none'}
+ else{const c=ch[LORE_I];body.innerHTML=`<div class="bk-ch"><div class="kick">${c.k}</div><h2>${c.t}</h2><div class="rule">◆</div>${c.p.map((t,j)=>`<p class="${j?'':'first'}">${t}</p>`).join('')}</div>`;nav.style.display='flex';
+  nav.innerHTML=`<button class="btn ghost" onclick="loreShow(${LORE_I-1})">${LORE_I?'Previous':'Contents'}</button><span class="pg">${LORE_I+1} / ${ch.length}</span>${LORE_I<ch.length-1?`<button class="btn" onclick="loreShow(${LORE_I+1})">Next</button>`:(LORE_LIB[b+1]&&loreCan(b+1)?`<button class="btn" onclick="loreOpen(${b+1})">Next book</button>`:`<button class="btn" onclick="loreShow(-1)">Contents</button>`)}`}
+ const sc=document.getElementById('loreScr');sc.scrollTop=0;body.scrollTop=0;window.scrollTo(0,0)}
+</script>
+<script src="net.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>
