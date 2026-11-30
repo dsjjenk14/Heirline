@@ -59,6 +59,30 @@
 #setBody .seg3{background:rgba(20,18,22,.7);border:1px solid rgba(215,178,90,.18);border-radius:12px;padding:4px;gap:4px}
 #setBody .seg3 button{border:0;background:none;border-radius:9px}
 #setBody .seg3 button.sel{background:linear-gradient(#3a2f1a,#241d11);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(215,178,90,.5)}
+/* info pages */
+#infoBody{max-width:620px;margin:0 auto;width:100%}
+#infoBody .itabs{display:flex;gap:4px;background:rgba(20,18,22,.7);border:1px solid rgba(215,178,90,.18);border-radius:12px;padding:4px;margin:0 0 18px;position:sticky;top:0;z-index:2;backdrop-filter:blur(8px)}
+#infoBody .itabs button{flex:1;padding:10px;border:0;background:none;border-radius:9px;color:#cbbfa6;font:600 12px Montserrat,sans-serif;letter-spacing:.06em;cursor:pointer}
+#infoBody .itabs button.sel{background:linear-gradient(#3a2f1a,#241d11);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(215,178,90,.5)}
+#infoBody .idoc{color:#d9cfbb;font-size:14px;line-height:1.65}
+#infoBody .idoc h3{font:600 15px Cinzel,serif;color:var(--gold2);letter-spacing:.05em;margin:22px 0 6px}
+#infoBody .idoc p{margin:0 0 10px}
+#infoBody .idoc .upd{color:var(--muted);font-size:12px;letter-spacing:.06em}
+#infoBody .idoc a{color:var(--gold2)}
+#infoBody .fg{font:600 13px Cinzel,serif;letter-spacing:.14em;color:var(--gold2);margin:20px 0 8px}
+#infoBody .fg:first-child{margin-top:0}
+#infoBody .fq{border:1px solid rgba(215,178,90,.18);border-top-width:0;background:rgba(20,18,22,.7)}
+#infoBody .fg+.fq{border-top-width:1px;border-radius:12px 12px 0 0}
+#infoBody .fq:has(+.fg),#infoBody .fq:has(+.more){border-radius:0 0 12px 12px}
+#infoBody .fq summary{list-style:none;cursor:pointer;padding:14px 40px 14px 16px;position:relative;color:#efe4c8;font:500 14px Montserrat,sans-serif}
+#infoBody .fq summary::-webkit-details-marker{display:none}
+#infoBody .fq summary::after{content:'+';position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:18px;transition:transform .2s}
+#infoBody .fq[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+#infoBody .fq p{margin:0;padding:0 16px 14px;color:#bfb5a1;font-size:13.5px}
+#infoBody .more{text-align:center;color:var(--muted);font-size:12.5px;margin:22px 0 10px}
+#home .legal{display:flex;justify-content:center;gap:14px;margin-top:2px}
+#home .legal button{background:none;border:0;padding:4px 0;color:#7d7464;font:500 10.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+#home .legal button:hover{color:var(--gold2)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -739,8 +763,9 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
  </div>
  <button class="btn" id="proBtn" style="display:none;width:min(340px,100%)" onclick="openPro()">Pro Training</button>
  <div class="prof" id="profBox" onclick="openStats()"></div>
- <div class="arch"><div class="arch-h">THE ARCHIVE</div><div class="arch-g"><button onclick="openLore()"><i>I</i>The Books</button><button onclick="openStats()"><i>IV</i>Stats</button><button onclick="openLib()"><i>II</i>Cards</button><button onclick="openRules()"><i>V</i>Rulebook</button><button onclick="openDecks()"><i>III</i>My Decks</button><button onclick="openHowTo()"><i>VI</i>How to Play</button></div></div><div class="foot"><button onclick="openSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button><button id="acctH" onclick="openAccount()" style="display:none"><span>Sign in</span><b class="ar">→</b></button></div><div class="sig">HEIRLINE-GAME.COM</div>
+ <div class="arch"><div class="arch-h">THE ARCHIVE</div><div class="arch-g"><button onclick="openLore()"><i>I</i>The Books</button><button onclick="openStats()"><i>IV</i>Stats</button><button onclick="openLib()"><i>II</i>Cards</button><button onclick="openRules()"><i>V</i>Rulebook</button><button onclick="openDecks()"><i>III</i>My Decks</button><button onclick="openHowTo()"><i>VI</i>How to Play</button></div></div><div class="foot"><button onclick="openSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button><button id="acctH" onclick="openAccount()" style="display:none"><span>Sign in</span><b class="ar">→</b></button></div><div class="legal"><button onclick="openInfo('faq')">FAQ</button><button onclick="openInfo('terms')">Terms</button><button onclick="openInfo('privacy')">Privacy</button></div><div class="sig">HEIRLINE-GAME.COM</div>
 </div></section>
+<section id="infoScr" class="screen"><div class="bar"><button onclick="go(window.__infoFrom||'home')">Back</button><span class="t" id="infoT">FAQ</span><span class="ph"></span></div><div class="page" id="infoBody"></div></section>
 <section id="setScr" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t">Settings</span><span class="ph"></span></div><div class="page" id="setBody"></div></section>
 
 <section id="loreScr" class="screen"><div class="bar"><button onclick="loreBack()">Back</button><span class="t">The Book of Elarion</span><span class="ph"></span></div><div class="page" id="loreBody"></div><div class="bk-nav" id="loreNav"></div></section>
@@ -1465,6 +1490,65 @@ window.addEventListener('hl-recovery',()=>{const inp='width:100%;margin:6px 0;pa
 setTimeout(()=>{if(window.HLAcct)HLAcct.onChange(()=>acctLabel());else acctLabel()},50);
 </script>
 <script>
+/* ---------- FAQ, Terms, Privacy ---------- */
+const HL_CONTACT='hello@heirline-game.com',HL_UPDATED='November 29, 2026';
+const HL_FAQ=[
+['The game',[
+ ['What is Heirline?','Heirline is a strategy card game for 2 to 4 players set in Elarion, a city run by the Onyx Order in the year 2105. Four Bloodlines fight for control. You play Heirs, pull off Schemes, answer with Cover-Ups and try to build the most Legacy without letting your Signal climb so high that the Order raids you.'],
+ ['How long does a game take?','A Quick Match against one rival is about 10 minutes. A full game with 3 rivals usually runs 25 to 40 minutes, depending on how long people think about their moves. You can speed the computer players up in Settings under Game speed.'],
+ ['I have never played a card game like this. Where do I start?','Tap Learn to Play on the home screen. It walks you through a real first round and explains each step as it comes up. After that, try a Starter game, which uses simpler decks. The 60-second How to Play is good if you just want the big picture.'],
+ ['Is it free?','Yes. Heirline is free to play in your browser. There are no ads and nothing to buy.'],
+ ['Do the computer players cheat?','No. They play by the same rules you do, with their own hidden hands. They are not told what is in your hand or what is coming off the deck.'],
+ ['How do I unlock card backs?','Every game you finish earns XP, and you earn more if you win. As you level up, new card backs unlock. You can switch your card back in Settings under Look.']]],
+['Playing with friends',[
+ ['How do I play online with friends?','Tap Play Online, enter your name and tap Create. You will get a 4-letter room code. Send that code to up to 3 friends. They tap Play Online, type the code and join. When everyone is in, the host starts the game.'],
+ ['It says it could not open the room. What do I do?','First make sure the address bar says https://heirline-game.com with a lock icon, because online rooms only work on the secure version of the site. Then check that you have a solid internet connection and try again. Some school and work networks block the kind of connection the game uses, so switching to mobile data often fixes it.'],
+ ['Can people in different cities play together?','Yes. As long as everyone can reach heirline-game.com, you can play from anywhere.']]],
+['Saving and accounts',[
+ ['Do I need an account?','No. You can play everything without signing in. Your progress is saved in your browser on that device.'],
+ ['What does signing in do?','Signing in saves your progress online, so you can pick up where you left off on another phone or computer and you will not lose it if you clear your browser.'],
+ ['I lost my progress. Can I get it back?','If you were signed in, sign in again and it will come back. If you were not, your progress lived only in that browser, so clearing your history or browsing data erases it. If you made a save code, go to Settings, tap Load a save code and paste it in.'],
+ ['What is a save code?','A save code is a long string of letters that holds your level, stats, decks and settings. Go to Settings, tap Get my save code and keep it somewhere safe, like a note or an email to yourself. Paste it into Load a save code on any device to bring everything over.'],
+ ['How do I delete my account?','Email '+HL_CONTACT+' from the address you signed up with and ask us to delete it. We will remove your account and your saved progress.']]],
+['Your device',[
+ ['Can I put it on my phone like an app?','Yes. On iPhone, open heirline-game.com in Safari, tap the Share button and choose Add to Home Screen. On Android, open it in Chrome, tap the three dots and choose Install app or Add to Home screen. It opens full screen and works offline for games against the computer.'],
+ ['My browser says the site is not secure or not private.','That happens when the secure certificate for the site is still being set up or has not loaded yet. Try again a little later, and make sure you typed heirline-game.com correctly. Never enter a password on a page that shows that warning.'],
+ ['How do I turn the sound or music off?','Go to Settings and switch off Sound effects, Music or both. During a game you can also tap the speaker button at the top of the screen.'],
+ ['I found a bug or have an idea.','We would love to hear it. Email '+HL_CONTACT+' and tell us what happened, what device you were on and, if you can, send a screenshot.']]]
+];
+const HL_TERMS=`<p class="upd">Last updated ${HL_UPDATED}</p>
+<p>These terms cover your use of Heirline, the website at heirline-game.com and the installable version of the game (together, "the game"). By playing, you agree to them. If you do not agree, please do not use the game.</p>
+<h3>1. Who can play</h3><p>Anyone can play against the computer. You must be at least 13 years old to create an account or play online with others. If you are under 18, please make sure a parent or guardian is fine with you using the game.</p>
+<h3>2. Your account</h3><p>Accounts are optional. If you make one, keep your password private. You are responsible for what happens under your account. Let us know right away at ${HL_CONTACT} if you think someone else has gotten into it.</p>
+<h3>3. Playing fair and being decent</h3><p>When you play online, do not cheat, exploit bugs on purpose, harass other players, use offensive names or try to break, overload or interfere with the game or the people playing it. Do not try to reverse engineer the game to gain an unfair edge. We can remove accounts or block access for anyone who breaks these rules.</p>
+<h3>4. Who owns what</h3><p>Heirline, including its name, logo, cards, art, characters, story, books, music and code, belongs to its creator and is protected by copyright and other laws. You may play the game and share screenshots and videos of your games, including on social media and streams. You may not copy, sell, repackage or redistribute the game or its content, or use it to make your own product, without written permission.</p>
+<h3>5. The game is free and changes over time</h3><p>The game is offered for free. We may add, change or remove cards, rules, features and content at any time, including to keep things balanced. We may also pause or stop offering the game. We will try to give notice of big changes when we can.</p>
+<h3>6. No guarantees</h3><p>The game is provided as is. We work hard to keep it running well, but we do not promise it will always be available, error free or that your progress will never be lost. Online play depends on your connection and on other players' connections, which we do not control.</p>
+<h3>7. Limits on liability</h3><p>To the fullest extent the law allows, the creator of Heirline is not liable for any indirect or consequential damages, or for lost data, that come from using or not being able to use the game. Since the game is free, our total liability for any claim is limited to $10.</p>
+<h3>8. Privacy</h3><p>Our Privacy Policy explains what information the game uses and why. It is part of these terms.</p>
+<h3>9. Changes to these terms</h3><p>We may update these terms from time to time. When we do, we will change the date at the top. If you keep playing after an update, that means you accept the new terms.</p>
+<h3>10. The law that applies</h3><p>These terms are governed by the laws of the Commonwealth of Virginia, United States, without regard to its conflict of law rules.</p>
+<h3>11. Contact</h3><p>Questions about these terms can go to ${HL_CONTACT}.</p>`;
+const HL_PRIV=`<p class="upd">Last updated ${HL_UPDATED}</p>
+<p>Heirline is built to collect as little about you as possible. This policy explains what the game uses, why and what you can do about it.</p>
+<h3>What stays on your device</h3><p>If you do not sign in, everything stays in your own browser: your level and XP, stats, recent games, decks, card back, sound and music choices and game speed. We never see any of it. Clearing your browser data erases it.</p>
+<h3>If you create an account</h3><p>When you sign up, we store your email address, the display name you pick and a copy of your saved progress (the same information listed above). We use this only to sign you in and to bring your progress back on any device. Your password is handled by our sign-in provider and is stored in scrambled form. We cannot see it.</p>
+<h3>Online games</h3><p>Online rooms connect players directly to each other. To set up that connection, your browser shares technical connection details, including your IP address, with the other players in your room and with the public relay servers that help players find each other. Your display name and your moves are shared with the people in your room. We do not keep a record of your online games.</p>
+<h3>What we do not do</h3><p>We do not show ads. We do not use tracking or analytics cookies. We do not sell or rent your information, and we do not share it with anyone for marketing.</p>
+<h3>Services we rely on</h3><p>The website is hosted on GitHub Pages. Accounts and online saves are run on Supabase. Fonts are loaded from Google Fonts. Like any website host, these services may see basic technical information, such as your IP address and browser type, when your device connects to them. Each has its own privacy policy.</p>
+<h3>Children</h3><p>The game is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child under 13 has made an account, email us and we will delete it.</p>
+<h3>Your choices</h3><p>You can play without an account. You can sign out at any time in Settings. You can ask us to see, correct or delete the information tied to your account by emailing ${HL_CONTACT} from the address you signed up with. We will respond within 30 days.</p>
+<h3>How long we keep it</h3><p>We keep your account information until you delete your account or ask us to. After that, it is removed from our systems, though copies may remain in backups for a short time.</p>
+<h3>Security</h3><p>Your saved progress is protected so that only your signed-in account can read or change it, and the site uses an encrypted connection. No system is perfect, but we take reasonable steps to protect what we store.</p>
+<h3>Changes</h3><p>If we change this policy, we will update the date at the top.</p>
+<h3>Contact</h3><p>Questions about privacy can go to ${HL_CONTACT}.</p>`;
+function openInfo(tab){tab=tab||'faq';const T={faq:'FAQ',terms:'Terms of Use',privacy:'Privacy Policy'};
+ const faq=HL_FAQ.map(([g,qs])=>`<h4 class="fg">${g}</h4>`+qs.map(([q,a])=>`<details class="fq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')).join('')+`<p class="more">Still stuck? Email <a href="mailto:${HL_CONTACT}">${HL_CONTACT}</a></p>`;
+ $('#infoT').textContent=T[tab];
+ $('#infoBody').innerHTML=`<div class="itabs">${Object.keys(T).map(k=>`<button data-k="${k}" class="${k===tab?'sel':''}">${k==='faq'?'FAQ':k==='terms'?'Terms':'Privacy'}</button>`).join('')}</div><div class="idoc">${tab==='faq'?faq:tab==='terms'?HL_TERMS:HL_PRIV}</div>`;
+ document.querySelectorAll('#infoBody .itabs button').forEach(b=>b.onclick=()=>{openInfo(b.dataset.k);$('#infoBody').scrollTop=0});
+ if(!$('#infoScr').classList.contains('on')){window.__infoFrom=document.querySelector('.screen.on')?.id||'home';go('infoScr')}$('#infoBody').scrollTop=0}
+
 /* ---------- settings screen ---------- */
 (function(){try{const v=localStorage.getItem('hl-speed');window.HL_SPEED=v?+v:1}catch(e){window.HL_SPEED=1}})();
 function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!!(window.HLAcct&&HLAcct.ok),u=web&&HLAcct.user;
@@ -1478,10 +1562,11 @@ function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!
  <div class="sg"><h4>Your progress</h4>${row('sGet','Get my save code','Copy a code that moves your progress to another device','›')}${row('sLoad','Load a save code','Paste a code from another device','›')}</div>
  <div class="sg"><h4>Look</h4>${row('sBack','Card backs','Unlock new backs as you level up','›')}</div>
  <div class="sg"><h4>Help</h4>${row('sHow','How to Play','The 60-second version','›')}${row('sPro','Watch the prologue','About a minute, sound on','›')}${row('sRules','Rulebook','Every rule in one place','›')}</div>
+ <div class="sg"><h4>About</h4>${row('sFaq','FAQ','Answers to common questions','›')}${row('sTerms','Terms of Use','','›')}${row('sPriv','Privacy Policy','What the game saves and why','›')}${row('sMail','Contact us',HL_CONTACT,'›')}</div>
  <p class="big" style="text-align:center;font-size:11px;color:var(--muted);margin:20px 0 6px">HEIRLINE · heirline-game.com</p>`;
  const b=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
  b('sAcct',()=>openAccount());b('sSfx',()=>{SFX.setSfx(!SFX.on);openSettings()});b('sMus',()=>{SFX.setMusic(!SFX.music);openSettings()});
- b('sGet',()=>saveExport());b('sLoad',()=>saveImport());b('sBack',()=>openProfile());b('sHow',()=>openHowTo());b('sPro',()=>playPrologue());b('sRules',()=>openRules());
+ b('sGet',()=>saveExport());b('sLoad',()=>saveImport());b('sBack',()=>openProfile());b('sHow',()=>openHowTo());b('sPro',()=>playPrologue());b('sRules',()=>openRules());b('sFaq',()=>openInfo('faq'));b('sTerms',()=>openInfo('terms'));b('sPriv',()=>openInfo('privacy'));b('sMail',()=>{location.href='mailto:'+HL_CONTACT});
  document.querySelectorAll('#setBody .seg3 button').forEach(x=>x.onclick=()=>{window.HL_SPEED=+x.dataset.v;try{localStorage.setItem('hl-speed',x.dataset.v)}catch(e){}openSettings()});
  if(!$('#setScr').classList.contains('on'))go('setScr')}
 
