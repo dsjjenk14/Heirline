@@ -763,7 +763,7 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
  </div>
  <button class="btn" id="proBtn" style="display:none;width:min(340px,100%)" onclick="openPro()">Pro Training</button>
  <div class="prof" id="profBox" onclick="openStats()"></div>
- <div class="arch"><div class="arch-h">THE ARCHIVE</div><div class="arch-g"><button onclick="openLore()"><i>I</i>The Books</button><button onclick="openStats()"><i>IV</i>Stats</button><button onclick="openLib()"><i>II</i>Cards</button><button onclick="openRules()"><i>V</i>Rulebook</button><button onclick="openDecks()"><i>III</i>My Decks</button><button onclick="openHowTo()"><i>VI</i>How to Play</button></div></div><div class="foot"><button onclick="openSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button><button id="acctH" onclick="openAccount()" style="display:none"><span>Sign in</span><b class="ar">→</b></button></div><div class="legal"><button onclick="openInfo('faq')">FAQ</button><button onclick="openInfo('terms')">Terms</button><button onclick="openInfo('privacy')">Privacy</button></div><div class="sig">HEIRLINE-GAME.COM</div>
+ <div class="arch"><div class="arch-h">THE ARCHIVE</div><div class="arch-g"><button onclick="openLore()"><i>I</i>The Books</button><button onclick="openStats()"><i>IV</i>Stats</button><button onclick="openLib()"><i>II</i>Cards</button><button onclick="openRules()"><i>V</i>Rulebook</button><button onclick="openDecks()"><i>III</i>My Decks</button><button onclick="openHowTo()"><i>VI</i>How to Play</button></div></div><div class="foot"><button onclick="openSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button><button id="acctH" onclick="openAccount()" style="display:none"><span>Sign in</span><b class="ar">→</b></button></div><div class="legal"><button onclick="openInfo('faq')">FAQ</button><button onclick="openInfo('terms')">Terms</button><button onclick="openInfo('privacy')">Privacy</button><button onclick="window.open(HL_DISCORD,'_blank')">Discord</button></div><div class="sig">HEIRLINE-GAME.COM</div>
 </div></section>
 <section id="infoScr" class="screen"><div class="bar"><button onclick="go(window.__infoFrom||'home')">Back</button><span class="t" id="infoT">FAQ</span><span class="ph"></span></div><div class="page" id="infoBody"></div></section>
 <section id="setScr" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t">Settings</span><span class="ph"></span></div><div class="page" id="setBody"></div></section>
@@ -1491,7 +1491,7 @@ setTimeout(()=>{if(window.HLAcct)HLAcct.onChange(()=>acctLabel());else acctLabel
 </script>
 <script>
 /* ---------- FAQ, Terms, Privacy ---------- */
-const HL_CONTACT='hello@heirline-game.com',HL_UPDATED='November 29, 2026';
+const HL_DISCORD='https://discord.gg/GmnFr4ZCG',HL_CONTACT='hello@heirline-game.com',HL_UPDATED='November 29, 2026';
 const HL_FAQ=[
 ['The game',[
  ['What is Heirline?','Heirline is a strategy card game for 2 to 4 players set in Elarion, a city run by the Onyx Order in the year 2105. Four Bloodlines fight for control. You play Heirs, pull off Schemes, answer with Cover-Ups and try to build the most Legacy without letting your Signal climb so high that the Order raids you.'],
@@ -1503,7 +1503,8 @@ const HL_FAQ=[
 ['Playing with friends',[
  ['How do I play online with friends?','Tap Play Online, enter your name and tap Create. You will get a 4-letter room code. Send that code to up to 3 friends. They tap Play Online, type the code and join. When everyone is in, the host starts the game.'],
  ['It says it could not open the room. What do I do?','First make sure the address bar says https://heirline-game.com with a lock icon, because online rooms only work on the secure version of the site. Then check that you have a solid internet connection and try again. Some school and work networks block the kind of connection the game uses, so switching to mobile data often fixes it.'],
- ['Can people in different cities play together?','Yes. As long as everyone can reach heirline-game.com, you can play from anywhere.']]],
+ ['Can people in different cities play together?','Yes. As long as everyone can reach heirline-game.com, you can play from anywhere.'],
+ ['Where can I find people to play with?','Join the Heirline Discord at '+HL_DISCORD+'. It is the place to find a game, post your room code, share decks, talk strategy and report bugs.']]],
 ['Saving and accounts',[
  ['Do I need an account?','No. You can play everything without signing in. Your progress is saved in your browser on that device.'],
  ['What does signing in do?','Signing in saves your progress online, so you can pick up where you left off on another phone or computer and you will not lose it if you clear your browser.'],
@@ -1514,7 +1515,7 @@ const HL_FAQ=[
  ['Can I put it on my phone like an app?','Yes. On iPhone, open heirline-game.com in Safari, tap the Share button and choose Add to Home Screen. On Android, open it in Chrome, tap the three dots and choose Install app or Add to Home screen. It opens full screen and works offline for games against the computer.'],
  ['My browser says the site is not secure or not private.','That happens when the secure certificate for the site is still being set up or has not loaded yet. Try again a little later, and make sure you typed heirline-game.com correctly. Never enter a password on a page that shows that warning.'],
  ['How do I turn the sound or music off?','Go to Settings and switch off Sound effects, Music or both. During a game you can also tap the speaker button at the top of the screen.'],
- ['I found a bug or have an idea.','We would love to hear it. Email '+HL_CONTACT+' and tell us what happened, what device you were on and, if you can, send a screenshot.']]]
+ ['I found a bug or have an idea.','We would love to hear it. Post it in the Discord or email '+HL_CONTACT+' and tell us what happened, what device you were on and, if you can, send a screenshot.']]]
 ];
 const HL_TERMS=`<p class="upd">Last updated ${HL_UPDATED}</p>
 <p>These terms cover your use of Heirline, the website at heirline-game.com and the installable version of the game (together, "the game"). By playing, you agree to them. If you do not agree, please do not use the game.</p>
@@ -1543,7 +1544,7 @@ const HL_PRIV=`<p class="upd">Last updated ${HL_UPDATED}</p>
 <h3>Changes</h3><p>If we change this policy, we will update the date at the top.</p>
 <h3>Contact</h3><p>Questions about privacy can go to ${HL_CONTACT}.</p>`;
 function openInfo(tab){tab=tab||'faq';const T={faq:'FAQ',terms:'Terms of Use',privacy:'Privacy Policy'};
- const faq=HL_FAQ.map(([g,qs])=>`<h4 class="fg">${g}</h4>`+qs.map(([q,a])=>`<details class="fq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')).join('')+`<p class="more">Still stuck? Email <a href="mailto:${HL_CONTACT}">${HL_CONTACT}</a></p>`;
+ const faq=HL_FAQ.map(([g,qs])=>`<h4 class="fg">${g}</h4>`+qs.map(([q,a])=>`<details class="fq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')).join('')+`<p class="more">Still stuck? Ask in the <a href="${HL_DISCORD}" target="_blank">Discord</a> or email <a href="mailto:${HL_CONTACT}">${HL_CONTACT}</a></p>`;
  $('#infoT').textContent=T[tab];
  $('#infoBody').innerHTML=`<div class="itabs">${Object.keys(T).map(k=>`<button data-k="${k}" class="${k===tab?'sel':''}">${k==='faq'?'FAQ':k==='terms'?'Terms':'Privacy'}</button>`).join('')}</div><div class="idoc">${tab==='faq'?faq:tab==='terms'?HL_TERMS:HL_PRIV}</div>`;
  document.querySelectorAll('#infoBody .itabs button').forEach(b=>b.onclick=()=>{openInfo(b.dataset.k);$('#infoBody').scrollTop=0});
@@ -1562,11 +1563,11 @@ function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!
  <div class="sg"><h4>Your progress</h4>${row('sGet','Get my save code','Copy a code that moves your progress to another device','›')}${row('sLoad','Load a save code','Paste a code from another device','›')}</div>
  <div class="sg"><h4>Look</h4>${row('sBack','Card backs','Unlock new backs as you level up','›')}</div>
  <div class="sg"><h4>Help</h4>${row('sHow','How to Play','The 60-second version','›')}${row('sPro','Watch the prologue','About a minute, sound on','›')}${row('sRules','Rulebook','Every rule in one place','›')}</div>
- <div class="sg"><h4>About</h4>${row('sFaq','FAQ','Answers to common questions','›')}${row('sTerms','Terms of Use','','›')}${row('sPriv','Privacy Policy','What the game saves and why','›')}${row('sMail','Contact us',HL_CONTACT,'›')}</div>
+ <div class="sg"><h4>About</h4>${row('sFaq','FAQ','Answers to common questions','›')}${row('sTerms','Terms of Use','','›')}${row('sPriv','Privacy Policy','What the game saves and why','›')}${row('sDisc','Join the Discord','Find people to play with, share decks and report bugs','›')}${row('sMail','Contact us',HL_CONTACT,'›')}</div>
  <p class="big" style="text-align:center;font-size:11px;color:var(--muted);margin:20px 0 6px">HEIRLINE · heirline-game.com</p>`;
  const b=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
  b('sAcct',()=>openAccount());b('sSfx',()=>{SFX.setSfx(!SFX.on);openSettings()});b('sMus',()=>{SFX.setMusic(!SFX.music);openSettings()});
- b('sGet',()=>saveExport());b('sLoad',()=>saveImport());b('sBack',()=>openProfile());b('sHow',()=>openHowTo());b('sPro',()=>playPrologue());b('sRules',()=>openRules());b('sFaq',()=>openInfo('faq'));b('sTerms',()=>openInfo('terms'));b('sPriv',()=>openInfo('privacy'));b('sMail',()=>{location.href='mailto:'+HL_CONTACT});
+ b('sGet',()=>saveExport());b('sLoad',()=>saveImport());b('sBack',()=>openProfile());b('sHow',()=>openHowTo());b('sPro',()=>playPrologue());b('sRules',()=>openRules());b('sFaq',()=>openInfo('faq'));b('sTerms',()=>openInfo('terms'));b('sPriv',()=>openInfo('privacy'));b('sDisc',()=>window.open(HL_DISCORD,'_blank'));b('sMail',()=>{location.href='mailto:'+HL_CONTACT});
  document.querySelectorAll('#setBody .seg3 button').forEach(x=>x.onclick=()=>{window.HL_SPEED=+x.dataset.v;try{localStorage.setItem('hl-speed',x.dataset.v)}catch(e){}openSettings()});
  if(!$('#setScr').classList.contains('on'))go('setScr')}
 
