@@ -1,5 +1,5 @@
 // HEIRLINE offline support: core files are cached on install, card art is cached as it's seen.
-const V='heirline-v11';
+const V='heirline-v12';
 const CORE=['./','index.html','engine.js','net.js','roomshim.js','p2p.js','acct.js','flavor.js','ctxt.js','lore.js','lore2.js','lore3.js','lore4.js','lore5.js','lore6.js','lore7.js','lorecr.js','bg.jpg','cards/back.jpg','fonts/Montserrat.ttf','fonts/Cinzel.ttf','manifest.webmanifest','icons/icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

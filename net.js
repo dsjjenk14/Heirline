@@ -34,7 +34,7 @@ $('#olJoin').onclick=async()=>{if(!needName())return;code=$('#olCode').value.tri
 async function enter(){$('#olMsg').textContent='Connecting…';const R=await getRoom();
  if(!R){$('#olMsg').textContent="Couldn't connect. Check your internet and try again.";return}
  try{room=await R.join('heirline-'+code.toLowerCase())}catch(e){console.error(e);$('#olMsg').textContent=(!window.isSecureContext)?"Online play needs the secure version of the site. Open https://heirline-game.com (with the lock icon) and try again.":"Couldn't open the room. Try again in a moment.";return}
- myBl='';room.onPeers(onPeers,()=>{});await room.presence({nm:myName,role:N.host?'host':'player',bl:null,code});
+ myBl='';room.onPeers(onPeers,()=>{});await room.presence({nm:myName+(window.hlBadge?hlBadge():''),role:N.host?'host':'player',bl:null,code});
  $('#lbCode').textContent=code;go('lobbyScr');drawLobby()}
 N.leave=()=>{if(room){room.leave().catch(()=>{});room=null}N.host=N.client=false;started=false;go('home')};
 function me$(){return room?room.peers().find(p=>p.isMe&&p.sameTab):null}

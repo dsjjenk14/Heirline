@@ -83,6 +83,47 @@
 #home .legal{display:flex;justify-content:center;gap:14px;margin-top:2px}
 #home .legal button{background:none;border:0;padding:4px 0;color:#7d7464;font:500 10.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 #home .legal button:hover{color:var(--gold2)}
+
+/* rewards */
+#rwBody{max-width:560px;margin:0 auto;width:100%}
+.rw-head{display:flex;gap:14px;align-items:center;margin:0 0 12px}
+.rw-l{width:62px;height:62px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 26px Cinzel,serif;color:var(--gold2);border:1px solid rgba(215,178,90,.6);background:radial-gradient(circle at 50% 30%,#3a2f1a,#120f0a)}
+.rw-head>div:last-child{flex:1}
+.rw-t{font:600 18px Cinzel,serif;color:#f1e3bf;letter-spacing:.05em}
+.rw-head .xb,.mr .xb{height:5px;background:#2a2318;border-radius:4px;margin:7px 0 5px;overflow:hidden}.rw-head .xb b,.mr .xb b{display:block;height:100%;background:linear-gradient(90deg,#a8822f,#f3d27a)}
+.rw-head small,.mr small{color:var(--muted);font-size:11.5px}
+.rw-h{font:600 13px Cinzel,serif;letter-spacing:.14em;color:var(--gold2);margin:22px 0 10px}
+.rw-pres{border:1px solid var(--gold);border-radius:12px;padding:14px;background:linear-gradient(#2a2215,#14110c);margin:0 0 10px;text-align:center}
+.rw-pres b{font:700 16px Cinzel,serif;color:var(--gold2)}.rw-pres p{color:#cfc4ad;font-size:13px;margin:6px 0 12px}
+.mr{border-left:3px solid var(--c);background:rgba(20,18,22,.7);border-radius:0 10px 10px 0;padding:10px 12px;margin:0 0 8px}
+.mh{display:flex;justify-content:space-between;align-items:baseline}.mh b{font:600 14px Cinzel,serif;color:var(--c)}.mh span{font-size:11.5px;color:#cfc4ad}
+.rtrack{border:1px solid rgba(215,178,90,.18);border-radius:12px;overflow:hidden}
+.rt{display:flex;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid rgba(215,178,90,.1);background:rgba(20,18,22,.6);opacity:.55}
+.rt:first-child{border-top:0}.rt.ok{opacity:1}.rt.cur{background:linear-gradient(90deg,rgba(215,178,90,.16),rgba(20,18,22,.6))}
+.rt b{font:700 15px Cinzel,serif;color:var(--gold2);width:24px;text-align:center}.rt span{flex:1;font-size:12.5px;color:#ddd2bb}.rt em{display:block;font:600 11px Montserrat,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#a99878;margin-bottom:2px}.rt i{color:var(--gold2);font-style:normal}
+.backs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.backs button{font-size:11px;line-height:1.25}
+.tsw{display:block;height:54px;border-radius:6px;margin-bottom:4px;border:1px solid rgba(255,255,255,.08)}
+.crest-b{display:inline-block;width:9px;height:9px;transform:rotate(45deg);margin:0 5px 1px 0;background:var(--c);box-shadow:0 0 6px var(--c)}
+.crest-b.m-Bronze{opacity:.55}.crest-b.m-Gold{outline:1px solid #f3d27a;outline-offset:1px}
+body.bk-onyx img[src*="cards/back"],.bk-onyx{filter:grayscale(1) contrast(1.4) brightness(.8)}
+body.bk-signal img[src*="cards/back"],.bk-signal{filter:sepia(1) hue-rotate(90deg) saturate(4) brightness(.95)}
+body.bk-midnight img[src*="cards/back"],.bk-midnight{filter:sepia(1) hue-rotate(185deg) saturate(2.5) brightness(.6) contrast(1.3)}
+body.bk-crown img[src*="cards/back"],.bk-crown{filter:sepia(1) saturate(3.5) brightness(1.3) contrast(1.1)}
+body.bk-bl-Nyra img[src*="cards/back"],.bk-bl-Nyra{filter:sepia(1) hue-rotate(220deg) saturate(2.6)}
+body.bk-bl-Obsidian img[src*="cards/back"],.bk-bl-Obsidian{filter:sepia(1) hue-rotate(-15deg) saturate(3)}
+body.bk-bl-Velo img[src*="cards/back"],.bk-bl-Velo{filter:sepia(1) hue-rotate(130deg) saturate(2.8)}
+body.bk-bl-Concord img[src*="cards/back"],.bk-bl-Concord{filter:sepia(1) hue-rotate(-50deg) saturate(4) brightness(.85)}
+.tsw.tb-default,body.tb-default #game.v2{background:#07070a}
+.tsw.tb-onyx,body.tb-onyx #game.v2{background:radial-gradient(120% 80% at 50% 0%,#24242a,#050506 70%)}
+.tsw.tb-reddoor,body.tb-reddoor #game.v2{background:radial-gradient(120% 80% at 50% 0%,#3a0d14,#0a0405 70%)}
+.tsw.tb-bridge,body.tb-bridge #game.v2{background:radial-gradient(120% 80% at 50% 0%,#1d2b38,#05080b 70%)}
+.tsw.tb-archive,body.tb-archive #game.v2{background:radial-gradient(120% 80% at 50% 0%,#33281a,#0b0806 70%)}
+.tsw.tb-crown,body.tb-crown #game.v2{background:radial-gradient(120% 80% at 50% 0%,#4a3815,#0c0904 70%)}
+.tsw.tb-bl-Nyra,body.tb-bl-Nyra #game.v2{background:radial-gradient(120% 80% at 50% 0%,#2b1d48,#06050a 70%)}
+.tsw.tb-bl-Obsidian,body.tb-bl-Obsidian #game.v2{background:radial-gradient(120% 80% at 50% 0%,#3d2414,#090604 70%)}
+.tsw.tb-bl-Velo,body.tb-bl-Velo #game.v2{background:radial-gradient(120% 80% at 50% 0%,#0f3633,#040a09 70%)}
+.tsw.tb-bl-Concord,body.tb-bl-Concord #game.v2{background:radial-gradient(120% 80% at 50% 0%,#3d0e17,#0a0305 70%)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -762,10 +803,11 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
   <button class="mode" onclick="tutorial()"><b>Learn to Play</b><small>Guided first round</small></button>
  </div>
  <button class="btn" id="proBtn" style="display:none;width:min(340px,100%)" onclick="openPro()">Pro Training</button>
- <div class="prof" id="profBox" onclick="openStats()"></div>
- <div class="arch"><div class="arch-h">THE ARCHIVE</div><div class="arch-g"><button onclick="openLore()"><i>I</i>The Books</button><button onclick="openStats()"><i>IV</i>Stats</button><button onclick="openLib()"><i>II</i>Cards</button><button onclick="openRules()"><i>V</i>Rulebook</button><button onclick="openDecks()"><i>III</i>My Decks</button><button onclick="openHowTo()"><i>VI</i>How to Play</button></div></div><div class="foot"><button onclick="openSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button><button id="acctH" onclick="openAccount()" style="display:none"><span>Sign in</span><b class="ar">→</b></button></div><div class="legal"><button onclick="openInfo('faq')">FAQ</button><button onclick="openInfo('terms')">Terms</button><button onclick="openInfo('privacy')">Privacy</button><button onclick="window.open(HL_DISCORD,'_blank')">Discord</button></div><div class="sig">HEIRLINE-GAME.COM</div>
+ <div class="prof" id="profBox" onclick="openRewards()"></div>
+ <div class="arch"><div class="arch-h">THE ARCHIVE</div><div class="arch-g"><button onclick="openLore()"><i>I</i>The Books</button><button onclick="openStats()"><i>IV</i>Stats</button><button onclick="openLib()"><i>II</i>Cards</button><button onclick="openRules()"><i>V</i>Rulebook</button><button onclick="openDecks()"><i>III</i>My Decks</button><button onclick="openRewards()"><i>VI</i>Rewards</button></div></div><div class="foot"><button onclick="openSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button><button id="acctH" onclick="openAccount()" style="display:none"><span>Sign in</span><b class="ar">→</b></button></div><div class="legal"><button onclick="openInfo('faq')">FAQ</button><button onclick="openInfo('terms')">Terms</button><button onclick="openInfo('privacy')">Privacy</button><button class="discBtn" style="display:none" onclick="window.open(HL_DISCORD,'_blank')">Discord</button></div><div class="sig">HEIRLINE-GAME.COM</div>
 </div></section>
 <section id="infoScr" class="screen"><div class="bar"><button onclick="go(window.__infoFrom||'home')">Back</button><span class="t" id="infoT">FAQ</span><span class="ph"></span></div><div class="page" id="infoBody"></div></section>
+<section id="rwScr" class="screen"><div class="bar"><button onclick="go(window.__rwFrom||'home')">Back</button><span class="t">Rewards</span><span class="ph"></span></div><div class="page" id="rwBody"></div></section>
 <section id="setScr" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t">Settings</span><span class="ph"></span></div><div class="page" id="setBody"></div></section>
 
 <section id="loreScr" class="screen"><div class="bar"><button onclick="loreBack()">Back</button><span class="t">The Book of Elarion</span><span class="ph"></span></div><div class="page" id="loreBody"></div><div class="bk-nav" id="loreNav"></div></section>
@@ -997,7 +1039,7 @@ const PRO=[
 let proSeen={};
 function proDone(){try{return JSON.parse(localStorage.getItem('hl-prodone')||'[]')}catch(e){return[]}}
 function proTap(){window.__pt=(window.__pt||0)+1;clearTimeout(window.__ptT);window.__ptT=setTimeout(()=>window.__pt=0,1500);if(window.__pt>=3){try{localStorage.setItem('hl-pro','1')}catch(e){}window.__proOn=1;$('#proBtn').style.display='';window.__pt=0}}
-function proInit(){let on=window.__proOn;try{on=on||localStorage.getItem('hl-pro')==='1'}catch(e){}if(on)$('#proBtn').style.display=''}
+function proInit(){let on=window.__proOn;try{on=on||localStorage.getItem('hl-pro')==='1'||unl(prog())>=5}catch(e){}if(on)$('#proBtn').style.display=''}
 function openPro(){const d=proDone();$('#proBody').innerHTML=`<p style="color:#cfc6b2;margin:0 0 14px">Three coached games. A Pro Coach pops in every round with exactly what to do and reads the table with you. Play them in order.</p>`+PRO.map((L,i)=>`<button class="btn" style="text-align:left;display:block;width:100%;margin:0 0 10px;padding:14px" onclick="startPro(${i})"><div style="font-family:Cinzel,serif;color:#e2b85c">${d.includes(i)?'✓ ':''}Game ${i+1}: ${L.name}</div><div style="font-size:12px;opacity:.8;margin-top:3px">${L.sub}</div><div style="font-size:12px;opacity:.7;margin-top:6px;font-weight:400">${L.skill}</div></button>`).join('');go('proScr')}
 async function startPro(i){const L=PRO[i];proSeen={};mode='full';pickBl=L.bl;nRiv=L.riv;newGame(L.bl,L.riv,false,'full');G.pro=i+1;G.proI=i;coachOff=false;$('#ticker').innerHTML='';go('game');SFX.shuffle();render();
  await UI.info(`Pro Training · Game ${i+1}: ${L.name}`,`You play ${L.bl} against ${L.riv} rival${L.riv>1?'s':''}. ${L.skill} The Pro Coach will check in every round.`);
@@ -1142,7 +1184,7 @@ async function start(){CUSTOM=(mode==='full'||mode==='quick')?customFor(pickBl):
 function showOver(res){CUSTOM=null;const r=res.rank;const won=r[0]===me;const aw=award(res);
  $('#overBody').innerHTML=`<h2>${won?'Elarion is yours':r[0].name+' takes Elarion'}</h2><p class="big" style="text-align:center;margin-bottom:16px">${G.kol?`${r[0].name==='You'?'You are':r[0].name+' is'} the last line standing.`:res.early?`Someone hit ${G.win} Legacy. The game ends on the spot.`:`${G.rounds===3?'Three':G.rounds===6?'All six':'All eight'} rounds are done. Final bonuses are in.`}${G.mode==='starter'?'<br><br>Nice. The full game adds the King, Trials, Council deals, Glitches, Cover-Ups and the Unsworn. Try it next.':''}${G.mode==='tutorial'?'<br><br>That\'s the whole game. A full game is 6 rounds against up to 3 rivals, first to 45 Legacy. Try a Quick Match next, or jump into a full game.':''}</p>
  ${r.map((p,i)=>`<div class="rank" style="--c:${BL[p.bl]}"><span class="n">${i+1}</span><span class="who">${p.name}<br><small style="color:var(--muted);font-weight:400">${p.bl} · Agenda: ${p.agenda.name}</small></span><span class="pts">${p.out?'OUT':p.legacy}</span></div>`).join('')}
- ${res.notes.length?`<p class="big">${res.notes.map(esc).join('<br>')}</p>`:''}${aw?`<p class="big" style="text-align:center;color:#e2b85c">+${aw.gain} XP${aw.up?` · Level ${aw.after}!`:''}${aw.un.length?` · New card back: ${aw.un.map(b=>b[1]).join(', ')}`:''}</p>`:''}<div class="btns"><button class="btn pri" onclick="setup(G.mode==='tutorial'?'quick':G.mode==='starter'?'full':G.mode)">${G.mode==='tutorial'?'Quick Match':G.mode==='starter'?'Play the full game':'Play again'}</button>${G.mode==='tutorial'?'<button class="btn" onclick="setup(\'full\')">Full game</button>':''}<button class="btn ghost" onclick="go('home')">Home</button></div>`;go('overScr')}
+ ${res.notes.length?`<p class="big">${res.notes.map(esc).join('<br>')}</p>`:''}${aw?`<p class="big" style="text-align:center;color:#e2b85c">+${aw.gain} XP${aw.up?` · Level ${aw.after}!`:''}${aw.un.length?`<br>Unlocked: ${aw.un.map(esc).join(', ')}`:''}</p>`:''}<div class="btns"><button class="btn pri" onclick="setup(G.mode==='tutorial'?'quick':G.mode==='starter'?'full':G.mode)">${G.mode==='tutorial'?'Quick Match':G.mode==='starter'?'Play the full game':'Play again'}</button>${G.mode==='tutorial'?'<button class="btn" onclick="setup(\'full\')">Full game</button>':''}<button class="btn ghost" onclick="go('home')">Home</button></div>`;go('overScr')}
 
 
 /* ===== v38 ===== */
@@ -1175,19 +1217,50 @@ function dkDraw(){const P=dkPool(dkB),a=[...dkIds].map(i=>C[i]),nh=a.filter(c=>c
  $('#dkList').onclick=e=>{const b=e.target.closest('button[data-id]');if(!b)return;const id=b.dataset.id;if(dkIds.has(id))dkIds.delete(id);else{if(dkIds.size>=30){UI.info('Deck is full','Your deck already has 30 cards. Tap a card to take it out first.');return}dkIds.add(id)}dkSave();dkDraw()}}
 function customFor(bl){try{if(localStorage.getItem('hl-deck-use')!=='1')return null;const s=dkLoad(bl);return dkValid(s)?{bl,ids:[...s]}:null}catch(e){return null}}
 /* ---------- profile / progression ---------- */
-const BACKS=[['classic','Classic',1],['gold','Gold Leaf',2],['red','Red Door',3],['cedar','Cedar',4],['violet','Violet Archive',5],['ice','Long White Bridge',7]];
-const TITLES=['Newcomer','Runner','Hand','Keeper','Broker','Councilor','Heir','Elder','Crown'];
-const prog=()=>{try{return Object.assign({xp:0,games:0,wins:0,by:{}},JSON.parse(localStorage.getItem('hl-prog')||'{}'))}catch(e){return{xp:0,games:0,wins:0,by:{}}}};
-const XPL=1000,lvlOf=xp=>Math.floor(xp/XPL)+1;
-function applyBack(){try{const b=localStorage.getItem('hl-back')||'classic';document.body.classList.remove(...BACKS.map(x=>'bk-'+x[0]));if(b!=='classic')document.body.classList.add('bk-'+b)}catch(e){}}
-function drawProf(){const p=prog(),l=lvlOf(p.xp),t=TITLES[Math.min(TITLES.length-1,l-1)],f=(p.xp%XPL)/XPL*100;const el=$('#profBox');if(el)el.innerHTML=`<div class="lv">Level ${l} · ${t} · ${p.wins} win${p.wins===1?'':'s'}</div><div class="xb"><b style="width:${f}%"></b></div>`}
-function openProfile(){const p=prog(),l=lvlOf(p.xp),cur=(()=>{try{return localStorage.getItem('hl-back')||'classic'}catch(e){return'classic'}})();
- const nx=BACKS.find(b=>b[2]>l);
- sheet(`<h3>Level ${l} · ${TITLES[Math.min(TITLES.length-1,l-1)]}</h3><p class="big">${p.xp} XP · ${p.games} games · ${p.wins} wins. You earn 40 XP a game, 100 more for a win, plus your final Legacy.${nx?` Next card back at level ${nx[2]}: ${nx[1]}.`:''}</p>
- <div class="dh">Card back</div><div class="backs">${BACKS.map(([k,n,lv])=>`<button data-k="${k}" class="${k===cur?'sel':''}"${lv>l?' disabled':''}><img class="bk-${k}" src="cards/back.jpg" alt="">${n}${lv>l?`<br><small>Level ${lv}</small>`:''}</button>`).join('')}</div>
- <div class="dh">Wins by Bloodline</div><p class="big">${['Nyra','Obsidian','Velo','Concord'].map(b=>`${b}: ${(p.by[b]||0)}`).join(' · ')}</p>
- <div class="btns"><button class="btn pri" id="mOK">Done</button></div>`,d=>{$('#mOK').onclick=()=>d();$('#sheet').querySelector('.backs').onclick=e=>{const b=e.target.closest('button[data-k]');if(!b||b.disabled)return;try{localStorage.setItem('hl-back',b.dataset.k)}catch(_){}applyBack();$('#sheet').querySelectorAll('.backs button').forEach(x=>x.classList.toggle('sel',x===b))}})}
-function award(res){try{if(!G)return null;const p=prog(),won=res.rank[0]===me,before=lvlOf(p.xp);const gain=40+(won?100:0)+Math.max(0,me.legacy|0);p.xp+=gain;p.games++;if(won){p.wins++;p.by[me.bl]=(p.by[me.bl]||0)+1}p.gb=p.gb||{};p.gb[me.bl]=(p.gb[me.bl]||0)+1;p.leg=(p.leg||0)+(me.legacy|0);p.best=Math.max(p.best||0,me.legacy|0);p.raids=(p.raids||0)+((me.g&&me.g.raids)||0);p.streak=won?(p.streak||0)+1:0;p.bestStreak=Math.max(p.bestStreak||0,p.streak);p.modes=p.modes||{};p.modes[G.mode]=(p.modes[G.mode]||0)+1;p.recent=[{d:Date.now(),bl:me.bl,mode:G.mode,won,leg:me.legacy|0,place:res.rank.indexOf(me)+1,n:G.players.length,ag:me.agenda&&me.agenda.name,agOk:!!(me.agenda&&me.agenda.ok&&(()=>{try{return me.agenda.ok(me)}catch(e){return false}})())}].concat(p.recent||[]).slice(0,12);localStorage.setItem('hl-prog',JSON.stringify(p));const after=lvlOf(p.xp);const un=BACKS.filter(b=>b[2]>before&&b[2]<=after);drawProf();return{gain,after,up:after>before,un}}catch(e){return null}}
+
+/* ---------- rewards track v2 ---------- */
+const MAXL=20;
+const TITLES=['Newcomer','Runner','Hand','Keeper','Broker','Fixer','Councilor','Archivist','Envoy','Magistrate','Heir','Patron','Steward','Elder','Warden','Regent','High Elder','Sovereign','Founder','Crown'];
+const BACKS=[['classic','Classic',1],['gold','Gold Leaf',2],['red','Red Door',3],['cedar','Cedar',6],['violet','Violet Archive',8],['ice','Long White Bridge',10],['onyx','Onyx Order',13],['signal','High Signal',16],['midnight','Midnight',19],['crown','Crown',20],
+ ['bl-Nyra','Nyra',0,'Nyra'],['bl-Obsidian','Obsidian',0,'Obsidian'],['bl-Velo','Velo',0,'Velo'],['bl-Concord','Concord',0,'Concord']];
+const TABLES=[['default','Elarion Night',1],['onyx','Onyx Glass',4],['reddoor','Red Door',9],['bridge','Long White Bridge',11],['archive','The Archive',14],['crown','Gold Crown',17],
+ ['bl-Nyra','Nyra Hall',0,'Nyra'],['bl-Obsidian','Obsidian Yard',0,'Obsidian'],['bl-Velo','Velo Line',0,'Velo'],['bl-Concord','Concord Chamber',0,'Concord']];
+const LVR={1:['Classic card back','Elarion Night table'],2:['Gold Leaf card back'],3:['Red Door card back'],4:['Onyx Glass table'],5:['Pro Training unlocked'],6:['Cedar card back'],7:['Book Five: Still Here'],8:['Violet Archive card back'],9:['Red Door table'],10:['Long White Bridge card back'],11:['Long White Bridge table'],12:['Book Six: The Naming'],13:['Onyx Order card back'],14:['The Archive table'],15:['Spin-off: The Card Room'],16:['High Signal card back'],17:['Gold Crown table'],18:['Still Here · Book One'],19:['Midnight card back'],20:['Crown card back','Prestige unlocked']};
+const MAST=[[3,'Bronze'],[10,'Silver'],[25,'Gold']];
+const MASTR={Bronze:'Bronze crest',Silver:'Bloodline card back',Gold:'Bloodline table + Gold crest'};
+const BLS=['Nyra','Obsidian','Velo','Concord'];
+const prog=()=>{try{return Object.assign({xp:0,games:0,wins:0,by:{},pres:0},JSON.parse(localStorage.getItem('hl-prog')||'{}'))}catch(e){return{xp:0,games:0,wins:0,by:{},pres:0}}};
+const XPL=1000,lvlOf=xp=>Math.min(MAXL,Math.floor(xp/XPL)+1);
+const unl=p=>(p.pres||0)>0?MAXL:lvlOf(p.xp);
+const titleOf=l=>TITLES[Math.min(TITLES.length-1,l-1)];
+const mastOf=(p,b)=>{const w=(p.by&&p.by[b])||0;let t=null;for(const[n,k]of MAST)if(w>=n)t=k;return t};
+const mastRank=t=>t==='Gold'?3:t==='Silver'?2:t==='Bronze'?1:0;
+const itemOk=(p,it)=>it[3]?mastRank(mastOf(p,it[3]))>=(TABLES.includes(it)?3:2):unl(p)>=it[2];
+const stars=p=>(p.pres||0)>0?' '+'★'.repeat(Math.min(3,p.pres))+(p.pres>3?p.pres:''):'';
+function hlBadge(){const p=prog();return (p.pres||0)>0?' ★'+(p.pres>1?p.pres:''):''}
+function applyBack(){try{const p=prog();let b=localStorage.getItem('hl-back')||'classic';const it=BACKS.find(x=>x[0]===b);if(!it||!itemOk(p,it))b='classic';document.body.className=document.body.className.replace(/\bbk-\S+/g,'').trim();if(b!=='classic')document.body.classList.add('bk-'+b);
+ let t=localStorage.getItem('hl-table')||'default';const ti=TABLES.find(x=>x[0]===t);if(!ti||!itemOk(p,ti))t='default';document.body.className=document.body.className.replace(/\btb-\S+/g,'').trim();if(t!=='default')document.body.classList.add('tb-'+t)}catch(e){}}
+function crestsHtml(p){return BLS.map(b=>{const t=mastOf(p,b);return t?`<i class="crest-b m-${t}" style="--c:${BL[b]}" title="${b} ${t}"></i>`:''}).join('')}
+function drawProf(){const p=prog(),l=lvlOf(p.xp),f=l>=MAXL?100:(p.xp%XPL)/XPL*100;const el=$('#profBox');if(el)el.innerHTML=`<div class="lv">${crestsHtml(p)}Level ${l}${stars(p)} · ${titleOf(l)} · ${p.wins} win${p.wins===1?'':'s'}</div><div class="xb"><b style="width:${f}%"></b></div>`;try{proInit()}catch(e){}}
+function openProfile(){openRewards()}
+function openRewards(){const p=prog(),l=lvlOf(p.xp),U=unl(p),cb=localStorage.getItem('hl-back')||'classic',ct=localStorage.getItem('hl-table')||'default';
+ const toNext=l>=MAXL?0:XPL-(p.xp%XPL);
+ const track=Array.from({length:MAXL},(_,i)=>{const n=i+1,ok=U>=n;return `<div class="rt${ok?' ok':''}${n===l?' cur':''}"><b>${n}</b><span><em>${titleOf(n)}</em>${(LVR[n]||[]).join(' · ')}</span><i>${ok?'✓':''}</i></div>`}).join('');
+ const mast=BLS.map(b=>{const w=(p.by&&p.by[b])||0,t=mastOf(p,b),nx=MAST.find(([n])=>w<n);return `<div class="mr" style="--c:${BL[b]}"><div class="mh"><b>${b}</b><span>${t?t+' crest':'No crest yet'}</span></div><div class="xb"><b style="width:${nx?Math.min(100,w/nx[0]*100):100}%;background:${BL[b]}"></b></div><small>${w} win${w===1?'':'s'}${nx?` · ${nx[0]-w} more for ${nx[1]}: ${MASTR[nx[1]]}`:' · Mastered'}</small></div>`}).join('');
+ const pick=(L,cur,kind)=>L.map(it=>{const ok=itemOk(p,it),req=it[3]?`${it[3]} ${TABLES.includes(it)?'Gold':'Silver'}`:`Level ${it[2]}`;return `<button data-k="${it[0]}" data-kind="${kind}" class="${it[0]===cur?'sel':''}"${ok?'':' disabled'}>${kind==='b'?`<img class="bk-${it[0]}" src="cards/back.jpg" alt="">`:`<span class="tsw tb-${it[0]}"></span>`}${it[1]}${ok?'':`<br><small>${req}</small>`}</button>`}).join('');
+ $('#rwBody').innerHTML=`<div class="rw-head"><div class="rw-l">${l}</div><div><div class="rw-t">${titleOf(l)}${stars(p)}</div><div class="xb"><b style="width:${l>=MAXL?100:(p.xp%XPL)/XPL*100}%"></b></div><small>${l>=MAXL?'Max level reached':`${toNext} XP to level ${l+1}`} · ${p.xp} XP total</small></div></div>
+ <p class="big" style="font-size:12.5px;margin:0 0 18px">Every game gives 40 XP. A win adds 100, and you also get your final Legacy as XP. Each level takes ${XPL} XP.</p>
+ ${l>=MAXL?`<div class="rw-pres"><b>Prestige ${(p.pres||0)+1}</b><p>Start again at level 1 with a gold star next to your name. You keep every reward you have unlocked.</p><button class="btn pri" id="rwPres">Prestige now</button></div>`:''}
+ <h4 class="rw-h">Bloodline mastery</h4><p class="big" style="font-size:12px;margin:-4px 0 10px">Win with a Bloodline to earn its crest. The crest shows next to your level.</p>${mast}
+ <h4 class="rw-h">Card back</h4><div class="backs">${pick(BACKS,cb,'b')}</div>
+ <h4 class="rw-h">Table</h4><div class="backs tbls">${pick(TABLES,ct,'t')}</div>
+ <h4 class="rw-h">Level rewards</h4><div class="rtrack">${track}</div>`;
+ $('#rwBody').onclick=e=>{const b=e.target.closest('button[data-k]');if(b&&!b.disabled){try{localStorage.setItem(b.dataset.kind==='b'?'hl-back':'hl-table',b.dataset.k)}catch(_){}applyBack();b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));return}
+  if(e.target.id==='rwPres'){UI.confirm?UI.confirm('Prestige?','You go back to level 1 and get a star. Every unlock stays.').then(ok=>ok&&doPres()):doPres()}};
+ if(!$('#rwScr').classList.contains('on')){window.__rwFrom=document.querySelector('.screen.on')?.id||'home';go('rwScr')}}
+function doPres(){const p=prog();if(lvlOf(p.xp)<MAXL)return;p.pres=(p.pres||0)+1;p.xp=0;localStorage.setItem('hl-prog',JSON.stringify(p));drawProf();openRewards()}
+function rewardsBetween(p,a,b,pre){const out=[];if(!(p.pres>0))for(let n=a+1;n<=b;n++)(LVR[n]||[]).forEach(r=>out.push(r));for(const bl of BLS){const x=mastOf(p,bl);if(x!==pre[bl])out.push(`${bl} ${x} crest${x==='Silver'?' + '+bl+' card back':x==='Gold'?' + '+bl+' table':''}`)}return out}
+function award(res){try{if(!G)return null;const p=prog(),won=res.rank[0]===me,before=lvlOf(p.xp),preM={};BLS.forEach(b=>preM[b]=mastOf(p,b));const gain=40+(won?100:0)+Math.max(0,me.legacy|0);p.xp+=gain;p.games++;if(won){p.wins++;p.by[me.bl]=(p.by[me.bl]||0)+1}p.gb=p.gb||{};p.gb[me.bl]=(p.gb[me.bl]||0)+1;p.leg=(p.leg||0)+(me.legacy|0);p.best=Math.max(p.best||0,me.legacy|0);p.raids=(p.raids||0)+((me.g&&me.g.raids)||0);p.streak=won?(p.streak||0)+1:0;p.bestStreak=Math.max(p.bestStreak||0,p.streak);p.modes=p.modes||{};p.modes[G.mode]=(p.modes[G.mode]||0)+1;p.recent=[{d:Date.now(),bl:me.bl,mode:G.mode,won,leg:me.legacy|0,place:res.rank.indexOf(me)+1,n:G.players.length,ag:me.agenda&&me.agenda.name,agOk:!!(me.agenda&&me.agenda.ok&&(()=>{try{return me.agenda.ok(me)}catch(e){return false}})())}].concat(p.recent||[]).slice(0,12);localStorage.setItem('hl-prog',JSON.stringify(p));const after=lvlOf(p.xp);const un=rewardsBetween(p,before,after,preM);drawProf();return{gain,after,up:after>before,un}}catch(e){return null}}
 /* ---------- how to play in 60 seconds ---------- */
 const HOWTO=[
  ['Goal','Build a Legacy','Most Legacy after 6 rounds wins, or be first to 45. Legacy comes from playing cards, winning Challenges and your secret Agenda.','<div class="bigN" style="left:50%;transform:translate(-50%,-50%)">45</div>'],
@@ -1212,7 +1285,7 @@ function openStats(){const p=prog(),l=lvlOf(p.xp),g=p.games||0,wr=g?Math.round(p
  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${tile(g,'Games')}${tile(p.wins||0,'Wins')}${tile(wr+'%','Win rate')}${tile(p.best||0,'Best Legacy')}${tile(avg,'Avg Legacy')}${tile(p.bestStreak||0,'Best streak')}${tile(p.streak||0,'Current streak')}${tile(p.raids||0,'Times Raided')}${tile(Object.keys(p.by||{}).length,'Bloodlines won with')}</div>
  <div class="dh">By Bloodline</div>${BLS.map(b=>{const gg=(p.gb||{})[b]||0,ww=(p.by||{})[b]||0;return `<div class="rank" style="--c:${BL[b]}"><span class="who">${b}<br><small style="color:var(--muted);font-weight:400">${gg} game${gg===1?'':'s'} · ${ww} win${ww===1?'':'s'}</small></span><span class="pts">${gg?Math.round(ww/gg*100):0}%</span></div>`}).join('')}
  <div class="dh">Recent games</div>${(p.recent||[]).length?(p.recent||[]).map(r=>`<div class="rank" style="--c:${BL[r.bl]}"><span class="n">${r.place}</span><span class="who">${r.won?'Won':'Place '+r.place+' of '+r.n} · ${r.bl}<br><small style="color:var(--muted);font-weight:400">${MN[r.mode]||r.mode} · ${new Date(r.d).toLocaleDateString()}${r.ag?' · Agenda: '+esc(r.ag)+(r.agOk?' ✓':''):''}</small></span><span class="pts">${r.leg}</span></div>`).join(''):'<p class="big">Play a game and it shows up here.</p>'}
- <div class="btns" style="margin-top:16px"><button class="btn ghost" onclick="openProfile()">Card backs</button></div>
+ <div class="btns" style="margin-top:16px"><button class="btn ghost" onclick="openRewards()">Rewards and looks</button></div>
  <div class="dh">Save your progress</div>${window.HLAcct&&HLAcct.ok?`<div class="btns" style="margin-bottom:10px"><button class="btn pri" onclick="openAccount()">${HLAcct.user?'My account':'Sign in to save online'}</button></div>`:''}<p class="big" style="margin:0 0 10px">Your progress lives on this device. Get a save code to keep it safe or move it to another phone or computer.</p><div class="btns"><button class="btn ghost" onclick="saveImport()">Load a save code</button><button class="btn pri" onclick="saveExport()">Get my save code</button></div>`;go('statScr')}
 /* ---------- save code ---------- */
 const SAVE_SKIP=['hl-snd'];
@@ -1448,18 +1521,18 @@ const LORE_LIB=[
  {v:'LORE_BOOK_2',src:null,n:'Part Two',d:'The Unsworn. As told by Arielle and Zuri.',locked:false},
  {v:'LORE_BOOK_3',src:'lore3.js',n:'Part Three',d:'Two Kings. As told by Zuri and Cassius.',locked:false},
  {v:'LORE_BOOK_4',src:'lore4.js',n:'Part Four',d:'The Uncounted. As told by Tessa and Arielle.',locked:false},
- {v:'LORE_BOOK_5',src:'lore5.js',n:'Part Five',d:'Still Here. As told by Zuri, Odile, Philippa, Mara and Helene.',locked:true},
- {v:'LORE_BOOK_6',src:'lore6.js',n:'Part Six',d:'The Naming. As told by Zuri, Arielle, Tessa, Cassius, Mara and Memphis.',locked:true},
- {v:'LORE_CARDROOM',src:'lorecr.js',n:'Spin-off',d:'The Card Room. As told by Memphis.',locked:true},
- {v:'LORE_STILL_HERE_1',src:'lore7.js',n:'Still Here · Book One',d:'The next generation, 2126. As told by Evie, Amari and Dess.',locked:true}];
+ {v:'LORE_BOOK_5',src:'lore5.js',n:'Part Five',d:'Still Here. As told by Zuri, Odile, Philippa, Mara and Helene.',locked:true,lv:7},
+ {v:'LORE_BOOK_6',src:'lore6.js',n:'Part Six',d:'The Naming. As told by Zuri, Arielle, Tessa, Cassius, Mara and Memphis.',locked:true,lv:12},
+ {v:'LORE_CARDROOM',src:'lorecr.js',n:'Spin-off',d:'The Card Room. As told by Memphis.',locked:true,lv:15},
+ {v:'LORE_STILL_HERE_1',src:'lore7.js',n:'Still Here · Book One',d:'The next generation, 2126. As told by Evie, Amari and Dess.',locked:true,lv:18}];
 (async()=>{try{const c=window.claude;const u=c&&c.use?await c.use('user'):null;LORE_OWNER=!!(u&&await Promise.resolve(u.isOwner()))}catch(e){LORE_OWNER=false}
  if(document.getElementById('loreScr').classList.contains('on')&&LORE_B<0)loreLib()})();
-function loreCan(b){return !LORE_LIB[b].locked||LORE_OWNER}
+function loreCan(b){const L=LORE_LIB[b];return !L.locked||LORE_OWNER||(L.lv&&unl(prog())>=L.lv)}
 function loreLoad(b,cb){const L=LORE_LIB[b];if(window[L.v])return cb();if(!loreCan(b)||!L.src)return;if(LORE_LOADING[b])return;LORE_LOADING[b]=1;
  const sc=document.createElement('script');sc.src=L.src;sc.onload=()=>{LORE_LOADING[b]=0;cb()};sc.onerror=()=>{LORE_LOADING[b]=0};document.body.appendChild(sc)}
 function openLore(){LORE_B=-1;loreLib();go('loreScr')}
 function loreLib(){LORE_B=-1;const body=document.getElementById('loreBody'),nav=document.getElementById('loreNav');nav.innerHTML='';nav.style.display='none';
- body.innerHTML=`<div class="bk-cover"><div class="orn">◆ ◆ ◆</div><h2>The Book of Elarion</h2><p>The story behind the game.</p></div><ul class="bk-toc">${LORE_LIB.map((L,j)=>{const ok=loreCan(j);return `<li><button ${ok?`onclick="loreOpen(${j})"`:'disabled style="opacity:.45;cursor:default"'}><small>${L.n}</small><span>${ok?L.d:'Locked. Coming soon.'}${L.locked&&ok?' <em style="color:var(--gold2);font-size:12px">(only you can see this)</em>':''}</span></button></li>`}).join('')}</ul>`;
+ body.innerHTML=`<div class="bk-cover"><div class="orn">◆ ◆ ◆</div><h2>The Book of Elarion</h2><p>The story behind the game.</p></div><ul class="bk-toc">${LORE_LIB.map((L,j)=>{const ok=loreCan(j);return `<li><button ${ok?`onclick="loreOpen(${j})"`:'disabled style="opacity:.45;cursor:default"'}><small>${L.n}</small><span>${ok?L.d:(L.lv?'Unlocks at level '+L.lv+'.':'Locked. Coming soon.')}${L.locked&&ok&&!(L.lv&&unl(prog())>=L.lv)?' <em style="color:var(--gold2);font-size:12px">(only you can see this)</em>':''}</span></button></li>`}).join('')}</ul>`;
  window.scrollTo(0,0)}
 function loreOpen(b){if(!loreCan(b))return;LORE_B=b;loreLoad(b,()=>{let i=-1;try{const v=localStorage.getItem('hl-lore-pg'+(b?'-'+(b+1):''));if(v!==null)i=+v}catch(e){}loreShow(isNaN(i)?-1:i)})}
 function loreBack(){if(LORE_B<0)go('home');else if(LORE_I>=0)loreShow(-1);else loreLib()}
@@ -1491,7 +1564,7 @@ setTimeout(()=>{if(window.HLAcct)HLAcct.onChange(()=>acctLabel());else acctLabel
 </script>
 <script>
 /* ---------- FAQ, Terms, Privacy ---------- */
-const HL_DISCORD='https://discord.gg/GmnFr4ZCG',HL_CONTACT='hello@heirline-game.com',HL_UPDATED='November 29, 2026';
+const HL_DISCORD_ON=false,HL_DISCORD='https://discord.gg/GmnFr4ZCG',HL_CONTACT='hello@heirline-game.com',HL_UPDATED='November 29, 2026';
 const HL_FAQ=[
 ['The game',[
  ['What is Heirline?','Heirline is a strategy card game for 2 to 4 players set in Elarion, a city run by the Onyx Order in the year 2105. Four Bloodlines fight for control. You play Heirs, pull off Schemes, answer with Cover-Ups and try to build the most Legacy without letting your Signal climb so high that the Order raids you.'],
@@ -1503,8 +1576,7 @@ const HL_FAQ=[
 ['Playing with friends',[
  ['How do I play online with friends?','Tap Play Online, enter your name and tap Create. You will get a 4-letter room code. Send that code to up to 3 friends. They tap Play Online, type the code and join. When everyone is in, the host starts the game.'],
  ['It says it could not open the room. What do I do?','First make sure the address bar says https://heirline-game.com with a lock icon, because online rooms only work on the secure version of the site. Then check that you have a solid internet connection and try again. Some school and work networks block the kind of connection the game uses, so switching to mobile data often fixes it.'],
- ['Can people in different cities play together?','Yes. As long as everyone can reach heirline-game.com, you can play from anywhere.'],
- ['Where can I find people to play with?','Join the Heirline Discord at '+HL_DISCORD+'. It is the place to find a game, post your room code, share decks, talk strategy and report bugs.']]],
+ ['Can people in different cities play together?','Yes. As long as everyone can reach heirline-game.com, you can play from anywhere.']].concat(HL_DISCORD_ON?[['Where can I find people to play with?','Join the Heirline Discord at '+HL_DISCORD+'. It is the place to find a game, post your room code, share decks, talk strategy and report bugs.']]:[])],
 ['Saving and accounts',[
  ['Do I need an account?','No. You can play everything without signing in. Your progress is saved in your browser on that device.'],
  ['What does signing in do?','Signing in saves your progress online, so you can pick up where you left off on another phone or computer and you will not lose it if you clear your browser.'],
@@ -1515,7 +1587,7 @@ const HL_FAQ=[
  ['Can I put it on my phone like an app?','Yes. On iPhone, open heirline-game.com in Safari, tap the Share button and choose Add to Home Screen. On Android, open it in Chrome, tap the three dots and choose Install app or Add to Home screen. It opens full screen and works offline for games against the computer.'],
  ['My browser says the site is not secure or not private.','That happens when the secure certificate for the site is still being set up or has not loaded yet. Try again a little later, and make sure you typed heirline-game.com correctly. Never enter a password on a page that shows that warning.'],
  ['How do I turn the sound or music off?','Go to Settings and switch off Sound effects, Music or both. During a game you can also tap the speaker button at the top of the screen.'],
- ['I found a bug or have an idea.','We would love to hear it. Post it in the Discord or email '+HL_CONTACT+' and tell us what happened, what device you were on and, if you can, send a screenshot.']]]
+ ['I found a bug or have an idea.','We would love to hear it. '+(HL_DISCORD_ON?'Post it in the Discord or email ':'Email ')+HL_CONTACT+' and tell us what happened, what device you were on and, if you can, send a screenshot.']]]
 ];
 const HL_TERMS=`<p class="upd">Last updated ${HL_UPDATED}</p>
 <p>These terms cover your use of Heirline, the website at heirline-game.com and the installable version of the game (together, "the game"). By playing, you agree to them. If you do not agree, please do not use the game.</p>
@@ -1544,12 +1616,13 @@ const HL_PRIV=`<p class="upd">Last updated ${HL_UPDATED}</p>
 <h3>Changes</h3><p>If we change this policy, we will update the date at the top.</p>
 <h3>Contact</h3><p>Questions about privacy can go to ${HL_CONTACT}.</p>`;
 function openInfo(tab){tab=tab||'faq';const T={faq:'FAQ',terms:'Terms of Use',privacy:'Privacy Policy'};
- const faq=HL_FAQ.map(([g,qs])=>`<h4 class="fg">${g}</h4>`+qs.map(([q,a])=>`<details class="fq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')).join('')+`<p class="more">Still stuck? Ask in the <a href="${HL_DISCORD}" target="_blank">Discord</a> or email <a href="mailto:${HL_CONTACT}">${HL_CONTACT}</a></p>`;
+ const faq=HL_FAQ.map(([g,qs])=>`<h4 class="fg">${g}</h4>`+qs.map(([q,a])=>`<details class="fq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')).join('')+`<p class="more">Still stuck? ${HL_DISCORD_ON?`Ask in the <a href="${HL_DISCORD}" target="_blank">Discord</a> or email`:'Email'} <a href="mailto:${HL_CONTACT}">${HL_CONTACT}</a></p>`;
  $('#infoT').textContent=T[tab];
  $('#infoBody').innerHTML=`<div class="itabs">${Object.keys(T).map(k=>`<button data-k="${k}" class="${k===tab?'sel':''}">${k==='faq'?'FAQ':k==='terms'?'Terms':'Privacy'}</button>`).join('')}</div><div class="idoc">${tab==='faq'?faq:tab==='terms'?HL_TERMS:HL_PRIV}</div>`;
  document.querySelectorAll('#infoBody .itabs button').forEach(b=>b.onclick=()=>{openInfo(b.dataset.k);$('#infoBody').scrollTop=0});
  if(!$('#infoScr').classList.contains('on')){window.__infoFrom=document.querySelector('.screen.on')?.id||'home';go('infoScr')}$('#infoBody').scrollTop=0}
 
+if(HL_DISCORD_ON)document.querySelectorAll('.discBtn').forEach(b=>b.style.display='');
 /* ---------- settings screen ---------- */
 (function(){try{const v=localStorage.getItem('hl-speed');window.HL_SPEED=v?+v:1}catch(e){window.HL_SPEED=1}})();
 function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!!(window.HLAcct&&HLAcct.ok),u=web&&HLAcct.user;
@@ -1561,9 +1634,9 @@ function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!
  <div class="sg"><h4>Sound</h4>${tg('sSfx','Sound effects','Button taps, card tosses and beeps',on)}${tg('sMus','Music','Background music while you play',mu)}</div>
  <div class="sg"><h4>Game speed</h4><div class="seg3">${spd.map(([n,v])=>`<button data-v="${v}" class="${Math.abs(sp-v)<.01?'sel':''}">${n}</button>`).join('')}</div><p class="big" style="margin:8px 0 0;font-size:12px">How fast the computer players take their turns.</p></div>
  <div class="sg"><h4>Your progress</h4>${row('sGet','Get my save code','Copy a code that moves your progress to another device','›')}${row('sLoad','Load a save code','Paste a code from another device','›')}</div>
- <div class="sg"><h4>Look</h4>${row('sBack','Card backs','Unlock new backs as you level up','›')}</div>
+ <div class="sg"><h4>Look</h4>${row('sBack','Rewards and looks','Card backs, tables, crests and level rewards','›')}</div>
  <div class="sg"><h4>Help</h4>${row('sHow','How to Play','The 60-second version','›')}${row('sPro','Watch the prologue','About a minute, sound on','›')}${row('sRules','Rulebook','Every rule in one place','›')}</div>
- <div class="sg"><h4>About</h4>${row('sFaq','FAQ','Answers to common questions','›')}${row('sTerms','Terms of Use','','›')}${row('sPriv','Privacy Policy','What the game saves and why','›')}${row('sDisc','Join the Discord','Find people to play with, share decks and report bugs','›')}${row('sMail','Contact us',HL_CONTACT,'›')}</div>
+ <div class="sg"><h4>About</h4>${row('sFaq','FAQ','Answers to common questions','›')}${row('sTerms','Terms of Use','','›')}${row('sPriv','Privacy Policy','What the game saves and why','›')}${HL_DISCORD_ON?row('sDisc','Join the Discord','Find people to play with, share decks and report bugs','›'):''}${row('sMail','Contact us',HL_CONTACT,'›')}</div>
  <p class="big" style="text-align:center;font-size:11px;color:var(--muted);margin:20px 0 6px">HEIRLINE · heirline-game.com</p>`;
  const b=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
  b('sAcct',()=>openAccount());b('sSfx',()=>{SFX.setSfx(!SFX.on);openSettings()});b('sMus',()=>{SFX.setMusic(!SFX.music);openSettings()});
