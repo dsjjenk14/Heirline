@@ -13,17 +13,6 @@
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <style>@font-face{font-family:'Montserrat';src:url(fonts/Montserrat.ttf) format('truetype');font-weight:100 900;font-style:normal}@font-face{font-family:'Montserrat';src:url(fonts/Montserrat-Italic.ttf) format('truetype');font-weight:100 900;font-style:italic}@font-face{font-family:'Cinzel';src:url(fonts/Cinzel.ttf) format('truetype');font-weight:400 900}
-/* home hub + bottom bar + settings */
-#home .hub{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(340px,100%);margin:14px auto 0}
-#home .hub button{background:rgba(14,13,16,.78);border:1px solid var(--line);border-radius:10px;padding:12px 4px 10px;color:#e9dcbf;font:600 11px Montserrat,sans-serif;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
-#home .hub button:hover{border-color:var(--gold2);color:var(--gold2)}
-#home .hub svg{width:22px;height:22px;stroke:var(--gold2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#home .veil{padding-bottom:84px}
-.homebar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(0,0,0,.96),rgba(0,0,0,.75) 70%,transparent)}
-.homebar button{flex:1;max-width:170px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;border-radius:10px;font:700 12px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:1px solid var(--line);background:rgba(20,18,22,.92);color:#e9dcbf}
-.homebar button.acct{background:linear-gradient(#e9c97a,#b8893a);color:#1a1408;border-color:#e9c97a}
-.homebar svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-body:not(.home-on) .homebar{display:none}
 #setBody .sg{margin:0 0 18px}
 #setBody .sg h4{font:600 10px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b9a98a;margin:0 0 8px}
 #setBody .sr{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin:0 0 6px;color:#efe4c8;font:500 14px Montserrat,sans-serif;text-align:left;cursor:pointer}
@@ -33,6 +22,43 @@ body:not(.home-on) .homebar{display:none}
 #setBody .seg3{display:flex;gap:6px}
 #setBody .seg3 button{flex:1;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:#cbbfa6;font:600 12px Montserrat,sans-serif;cursor:pointer}
 #setBody .seg3 button.sel{border-color:var(--gold2);color:var(--gold2)}
+
+/* ===== home v3: archive menu + in-flow footer ===== */
+#home .veil{overflow-y:auto;justify-content:safe center;padding:28px 22px calc(18px + env(safe-area-inset-bottom))!important;gap:14px}
+#home .arch{width:min(340px,100%);margin:8px auto 0}
+#home .arch-h{display:flex;align-items:center;gap:10px;color:var(--gold);font:700 9.5px Montserrat,sans-serif;letter-spacing:.38em;margin-bottom:2px}
+#home .arch-h::before,#home .arch-h::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(215,178,90,.55))}
+#home .arch-h::after{background:linear-gradient(270deg,transparent,rgba(215,178,90,.55))}
+#home .arch-g{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+#home .arch-g button{display:flex;align-items:baseline;gap:10px;background:none;border:0;border-bottom:1px solid rgba(215,178,90,.16);padding:13px 2px 11px;text-align:left;cursor:pointer;color:#efe4c8;font:500 15px Cinzel,serif;letter-spacing:.04em;transition:color .15s,padding .15s}
+#home .arch-g button i{font:600 10px Cinzel,serif;font-style:normal;color:var(--gold);width:20px;flex:none;letter-spacing:.06em}
+#home .arch-g button:hover,#home .arch-g button:active{color:var(--gold2);padding-left:6px}
+#home .foot{width:min(340px,100%);margin:10px auto 0;padding-top:12px;border-top:1px solid rgba(215,178,90,.22);display:flex;align-items:center;justify-content:space-between}
+#home .foot button{background:none;border:0;padding:8px 0;cursor:pointer;display:flex;align-items:center;gap:8px;font:600 11px Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#bfb29a}
+#home .foot button:hover{color:var(--gold2)}
+#home .foot svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#home .foot #acctH{color:var(--gold2)}
+#home .foot #acctH .ar{font-size:14px;letter-spacing:0;transition:transform .15s}
+#home .foot #acctH:hover .ar{transform:translateX(3px)}
+#home .veil>*{flex-shrink:0}
+#home .sig{text-align:center;color:#5e574b;font:500 9.5px Montserrat,sans-serif;letter-spacing:.3em;margin-top:2px}
+
+/* settings v2: grouped ledger rows */
+#setBody{max-width:520px;margin:0 auto;width:100%}
+#setBody .sg{margin:0 0 22px}
+#setBody .sg h4{font:600 13px Cinzel,serif;letter-spacing:.14em;color:var(--gold2);margin:0 0 8px;padding-left:2px}
+#setBody .sr{border-radius:0;margin:0;border:1px solid rgba(215,178,90,.18);border-top-width:0;background:rgba(20,18,22,.7);padding:14px 16px}
+#setBody .sg h4+.sr{border-top-width:1px;border-radius:12px 12px 0 0}
+#setBody .sr:last-child{border-radius:0 0 12px 12px}
+#setBody .sg h4+.sr:last-child{border-radius:12px}
+#setBody .sr .v{font-size:11px;letter-spacing:.14em}
+#setBody .sr .v.tg{width:38px;height:22px;border-radius:11px;background:#3a352c;position:relative;padding:0;margin-left:14px;flex:none}
+#setBody .sr .v.tg::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#8d8473;transition:left .18s,background .18s}
+#setBody .sr .v.tg.on{background:#6b5426}
+#setBody .sr .v.tg.on::after{left:19px;background:var(--gold2)}
+#setBody .seg3{background:rgba(20,18,22,.7);border:1px solid rgba(215,178,90,.18);border-radius:12px;padding:4px;gap:4px}
+#setBody .seg3 button{border:0;background:none;border-radius:9px}
+#setBody .seg3 button.sel{background:linear-gradient(#3a2f1a,#241d11);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(215,178,90,.5)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -713,8 +739,8 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
  </div>
  <button class="btn" id="proBtn" style="display:none;width:min(340px,100%)" onclick="openPro()">Pro Training</button>
  <div class="prof" id="profBox" onclick="openStats()"></div>
- <div class="hub"><button onclick="openLore()"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg>The Books</button><button onclick="openLib()"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg>Cards</button><button onclick="openDecks()"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>My Decks</button><button onclick="openStats()"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button><button onclick="openRules()"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>Rulebook</button><button onclick="openHowTo()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>How to Play</button></div>
-</div><div class="homebar"><button onclick="openSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button><button class="acct" id="acctH" onclick="openAccount()" style="display:none"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Sign in</span></button></div></section>
+ <div class="arch"><div class="arch-h">THE ARCHIVE</div><div class="arch-g"><button onclick="openLore()"><i>I</i>The Books</button><button onclick="openStats()"><i>IV</i>Stats</button><button onclick="openLib()"><i>II</i>Cards</button><button onclick="openRules()"><i>V</i>Rulebook</button><button onclick="openDecks()"><i>III</i>My Decks</button><button onclick="openHowTo()"><i>VI</i>How to Play</button></div></div><div class="foot"><button onclick="openSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button><button id="acctH" onclick="openAccount()" style="display:none"><span>Sign in</span><b class="ar">→</b></button></div><div class="sig">HEIRLINE-GAME.COM</div>
+</div></section>
 <section id="setScr" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t">Settings</span><span class="ph"></span></div><div class="page" id="setBody"></div></section>
 
 <section id="loreScr" class="screen"><div class="bar"><button onclick="loreBack()">Back</button><span class="t">The Book of Elarion</span><span class="ph"></span></div><div class="page" id="loreBody"></div><div class="bk-nav" id="loreNav"></div></section>
@@ -1443,10 +1469,11 @@ setTimeout(()=>{if(window.HLAcct)HLAcct.onChange(()=>acctLabel());else acctLabel
 (function(){try{const v=localStorage.getItem('hl-speed');window.HL_SPEED=v?+v:1}catch(e){window.HL_SPEED=1}})();
 function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!!(window.HLAcct&&HLAcct.ok),u=web&&HLAcct.user;
  const row=(id,t,s,v,off)=>`<button class="sr" id="${id}"><span>${t}${s?`<small>${s}</small>`:''}</span><span class="v${off?' off':''}">${v}</span></button>`;
+ const tg=(id,t,sub,v)=>`<button class="sr" id="${id}" role="switch" aria-checked="${v}"><span>${t}<small>${sub}</small></span><span class="v tg${v?' on':''}"></span></button>`;
  const spd=[['Slow',1.5],['Normal',1],['Fast',.55]];
  $('#setBody').innerHTML=`
  <div class="sg"><h4>Account</h4>${web?row('sAcct',u?((u.user_metadata&&u.user_metadata.name)||'My account'):'Sign in',u?`Signed in as ${esc(u.email)}. Progress saves automatically.`:'Save your progress online and play on any device.',u?'MANAGE':'SIGN IN'):`<p class="big" style="margin:0">Sign in on <b>heirline-game.com</b> to save your progress online.</p>`}</div>
- <div class="sg"><h4>Sound</h4>${row('sSfx','Sound effects','Button taps, card tosses and beeps',on?'ON':'OFF',!on)}${row('sMus','Music','Background music while you play',mu?'ON':'OFF',!mu)}</div>
+ <div class="sg"><h4>Sound</h4>${tg('sSfx','Sound effects','Button taps, card tosses and beeps',on)}${tg('sMus','Music','Background music while you play',mu)}</div>
  <div class="sg"><h4>Game speed</h4><div class="seg3">${spd.map(([n,v])=>`<button data-v="${v}" class="${Math.abs(sp-v)<.01?'sel':''}">${n}</button>`).join('')}</div><p class="big" style="margin:8px 0 0;font-size:12px">How fast the computer players take their turns.</p></div>
  <div class="sg"><h4>Your progress</h4>${row('sGet','Get my save code','Copy a code that moves your progress to another device','›')}${row('sLoad','Load a save code','Paste a code from another device','›')}</div>
  <div class="sg"><h4>Look</h4>${row('sBack','Card backs','Unlock new backs as you level up','›')}</div>
@@ -1457,7 +1484,7 @@ function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!
  b('sGet',()=>saveExport());b('sLoad',()=>saveImport());b('sBack',()=>openProfile());b('sHow',()=>openHowTo());b('sPro',()=>playPrologue());b('sRules',()=>openRules());
  document.querySelectorAll('#setBody .seg3 button').forEach(x=>x.onclick=()=>{window.HL_SPEED=+x.dataset.v;try{localStorage.setItem('hl-speed',x.dataset.v)}catch(e){}openSettings()});
  if(!$('#setScr').classList.contains('on'))go('setScr')}
-(function(){const sync=()=>document.body.classList.toggle('home-on',$('#home').classList.contains('on'));new MutationObserver(sync).observe($('#home'),{attributes:true,attributeFilter:['class']});sync()})();
+
 </script>
 </body>
 </html>
