@@ -1178,9 +1178,9 @@ function customFor(bl){try{if(localStorage.getItem('hl-deck-use')!=='1')return n
 const BACKS=[['classic','Classic',1],['gold','Gold Leaf',2],['red','Red Door',3],['cedar','Cedar',4],['violet','Violet Archive',5],['ice','Long White Bridge',7]];
 const TITLES=['Newcomer','Runner','Hand','Keeper','Broker','Councilor','Heir','Elder','Crown'];
 const prog=()=>{try{return Object.assign({xp:0,games:0,wins:0,by:{}},JSON.parse(localStorage.getItem('hl-prog')||'{}'))}catch(e){return{xp:0,games:0,wins:0,by:{}}}};
-const lvlOf=xp=>Math.floor(xp/250)+1;
+const XPL=1000,lvlOf=xp=>Math.floor(xp/XPL)+1;
 function applyBack(){try{const b=localStorage.getItem('hl-back')||'classic';document.body.classList.remove(...BACKS.map(x=>'bk-'+x[0]));if(b!=='classic')document.body.classList.add('bk-'+b)}catch(e){}}
-function drawProf(){const p=prog(),l=lvlOf(p.xp),t=TITLES[Math.min(TITLES.length-1,l-1)],f=(p.xp%250)/250*100;const el=$('#profBox');if(el)el.innerHTML=`<div class="lv">Level ${l} · ${t} · ${p.wins} win${p.wins===1?'':'s'}</div><div class="xb"><b style="width:${f}%"></b></div>`}
+function drawProf(){const p=prog(),l=lvlOf(p.xp),t=TITLES[Math.min(TITLES.length-1,l-1)],f=(p.xp%XPL)/XPL*100;const el=$('#profBox');if(el)el.innerHTML=`<div class="lv">Level ${l} · ${t} · ${p.wins} win${p.wins===1?'':'s'}</div><div class="xb"><b style="width:${f}%"></b></div>`}
 function openProfile(){const p=prog(),l=lvlOf(p.xp),cur=(()=>{try{return localStorage.getItem('hl-back')||'classic'}catch(e){return'classic'}})();
  const nx=BACKS.find(b=>b[2]>l);
  sheet(`<h3>Level ${l} · ${TITLES[Math.min(TITLES.length-1,l-1)]}</h3><p class="big">${p.xp} XP · ${p.games} games · ${p.wins} wins. You earn 40 XP a game, 100 more for a win, plus your final Legacy.${nx?` Next card back at level ${nx[2]}: ${nx[1]}.`:''}</p>
