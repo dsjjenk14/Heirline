@@ -12,7 +12,28 @@
 <meta name="apple-mobile-web-app-title" content="HEIRLINE">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<style>@font-face{font-family:'Montserrat';src:url(fonts/Montserrat.ttf) format('truetype');font-weight:100 900;font-style:normal}@font-face{font-family:'Montserrat';src:url(fonts/Montserrat-Italic.ttf) format('truetype');font-weight:100 900;font-style:italic}@font-face{font-family:'Cinzel';src:url(fonts/Cinzel.ttf) format('truetype');font-weight:400 900}</style>
+<style>@font-face{font-family:'Montserrat';src:url(fonts/Montserrat.ttf) format('truetype');font-weight:100 900;font-style:normal}@font-face{font-family:'Montserrat';src:url(fonts/Montserrat-Italic.ttf) format('truetype');font-weight:100 900;font-style:italic}@font-face{font-family:'Cinzel';src:url(fonts/Cinzel.ttf) format('truetype');font-weight:400 900}
+/* home hub + bottom bar + settings */
+#home .hub{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(340px,100%);margin:14px auto 0}
+#home .hub button{background:rgba(14,13,16,.78);border:1px solid var(--line);border-radius:10px;padding:12px 4px 10px;color:#e9dcbf;font:600 11px Montserrat,sans-serif;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer}
+#home .hub button:hover{border-color:var(--gold2);color:var(--gold2)}
+#home .hub svg{width:22px;height:22px;stroke:var(--gold2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#home .veil{padding-bottom:84px}
+.homebar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:10px;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(0,0,0,.96),rgba(0,0,0,.75) 70%,transparent)}
+.homebar button{flex:1;max-width:170px;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;border-radius:10px;font:700 12px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;border:1px solid var(--line);background:rgba(20,18,22,.92);color:#e9dcbf}
+.homebar button.acct{background:linear-gradient(#e9c97a,#b8893a);color:#1a1408;border-color:#e9c97a}
+.homebar svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body:not(.home-on) .homebar{display:none}
+#setBody .sg{margin:0 0 18px}
+#setBody .sg h4{font:600 10px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b9a98a;margin:0 0 8px}
+#setBody .sr{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 14px;margin:0 0 6px;color:#efe4c8;font:500 14px Montserrat,sans-serif;text-align:left;cursor:pointer}
+#setBody .sr small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+#setBody .sr .v{font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--gold2);white-space:nowrap;margin-left:10px}
+#setBody .sr .v.off{color:#777}
+#setBody .seg3{display:flex;gap:6px}
+#setBody .seg3 button{flex:1;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:#cbbfa6;font:600 12px Montserrat,sans-serif;cursor:pointer}
+#setBody .seg3 button.sel{border-color:var(--gold2);color:var(--gold2)}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -692,8 +713,9 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
  </div>
  <button class="btn" id="proBtn" style="display:none;width:min(340px,100%)" onclick="openPro()">Pro Training</button>
  <div class="prof" id="profBox" onclick="openStats()"></div>
- <nav class="links"><button onclick="openHowTo()">How to Play (60 sec)</button><button id="sndH" onclick="SFX.settings()">Sound</button><button id="acctH" onclick="openAccount()" style="display:none">Sign in</button><button onclick="openDecks()">My Decks</button><button onclick="openStats()">Stats</button><button onclick="openRules()">Rulebook</button><button onclick="openLore()">The Book of Elarion</button><button onclick="openLib()">Card Library</button><button onclick="playPrologue()">Prologue</button></nav>
-</div></section>
+ <div class="hub"><button onclick="openLore()"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/><path d="M9 7h6"/></svg>The Books</button><button onclick="openLib()"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></svg>Cards</button><button onclick="openDecks()"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>My Decks</button><button onclick="openStats()"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Stats</button><button onclick="openRules()"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>Rulebook</button><button onclick="openHowTo()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>How to Play</button></div>
+</div><div class="homebar"><button onclick="openSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button><button class="acct" id="acctH" onclick="openAccount()" style="display:none"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Sign in</span></button></div></section>
+<section id="setScr" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t">Settings</span><span class="ph"></span></div><div class="page" id="setBody"></div></section>
 
 <section id="loreScr" class="screen"><div class="bar"><button onclick="loreBack()">Back</button><span class="t">The Book of Elarion</span><span class="ph"></span></div><div class="page" id="loreBody"></div><div class="bk-nav" id="loreNav"></div></section>
 <section id="proScr" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t">Pro Training</span><span class="ph"></span></div><div class="page" id="proBody"></div></section>
@@ -1402,7 +1424,7 @@ function loreShow(i){const b=LORE_B<0?0:LORE_B;const B=window[LORE_LIB[b].v];if(
 <script>document.addEventListener('pointerdown',e=>{SFX.musicKick();if(e.target.closest('button,.opt,.bigcard'))SFX.tap()},true);</script>
 <script>
 /* ---------- accounts (website version) ---------- */
-function acctLabel(){const b=document.getElementById('acctH');if(!b)return;if(!window.HLAcct||!HLAcct.ok){b.style.display='none';return}b.style.display='';const u=HLAcct.user;b.textContent=u?((u.user_metadata&&u.user_metadata.name)||'My account'):'Sign in'}
+function acctLabel(){const b=document.getElementById('acctH');if(!b)return;if(!window.HLAcct||!HLAcct.ok){b.style.display='none';return}b.style.display='';const u=HLAcct.user;const sp=b.querySelector('span');(sp||b).textContent=u?((u.user_metadata&&u.user_metadata.name)||'My account'):'Sign in'}
 function openAccount(mode){if(!window.HLAcct||!HLAcct.ok)return;const u=HLAcct.user;const inp='width:100%;margin:6px 0;padding:12px;background:#0e0d10;color:#f3e6c4;border:1px solid var(--line);border-radius:8px;font:15px Montserrat,sans-serif';
  if(u){sheet(`<h3>Your account</h3><p class="big" style="margin:0 0 12px">Signed in as <b>${esc((u.user_metadata&&u.user_metadata.name)||u.email)}</b><br><small style="color:var(--muted)">${esc(u.email)}</small></p><p class="big" style="margin:0 0 12px">Your level, stats, decks, card backs and books save to your account automatically. Sign in on any phone or computer to pick up where you left off.</p><p id="acMsg" style="min-height:18px;color:var(--gold2);margin:0"></p><div class="btns"><button class="btn ghost" id="acOut">Sign out</button><button class="btn pri" id="acSync">Save now</button></div><div class="btns"><button class="btn ghost" id="acX">Close</button></div>`,d=>{$('#acX').onclick=()=>d();$('#acSync').onclick=async()=>{$('#acMsg').textContent='Saving…';try{await HLAcct.push();$('#acMsg').textContent='Saved.'}catch(e){$('#acMsg').textContent="Couldn't save. Check your internet."}};$('#acOut').onclick=async()=>{await HLAcct.signOut();d();acctLabel()}});return}
  const up=mode==='up';
@@ -1415,6 +1437,27 @@ function openAccount(mode){if(!window.HLAcct||!HLAcct.ok)return;const u=HLAcct.u
    catch(e){$('#acGo').disabled=false;$('#acMsg').style.color='#e07a6a';const m=String(e.message||'');$('#acMsg').textContent=/Invalid login/i.test(m)?'Wrong email or password.':/not confirmed/i.test(m)?'Confirm your email first. Check your inbox for the link.':/already registered/i.test(m)?'That email already has an account. Sign in instead.':/fetch|network/i.test(m)?"Couldn't connect. Check your internet and try again.":m||"Couldn't connect. Check your internet."}}})}
 window.addEventListener('hl-recovery',()=>{const inp='width:100%;margin:6px 0;padding:12px;background:#0e0d10;color:#f3e6c4;border:1px solid var(--line);border-radius:8px;font:15px Montserrat,sans-serif';sheet(`<h3>Choose a new password</h3><input id="acP" type="password" autocomplete="new-password" placeholder="New password (6+ characters)" style="${inp}"><p id="acMsg" style="min-height:18px;color:#e07a6a;margin:4px 0 0"></p><div class="btns"><button class="btn pri" id="acGo">Save password</button></div>`,d=>{$('#acGo').onclick=async()=>{const pw=$('#acP').value;if(pw.length<6){$('#acMsg').textContent='At least 6 characters.';return}try{await HLAcct.newPassword(pw);d()}catch(e){$('#acMsg').textContent=e.message||'Try again.'}}})});
 setTimeout(()=>{if(window.HLAcct)HLAcct.onChange(()=>acctLabel());else acctLabel()},50);
+</script>
+<script>
+/* ---------- settings screen ---------- */
+(function(){try{const v=localStorage.getItem('hl-speed');window.HL_SPEED=v?+v:1}catch(e){window.HL_SPEED=1}})();
+function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!!(window.HLAcct&&HLAcct.ok),u=web&&HLAcct.user;
+ const row=(id,t,s,v,off)=>`<button class="sr" id="${id}"><span>${t}${s?`<small>${s}</small>`:''}</span><span class="v${off?' off':''}">${v}</span></button>`;
+ const spd=[['Slow',1.5],['Normal',1],['Fast',.55]];
+ $('#setBody').innerHTML=`
+ <div class="sg"><h4>Account</h4>${web?row('sAcct',u?((u.user_metadata&&u.user_metadata.name)||'My account'):'Sign in',u?`Signed in as ${esc(u.email)}. Progress saves automatically.`:'Save your progress online and play on any device.',u?'MANAGE':'SIGN IN'):`<p class="big" style="margin:0">Sign in on <b>heirline-game.com</b> to save your progress online.</p>`}</div>
+ <div class="sg"><h4>Sound</h4>${row('sSfx','Sound effects','Button taps, card tosses and beeps',on?'ON':'OFF',!on)}${row('sMus','Music','Background music while you play',mu?'ON':'OFF',!mu)}</div>
+ <div class="sg"><h4>Game speed</h4><div class="seg3">${spd.map(([n,v])=>`<button data-v="${v}" class="${Math.abs(sp-v)<.01?'sel':''}">${n}</button>`).join('')}</div><p class="big" style="margin:8px 0 0;font-size:12px">How fast the computer players take their turns.</p></div>
+ <div class="sg"><h4>Your progress</h4>${row('sGet','Get my save code','Copy a code that moves your progress to another device','›')}${row('sLoad','Load a save code','Paste a code from another device','›')}</div>
+ <div class="sg"><h4>Look</h4>${row('sBack','Card backs','Unlock new backs as you level up','›')}</div>
+ <div class="sg"><h4>Help</h4>${row('sHow','How to Play','The 60-second version','›')}${row('sPro','Watch the prologue','About a minute, sound on','›')}${row('sRules','Rulebook','Every rule in one place','›')}</div>
+ <p class="big" style="text-align:center;font-size:11px;color:var(--muted);margin:20px 0 6px">HEIRLINE · heirline-game.com</p>`;
+ const b=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+ b('sAcct',()=>openAccount());b('sSfx',()=>{SFX.setSfx(!SFX.on);openSettings()});b('sMus',()=>{SFX.setMusic(!SFX.music);openSettings()});
+ b('sGet',()=>saveExport());b('sLoad',()=>saveImport());b('sBack',()=>openProfile());b('sHow',()=>openHowTo());b('sPro',()=>playPrologue());b('sRules',()=>openRules());
+ document.querySelectorAll('#setBody .seg3 button').forEach(x=>x.onclick=()=>{window.HL_SPEED=+x.dataset.v;try{localStorage.setItem('hl-speed',x.dataset.v)}catch(e){}openSettings()});
+ if(!$('#setScr').classList.contains('on'))go('setScr')}
+(function(){const sync=()=>document.body.classList.toggle('home-on',$('#home').classList.contains('on'));new MutationObserver(sync).observe($('#home'),{attributes:true,attributeFilter:['class']});sync()})();
 </script>
 </body>
 </html>
