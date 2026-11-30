@@ -126,7 +126,7 @@ body.bk-bl-Concord img[src*="cards/back"],.bk-bl-Concord{filter:sepia(1) hue-rot
 .tsw.tb-bl-Concord,body.tb-bl-Concord #game.v2{background:radial-gradient(120% 80% at 50% 0%,#3d0e17,#0a0305 70%)}
 
 .rk{display:inline-block;font:700 12px Cinzel,serif;letter-spacing:.08em;padding:4px 10px;border-radius:6px;border:1px solid;--k:#bba98a;color:var(--k);border-color:var(--k);background:rgba(0,0,0,.35)}
-.rk-Newcomer{--k:#9d9483}.rk-Runner{--k:#c98a55}.rk-Hand{--k:#cfd6dc}.rk-Keeper{--k:#9fd08a}.rk-Broker{--k:#8fe0d0}.rk-Councilor{--k:#9ec8ff}.rk-Heir{--k:#c6a6ff}.rk-Elder{--k:#f0cf73}.rk-Crown{--k:#fff0c0;background:linear-gradient(135deg,#2a1f08,#5a4313);box-shadow:0 0 12px -2px #f0cf73}.rk-Onyx{--k:#e6e0ff;background:linear-gradient(135deg,#050506,#231d38);box-shadow:0 0 14px -2px #8e7cff}
+.rk-t0{--k:#d9d4c8}.rk-t1{--k:#c98a55}.rk-t2{--k:#b9c79a}.rk-t3{--k:#cfd6dc}.rk-t4{--k:#e07a6a}.rk-t5{--k:#8fe0d0}.rk-t6{--k:#9ec8ff}.rk-t7{--k:#f0cf73}.rk-t8{--k:#c6a6ff;background:linear-gradient(135deg,#0d0b14,#221a33)}.rk-t9{--k:#e6e0ff;background:linear-gradient(135deg,#050506,#231d38);box-shadow:0 0 14px -2px #8e7cff}
 .rk-card{background:rgba(20,18,22,.7);border:1px solid rgba(215,178,90,.18);border-radius:12px;padding:12px 14px}
 .rk-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
 .rk-p{display:flex;gap:5px}.pip{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);display:inline-block}.pip.on{background:var(--gold2);box-shadow:0 0 6px var(--gold)}
@@ -1271,7 +1271,7 @@ function openRewards(){const p=prog(),l=lvlOf(p.xp),U=unl(p),cb=localStorage.get
 function doPres(){const p=prog();if(lvlOf(p.xp)<MAXL)return;p.pres=(p.pres||0)+1;p.xp=0;localStorage.setItem('hl-prog',JSON.stringify(p));drawProf();openRewards()}
 
 /* ---------- ranked ---------- */
-const RT=[['Newcomer',1,0],['Runner',2,0],['Hand',3,1],['Keeper',3,1],['Broker',4,2],['Councilor',4,2],['Heir',5,2],['Elder',5,2],['Crown',5,2],['Onyx',5,2]];/* name, wins per division, loss rule: 0 none, 1 lose pips but stay in tier, 2 can drop tiers */
+const RT=[['Unsworn',1,0],['Runner',2,0],['Keeper',3,1],['Clerk',3,1],['Inspector',4,2],['Bloodline Head',4,2],['Council Seat',5,2],['Crown',5,2],['Warden',5,2],['Onyx',5,2]];/* name, wins per division, loss rule: 0 none, 1 lose pips but stay in tier, 2 can drop tiers */
 const RXP=[0,100,150,200,300,400,500,600,750,1000],DIVN=['V','IV','III','II','I'];
 const seasonId=()=>{const d=new Date();return d.getFullYear()*100+d.getMonth()+1};
 function rkGet(){let r;try{r=JSON.parse(localStorage.getItem('hl-rank')||'null')}catch(e){}r=Object.assign({t:0,d:0,pip:0,str:0,best:0,season:seasonId(),hit:[0]},r||{});
@@ -1289,7 +1289,7 @@ function rkApply(res){if(!rkRanked())return null;const r=rkGet(),before=rkName(r
  if(xp){const p=prog();p.xp+=xp;localStorage.setItem('hl-prog',JSON.stringify(p))}
  const after=rkName(r);return{out,before,after,msg,xp,str:r.str,pip:r.pip,need:rkNeed(r)}}
 function rkPips(r){const n=rkNeed(r);return Array.from({length:n},(_,i)=>`<i class="pip${i<r.pip?' on':''}"></i>`).join('')}
-function rkBadge(r){return `<span class="rk rk-${RT[r.t][0]}">${rkName(r)}</span>`}
+function rkBadge(r){return `<span class="rk rk-t${r.t}">${rkName(r)}</span>`}
 function rankHtml(){const r=rkGet(),rule=RT[r.t][2];return `<div class="rk-card"><div class="rk-top">${rkBadge(r)}<span class="rk-p">${rkPips(r)}</span></div>
  <small>${r.t===RT.length-1&&r.d===4&&r.pip>=rkNeed(r)?'Top of the ladder. Hold it.':`${rkNeed(r)-r.pip} more win${rkNeed(r)-r.pip===1?'':'s'} to move up`}${r.str>=2?` · ${r.str} win streak${r.str>=3?', wins count double':''}`:''}</small>
  <p>${rule===0?'Losses do not count against you here.':rule===1?`Losses take away progress, but you cannot fall out of ${RT[r.t][0]}.`:'Losses take away progress and can drop you to the rank below.'}</p></div>`}
@@ -1606,7 +1606,7 @@ const HL_FAQ=[
  ['I have never played a card game like this. Where do I start?','Tap Learn to Play on the home screen. It walks you through a real first round and explains each step as it comes up. After that, try a Starter game, which uses simpler decks. The 60-second How to Play is good if you just want the big picture.'],
  ['Is it free?','Yes. Heirline is free to play in your browser. There are no ads and nothing to buy.'],
  ['Do the computer players cheat?','No. They play by the same rules you do, with their own hidden hands. They are not told what is in your hand or what is coming off the deck.'],
- ['How does rank work?','Quick Matches, full games and online games are ranked. Finish 1st to win a game on the ladder. In games with 3 or 4 players, 2nd place keeps your spot. Anything lower is a loss. The ranks go Newcomer, Runner, Hand, Keeper, Broker, Councilor, Heir, Elder, Crown and, at the very top, Onyx. After Newcomer, each one has five divisions, V up to I. As a Newcomer or Runner, losses do not count against you. As a Hand or Keeper, a loss takes away progress but cannot drop you out of the rank. From Broker up, losses can drop you to the rank below. Win three in a row and your wins start counting double. Every month a new season starts and everyone drops one rank.'],
+ ['How does rank work?','Quick Matches, full games and online games are ranked. Finish 1st to win a game on the ladder. In games with 3 or 4 players, 2nd place keeps your spot. Anything lower is a loss. You climb Elarion the way the city sees it. Everyone starts Unsworn, with no Bloodline on file, then works up through Runner, Keeper, Clerk, Inspector, Bloodline Head, Council Seat, Crown and Warden, to the very top: Onyx. After Unsworn, each rank has five divisions, V up to I. As Unsworn or a Runner, losses do not count against you. As a Keeper or Clerk, a loss takes away progress but cannot drop you out of the rank. From Inspector up, losses can drop you to the rank below. Win three in a row and your wins start counting double. Every month a new season starts and everyone drops one rank.'],
  ['How do I unlock card backs?','Every game you finish earns XP, and you earn more if you win. As you level up, new card backs unlock. You can switch your card back in Settings under Look.']]],
 ['Playing with friends',[
  ['How do I play online with friends?','Tap Play Online, enter your name and tap Create. You will get a 4-letter room code. Send that code to up to 3 friends. They tap Play Online, type the code and join. When everyone is in, the host starts the game.'],
