@@ -256,7 +256,7 @@ body{background:#0a090c}
 #home .veil{justify-content:center;gap:14px;background:
  radial-gradient(80% 50% at 50% 30%,rgba(10,9,12,.15),rgba(10,9,12,.85) 70%),
  linear-gradient(rgba(10,9,12,.3),#0a090c 85%)}
-#home .crest{width:84px;height:84px;filter:drop-shadow(0 0 18px rgba(215,178,90,.45));animation:crest 6s ease-in-out infinite}
+#home .crest{width:104px;height:104px;filter:drop-shadow(0 0 18px rgba(215,178,90,.45));animation:crest 6s ease-in-out infinite}
 #home .crest svg{width:100%;height:100%}
 @keyframes crest{50%{transform:translateY(-4px) rotate(45deg) rotate(-45deg);filter:drop-shadow(0 0 26px rgba(215,178,90,.7))}}
 #home h1{font-size:50px;letter-spacing:.2em;margin:0 0 0 .2em;background:linear-gradient(180deg,#fff2c4,#e2bd63 50%,#9c6f22);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 4px 18px rgba(0,0,0,.9))}
@@ -679,7 +679,7 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
 
 <div id="prologue"><video id="plVid" playsinline preload="auto" src="prologue/heirline-prologue.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:2;display:none"></video><div class="pl-img" id="plA"></div><div class="pl-img" id="plB"></div><div class="pl-vig"></div><div class="pl-bar t"></div><div class="pl-bar b"></div><div class="pl-txt" id="plTxt"></div><div class="pl-title" id="plTitle"><h1>HEIRLINE</h1><p>Every family has a line. Only one will hold.</p></div><button class="pl-skip" id="plSkip">Skip</button><div class="pl-start" id="plStart"><h2>PROLOGUE</h2><p>About a minute · sound on</p><button class="btn pri" id="plGo">Watch</button><button class="btn ghost" id="plNo">Skip to the game</button></div></div>
 <section id="home" class="screen on"><div class="veil">
- <div class="crest" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".55" stop-color="#c8952f"/><stop offset="1" stop-color="#7a5414"/></linearGradient></defs><g fill="none" stroke="url(#gg)" stroke-width="2"><path d="M60 6 L110 60 L60 114 L10 60 Z"/><path d="M60 20 L96 60 L60 100 L24 60 Z" stroke-width="1.2"/><circle cx="60" cy="60" r="15"/><path d="M60 6V30M60 90v24M10 60h24M86 60h24" stroke-width="1.2"/></g><circle cx="60" cy="60" r="6" fill="url(#gg)"/></svg></div>
+ <div class="crest" aria-hidden="true"><img src="crest.png" alt="" style="width:100%;height:100%;display:block"></div>
  <h1 onclick="proTap()" style="cursor:default">HEIRLINE</h1>
  <div class="deco"><i></i><span>ELARION · 2105</span><i></i></div>
  <p class="tag">The Onyx Order watches everything. Four Bloodlines want the city. Outplay your rivals, keep your Signal low, and build a Legacy nobody can take.</p>
@@ -1332,8 +1332,8 @@ let LORE_I=-1,LORE_B=-1,LORE_OWNER=false,LORE_LOADING={};
 const LORE_LIB=[
  {v:'LORE_BOOK',src:null,n:'Part One',d:'Where it all begins.',locked:false},
  {v:'LORE_BOOK_2',src:null,n:'Part Two',d:'The Unsworn. As told by Arielle and Zuri.',locked:false},
- {v:'LORE_BOOK_3',src:'lore3.js',n:'Part Three',d:'Two Kings. As told by Zuri and Cassius.',locked:true},
- {v:'LORE_BOOK_4',src:'lore4.js',n:'Part Four',d:'The Uncounted. As told by Tessa and Arielle.',locked:true},
+ {v:'LORE_BOOK_3',src:'lore3.js',n:'Part Three',d:'Two Kings. As told by Zuri and Cassius.',locked:false},
+ {v:'LORE_BOOK_4',src:'lore4.js',n:'Part Four',d:'The Uncounted. As told by Tessa and Arielle.',locked:false},
  {v:'LORE_BOOK_5',src:'lore5.js',n:'Part Five',d:'Still Here. As told by Zuri, Odile, Philippa, Mara and Helene.',locked:true},
  {v:'LORE_BOOK_6',src:'lore6.js',n:'Part Six',d:'The Naming. As told by Zuri, Arielle, Tessa, Cassius, Mara and Memphis.',locked:true},
  {v:'LORE_CARDROOM',src:'lorecr.js',n:'Spin-off',d:'The Card Room. As told by Memphis.',locked:true},
