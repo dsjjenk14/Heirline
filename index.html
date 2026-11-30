@@ -677,7 +677,7 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
 </head>
 <body>
 
-<div id="prologue"><video id="plVid" playsinline preload="auto" src="prologue/heirline-prologue.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:2;display:none"></video><div class="pl-img" id="plA"></div><div class="pl-img" id="plB"></div><div class="pl-vig"></div><div class="pl-bar t"></div><div class="pl-bar b"></div><div class="pl-txt" id="plTxt"></div><div class="pl-title" id="plTitle"><h1>HEIRLINE</h1><p>Every family has a line. Only one will hold.</p></div><button class="pl-skip" id="plSkip">Skip</button><div class="pl-start" id="plStart"><h2>PROLOGUE</h2><p>About a minute · sound on</p><button class="btn pri" id="plGo">Watch</button><button class="btn ghost" id="plNo">Skip to the game</button></div></div>
+<div id="prologue"><video id="plVid" playsinline preload="auto" src="prologue/heirline-prologue.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:2;display:none"></video><div class="pl-img" id="plA"></div><div class="pl-img" id="plB"></div><div class="pl-vig"></div><div class="pl-bar t"></div><div class="pl-bar b"></div><div class="pl-txt" id="plTxt"></div><div class="pl-title" id="plTitle"><h1>HEIRLINE</h1><p>Every family has a line. Only one will hold.</p></div><button class="pl-skip" id="plSkip">Skip</button><div class="pl-start" id="plStart"><h2>PROLOGUE</h2><p>About a minute · sound on</p><button class="btn pri" id="plGo">Watch</button><button class="btn ghost" id="plHow" onclick="$('#howto').style.zIndex=10001;openHowTo()">How to play · 60 sec</button><button class="btn ghost" id="plNo">Skip to the game</button></div></div>
 <section id="home" class="screen on"><div class="veil">
  <div class="crest" aria-hidden="true"><img src="crest.png" alt="" style="width:100%;height:100%;display:block"></div>
  <h1 onclick="proTap()" style="cursor:default">HEIRLINE</h1>
@@ -1103,7 +1103,7 @@ const HOWTO=[
  ['Watch out','Ten Signal means a Raid','At 10 Signal the red lights hit your door: -8 Legacy. Three Raids and you\'re out. Tap End turn when you\'re done.','<div class="door" style="width:90px;height:130px;margin:30px auto 0;border:3px solid #3a0c10;background:#0b0506;position:relative;box-shadow:0 0 50px rgba(255,30,50,.5)"></div>']];
 let hoI=0,hoT=null;const HOD=8000;
 function openHowTo(){hoI=0;$('#howto').classList.add('on');hoShow()}
-function closeHowTo(){clearTimeout(hoT);$('#howto').classList.remove('on')}
+function closeHowTo(){clearTimeout(hoT);$('#howto').classList.remove('on');$('#howto').style.zIndex=''}
 function hoShow(){clearTimeout(hoT);const[k,t,p,ill]=HOWTO[hoI];$('#hoP').innerHTML=HOWTO.map((_,i)=>`<i class="${i<hoI?'done':i===hoI?'cur':''}" style="--d:${HOD}ms"><b></b></i>`).join('');
  $('#hoS').innerHTML=`<div class="ill">${ill}</div><div class="hk">${k}</div><h3>${t}</h3><p>${p}</p>`;const S=$('#hoS');S.style.animation='none';void S.offsetWidth;S.style.animation='';
  $('#hoN').textContent=hoI===HOWTO.length-1?'Play Learn to Play':'Next';$('#hoN').onclick=()=>{if(hoI===HOWTO.length-1){closeHowTo();tutorial()}else{hoI++;hoShow()}};
