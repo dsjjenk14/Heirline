@@ -15,53 +15,84 @@ let lastSeq=-1,seenNote=0,answered=-1,showing=null,actN=0,queue=[],pumping=false
 document.body.insertAdjacentHTML('beforeend',`
 <section id="onlineScr" class="screen"><div class="bar"><button onclick="NET.leave()">Back</button><span class="t">Play Online</span><span class="ph"></span></div><div class="page">
  <h2>Your name</h2><input class="search" id="olName" maxlength="16" placeholder="What your friends call you">
- <h2 style="margin-top:20px">Start a room</h2><p class="big" style="margin:0 0 10px">You host. Your phone runs the game, so keep this screen open until the game ends.</p>
- <button class="btn pri" id="olCreate">Create a room</button>
- <h2 style="margin-top:24px">Join a room</h2><input class="search" id="olCode" maxlength="4" placeholder="4-letter code" style="text-transform:uppercase;letter-spacing:.3em">
- <button class="btn" id="olJoin" style="margin-top:10px">Join</button><p class="big" id="olMsg" style="margin-top:12px;color:#ffb3bf"></p></div></section>
+ <div class="olCard"><h2>Play with anyone</h2><p class="big" style="margin:0 0 12px">Find an open game with players you don't know, or host one for others to join.</p>
+ <button class="btn pri" id="olFind">Find a game</button><button class="btn" id="olPub" style="margin-top:8px">Host a public game</button></div>
+ <div class="olCard"><h2>Play with friends</h2><p class="big" style="margin:0 0 12px">Make a private room and send your friends the code.</p>
+ <button class="btn" id="olCreate">Create a private room</button>
+ <div style="display:flex;gap:8px;margin-top:10px"><input class="search" id="olCode" maxlength="4" placeholder="Code" style="text-transform:uppercase;letter-spacing:.3em;flex:1;margin:0"><button class="btn" id="olJoin" style="width:auto;padding:0 22px">Join</button></div></div>
+ <p class="big" style="font-size:12px;color:var(--muted)">Online games with at least two people are ranked. Games against the computer are not.</p>
+ <p class="big" id="olMsg" style="margin-top:12px;color:#ffb3bf"></p></div></section>
+<section id="pubScr" class="screen"><div class="bar"><button onclick="NET.closePub()">Back</button><span class="t">Open games</span><span class="ph"></span></div><div class="page">
+ <div id="pubMe"></div><div id="pubList"></div>
+ <button class="btn" id="pubHost" style="margin-top:14px">Host a public game instead</button></div></section>
 <section id="lobbyScr" class="screen"><div class="bar"><button onclick="NET.leave()">Leave</button><span class="t">Room <b id="lbCode"></b></span><span class="ph"></span></div><div class="page">
  <p class="big" id="lbInfo"></p><h2>Players</h2><div id="lbPlayers"></div>
  <h2 style="margin-top:18px">Your Bloodline</h2><div id="lbBl" class="seg"></div>
  <div id="lbHost"></div><p class="big" id="lbMsg" style="margin-top:12px"></p></div></section>`);
 const $=s=>document.querySelector(s);
+document.head.insertAdjacentHTML('beforeend',`<style>.olCard{background:rgba(20,18,22,.7);border:1px solid rgba(215,178,90,.18);border-radius:12px;padding:14px;margin:18px 0 0}.olCard h2{margin-top:0!important}
+.pubG{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(20,18,22,.75);border:1px solid rgba(215,178,90,.2);border-radius:12px;padding:12px 14px;margin:0 0 8px;color:#efe4c8;cursor:pointer}.pubG:hover{border-color:var(--gold2)}
+.pg-l b{display:block;font:600 15px Cinzel,serif}.pg-l small,.pg-r small{color:var(--muted);font-size:11.5px}.pg-r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.olEmpty{border:1px dashed rgba(215,178,90,.3);border-radius:12px;padding:18px;text-align:center;color:#cfc4ad;font-size:13px;line-height:1.5}</style>`);
 try{$('#olName').value=localStorage.getItem('hl-name')||''}catch(e){}
 
 async function getRoom(){if(window.__roomShim)return window.__roomShim;if(!window.claude||!window.claude.use)return null;try{return await window.claude.use('room')}catch(e){return null}}
 N.open=()=>{go('onlineScr');$('#olMsg').textContent=''};
 function needName(){myName=$('#olName').value.trim().slice(0,16);if(!myName){$('#olMsg').textContent='Type your name first.';return false}try{localStorage.setItem('hl-name',myName)}catch(e){}return true}
-$('#olCreate').onclick=async()=>{if(!needName())return;code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');N.host=true;await enter()};
-$('#olJoin').onclick=async()=>{if(!needName())return;code=$('#olCode').value.trim().toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4){$('#olMsg').textContent='Room codes are 4 letters.';return}N.host=false;await enter()};
+const mkCode=()=>Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
+$('#olCreate').onclick=async()=>{if(!needName())return;N.pub=false;code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');N.host=true;await enter()};
+$('#olJoin').onclick=async()=>{if(!needName())return;N.pub=false;code=$('#olCode').value.trim().toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4){$('#olMsg').textContent='Room codes are 4 letters.';return}N.host=false;await enter()};
 async function enter(){$('#olMsg').textContent='Connecting…';const R=await getRoom();
  if(!R){$('#olMsg').textContent="Couldn't connect. Check your internet and try again.";return}
  try{room=await R.join('heirline-'+code.toLowerCase())}catch(e){console.error(e);$('#olMsg').textContent=(!window.isSecureContext)?"Online play needs the secure version of the site. Open https://heirline-game.com (with the lock icon) and try again.":"Couldn't open the room. Try again in a moment.";return}
  myBl='';room.onPeers(onPeers,()=>{});await room.presence({nm:myName+(window.hlBadge?hlBadge():''),role:N.host?'host':'player',bl:null,code});
  $('#lbCode').textContent=code;go('lobbyScr');drawLobby()}
-N.leave=()=>{if(room){room.leave().catch(()=>{});room=null}N.host=N.client=false;started=false;go('home')};
+N.leave=()=>{dirLeave();if(room){room.leave().catch(()=>{});room=null}N.host=N.client=false;N.pub=false;N.ranked=false;started=false;go('home')};
+/* ---------- public lobby directory ---------- */
+const DIR='heirline-open-games-v1';let dir=null,dirTimer=null;
+const myRk=()=>{try{const r=rkGet();return{t:r.t,n:rkName(r)}}catch(e){return{t:0,n:'Unsworn'}}};
+async function dirJoin(pres){const R=await getRoom();if(!R)return null;if(!dir){try{dir=await R.join(DIR)}catch(e){dir=null;return null}}await dir.presence(pres);return dir}
+function dirLeave(){if(dirTimer){clearInterval(dirTimer);dirTimer=null}if(dir){const d=dir;dir=null;d.leave().catch(()=>{})}}
+function openGames(){if(!dir)return[];return dir.peers().filter(p=>!(p.isMe&&p.sameTab)&&p.presence&&p.presence.g&&p.presence.n<4&&Date.now()-(p.presence.at||0)<90000)}
+function drawPub(){if(!dir)return;const me=myRk(),L=openGames().sort((a,b)=>Math.abs(a.presence.rt-me.t)-Math.abs(b.presence.rt-me.t)||b.presence.n-a.presence.n);
+ $('#pubMe').innerHTML=`<p class="big" style="margin:0 0 12px">Your rank: ${typeof rkBadge==='function'?rkBadge(rkGet()):me.n}. Games closest to your rank are listed first.</p>`;
+ $('#pubList').innerHTML=L.length?L.map(p=>{const g=p.presence,close=Math.abs(g.rt-me.t)<=1;return `<button class="pubG" data-c="${esc(g.g)}"><span class="pg-l"><b>${esc(g.nm)}</b><small>${g.md==='quick'?'Quick · 3 rounds':'Full game'}${close?' · Near your rank':''}</small></span><span class="pg-r"><span class="rk rk-t${g.rt|0}">${esc(g.rn||'')}</span><small>${g.n}/4 players</small></span></button>`}).join(''):`<div class="olEmpty"><b>No open games right now.</b><br>Host one and it will show up here for everyone who is looking. Keep the screen open while you wait.</div>`;
+ $('#pubList').onclick=e=>{const b=e.target.closest('.pubG');if(!b)return;code=b.dataset.c;N.host=false;N.pub=true;dirLeave();go('onlineScr');enter()}}
+N.closePub=()=>{dirLeave();go('onlineScr')};
+$('#olFind').onclick=async()=>{if(!needName())return;$('#olMsg').textContent='Looking for games…';const d=await dirJoin({look:1,nm:myName});
+ if(!d){$('#olMsg').textContent=(!window.isSecureContext)?"Online play needs the secure version of the site. Open https://heirline-game.com (with the lock icon) and try again.":"Couldn't reach the lobby. Check your internet and try again.";return}
+ $('#olMsg').textContent='';d.onPeers(()=>{if($('#pubScr').classList.contains('on'))drawPub()});go('pubScr');drawPub();dirTimer=setInterval(()=>{if($('#pubScr').classList.contains('on'))drawPub()},4000)};
+const hostPub=async()=>{if(!needName())return;dirLeave();N.pub=true;code=mkCode();N.host=true;go('onlineScr');await enter();if(room)advertise()};
+$('#olPub').onclick=hostPub;$('#pubHost').onclick=hostPub;
+async function advertise(){if(!N.pub||!N.host||!room||started)return;const r=myRk(),n=lobbyPeople().length;
+ await dirJoin({g:code,nm:cut(myName,16),rt:r.t,rn:r.n,md:lobbyMode,n,at:Date.now()});
+ if(!dirTimer)dirTimer=setInterval(()=>{if(started||!room){dirLeave();return}advertise()},20000)}
 function me$(){return room?room.peers().find(p=>p.isMe&&p.sameTab):null}
 function others(){return room?room.peers().filter(p=>!(p.isMe&&p.sameTab)&&p.presence&&p.presence.nm):[]}
 
 /* ---------- lobby ---------- */
 function lobbyPeople(){const all=room.peers().filter(p=>p.presence&&p.presence.nm);const h=all.find(p=>p.presence.role==='host');return(h?[h]:[]).concat(all.filter(p=>p!==h&&p.presence.role!=='host')).slice(0,4)}
 function drawLobby(){if(!room||started)return;const ppl=lobbyPeople();myPeer=(me$()||{}).peer;
- $('#lbInfo').textContent=N.host?`Tell your friends to open HEIRLINE, tap Play Online and enter code ${code}. Empty seats are filled by the computer.`:`Waiting for the host to start. Pick your Bloodline below.`;
+ if(N.host&&N.pub)advertise();
+ $('#lbInfo').textContent=N.host&&N.pub?`Your game is listed in Open games. Players who are looking can join until you start. You need at least one other person to start, and it's ranked.`:N.host?`Tell your friends to open HEIRLINE, tap Play Online and enter code ${code}. Empty seats are filled by the computer.`:`Waiting for the host to start. Pick your Bloodline below.`;
  $('#lbPlayers').innerHTML=ppl.map(p=>`<div class="rank" style="--c:${p.presence.bl?BL[p.presence.bl]:'#555'}"><span class="n">${p.presence.role==='host'?'★':'•'}</span><span class="who">${esc(p.presence.nm)}${p.isMe&&p.sameTab?' (you)':''}<br><small style="color:var(--muted);font-weight:400">${p.presence.bl||'Choosing a Bloodline'}</small></span></div>`).join('')+(N.host&&lobbyAI?`<div class="rank" style="--c:#555"><span class="n">+${lobbyAI}</span><span class="who">Computer player${lobbyAI>1?'s':''}</span></div>`:'');
  const taken=new Set(ppl.filter(p=>!(p.isMe&&p.sameTab)).map(p=>p.presence.bl).filter(Boolean));
  $('#lbBl').innerHTML=BLS.map(b=>`<button class="${b===myBl?'sel':''}" data-b="${b}" ${taken.has(b)?'disabled style="opacity:.35"':''}>${b}</button>`).join('');
  $('#lbBl').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;myBl=b.dataset.b;room.presence({bl:myBl});drawLobby()};
- if(N.host){const humans=ppl.length,max=4-humans;lobbyAI=Math.min(lobbyAI,max);if(humans===1&&lobbyAI<1)lobbyAI=1;
+ if(N.host){const humans=ppl.length,max=4-humans;lobbyAI=Math.min(lobbyAI,max);if(humans===1&&lobbyAI<1&&!N.pub)lobbyAI=1;
   $('#lbHost').innerHTML=`<h2 style="margin-top:18px">Game</h2><div class="seg" id="lbMode"><button data-m="full" class="${lobbyMode==='full'?'sel':''}">Full · ${FULLR} rounds</button><button data-m="quick" class="${lobbyMode==='quick'?'sel':''}">Quick · 3 rounds</button></div>
-  <h2 style="margin-top:14px">Computer players</h2><div class="seg" id="lbAI">${[0,1,2,3].filter(n=>n<=max).map(n=>`<button data-n="${n}" class="${n===lobbyAI?'sel':''}" ${humans===1&&n===0?'disabled style="opacity:.35"':''}>${n}</button>`).join('')}</div>
-  <button class="btn pri" id="lbStart" style="margin-top:18px">Start the game · ${humans+lobbyAI} players</button>`;
+  <h2 style="margin-top:14px">Computer players</h2><div class="seg" id="lbAI">${[0,1,2,3].filter(n=>n<=max).map(n=>`<button data-n="${n}" class="${n===lobbyAI?'sel':''}" ${humans===1&&n===0&&!N.pub?'disabled style="opacity:.35"':''}>${n}</button>`).join('')}</div>
+  <button class="btn pri" id="lbStart" style="margin-top:18px"${N.pub&&humans<2?' disabled':''}>${N.pub&&humans<2?'Waiting for another player…':`Start the game · ${humans+lobbyAI} players${humans>=2?' · Ranked':''}`}</button>`;
   $('#lbMode').onclick=e=>{const b=e.target.closest('button');if(b){lobbyMode=b.dataset.m;drawLobby()}};
   $('#lbAI').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){lobbyAI=+b.dataset.n;drawLobby()}};
-  $('#lbStart').onclick=hostStart}else $('#lbHost').innerHTML=''}
+  $('#lbStart').onclick=()=>{if(N.pub&&lobbyPeople().length<2)return;hostStart()}}else $('#lbHost').innerHTML=''}
 
 /* ---------- host ---------- */
 let pend=null,turnWait=null,notes=[],nid=0,lastAct={},pubT=0,pubQ=false,overInfo=null,seq=0;
 function hostStart(){const ppl=lobbyPeople();const used=new Set();const seats=ppl.map(p=>{let b=p.presence.bl;const want=b;if(!b||used.has(b))b=null;if(b)used.add(b);return{name:cut(p.presence.nm,16),bl:b,want,human:true,rid:p.peer}});
  for(let i=0;i<lobbyAI&&seats.length<4;i++)seats.push({name:null,bl:null,human:false});
  seats.forEach(s=>{if(!s.bl){s.bl=BLS.find(b=>!used.has(b));used.add(s.bl)}if(!s.name)s.name=s.bl});
- started=true;newGameSeats(seats,lobbyMode);MYSEAT=0;G.remote=p=>p.rid&&!p.ai&&p.i!==MYSEAT?proxy(p):null;
+ started=true;dirLeave();N.ranked=ppl.length>=2;newGameSeats(seats,lobbyMode);MYSEAT=0;G.remote=p=>p.rid&&!p.ai&&p.i!==MYSEAT?proxy(p):null;
  const oRender=UI.render,oFlash=UI.flash;UI.render=()=>{oRender();publish()};UI.flash=(c,t)=>{note(-1,'','',[c],t);return oFlash(c,t)};
  $('#ticker').innerHTML='';go('game');SFX.shuffle();render();
  G.players.forEach(p=>{const st=seats[p.i]||{};const sw=st.want&&st.want!==p.bl?`Someone else picked ${st.want} first, so you play ${p.bl} this game. `:'';if(p.rid&&p.i!==MYSEAT)note(p.i,`You play ${p.bl}`,sw+`Your secret Agenda is "${p.agenda.name}": ${p.agenda.text} Win by having the most Legacy after ${G.rounds} rounds, or by reaching ${G.win} first.`,[])});
@@ -115,7 +146,7 @@ function clientPeers(){const h=room.peers().find(p=>p.presence&&p.presence.role=
  if(!h){if(started){started=false;N.client=false;UI.info('The host left','The game ended because the host closed it.').then(()=>N.leave())}else drawLobby();return}
  hostPeer=h.peer;const st=h.presence.st;if(!st){drawLobby();return}if(st.v===lastSeq)return;lastSeq=st.v;
  myPeer=(me$()||{}).peer;const seat=st.P.findIndex(x=>x.id===myPeer);if(seat<0){if(!started){$('#lbMsg').textContent='The game started without you. Ask the host to start a new room.'}return}
- if(!started){started=true;N.client=true;$('#ticker').innerHTML='';go('game');SFX.shuffle()}
+ if(!started){started=true;N.client=true;N.ranked=true;dirLeave();$('#ticker').innerHTML='';go('game');SFX.shuffle()}
  G=decode(st);MYSEAT=seat;const mine=G.players[seat];
  N.myTurn=!!(st.q&&st.q.k==='turn'&&st.q.s===seat);N.waiting=actN>(mine.k||0);
  (st.lg||[]).forEach(t=>{if(!N.seenLog||!N.seenLog.includes(t))tick(t)});N.seenLog=st.lg;
