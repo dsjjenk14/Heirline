@@ -237,6 +237,65 @@ body.bk-bl-Concord img[src*="cards/back"],.bk-bl-Concord{filter:sepia(1) hue-rot
 .su-bar .btn{width:auto!important;flex:none;padding:14px 26px;margin:0}
 .su-sum{flex:1;min-width:0}.su-sum b{display:block;font:600 14px Cinzel,serif;color:#f1e3bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.su-sum small{display:block;font:500 11px Montserrat,sans-serif;color:#9d9483;margin-top:2px}
 #setup.on{display:flex;flex-direction:column;height:100vh;height:100dvh}#setup .page{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+/* leaderboard + owner */
+.lb-tabs{display:flex;gap:4px;background:rgba(20,18,22,.7);border:1px solid rgba(215,178,90,.18);border-radius:12px;padding:4px;margin:0 0 14px}
+.lb-tabs button{flex:1;padding:9px 4px;border:0;background:none;border-radius:9px;color:#cbbfa6;font:600 11.5px Montserrat,sans-serif;cursor:pointer}
+.lb-tabs button.sel{background:linear-gradient(#3a2f1a,#241d11);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(215,178,90,.5)}
+.lb-row{display:flex;align-items:center;gap:12px;padding:11px 14px;border-top:1px solid rgba(215,178,90,.1);background:rgba(20,18,22,.6)}
+.lb-row:first-child{border-top:0}.lb-row.me{background:linear-gradient(90deg,rgba(215,178,90,.18),rgba(20,18,22,.6))}
+.lb-row .n{width:26px;font:700 15px Cinzel,serif;color:#8d826d;text-align:center}
+.lb-row:nth-child(1) .n{color:#f3d27a}.lb-row:nth-child(2) .n{color:#cfd6dc}.lb-row:nth-child(3) .n{color:#c98a55}
+.lb-row .nm{flex:1;min-width:0;font:600 14px Montserrat,sans-serif;color:#efe4c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-row .nm small{display:block;font-weight:500;font-size:11px;color:#8d826d}
+.lb-row .v{font:600 12px Montserrat,sans-serif;color:var(--gold2);text-align:right}
+.lb-list{border:1px solid rgba(215,178,90,.18);border-radius:12px;overflow:hidden}
+.lb-cta{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px dashed rgba(215,178,90,.4);border-radius:12px;margin:0 0 14px;color:#cfc4ad;font-size:12.5px}
+.lb-cta .btn{width:auto;flex:none;padding:9px 16px;margin:0}
+.lb-link{background:none;border:0;color:var(--gold2);font:600 10.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-top:6px}
+.ow-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}
+.ow-k{background:rgba(20,18,22,.75);border:1px solid rgba(215,178,90,.18);border-radius:12px;padding:12px}
+.ow-k b{display:block;font:700 24px Cinzel,serif;color:var(--gold2)}.ow-k small{font:500 10.5px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9d9483}
+.ow-chart{display:flex;align-items:flex-end;gap:3px;height:120px;padding:10px;border:1px solid rgba(215,178,90,.18);border-radius:12px;background:rgba(20,18,22,.6);margin:0 0 6px}
+.ow-chart i{flex:1;background:linear-gradient(#f3d27a,#a8822f);border-radius:2px 2px 0 0;min-height:2px;position:relative}
+.ow-ax{display:flex;justify-content:space-between;font-size:10.5px;color:#8d826d;margin:0 0 16px}
+.ow-h{font:600 13px Cinzel,serif;letter-spacing:.14em;color:var(--gold2);margin:18px 0 8px}
+.ow-t{width:100%;border-collapse:collapse;font-size:12.5px;color:#ddd2bb}.ow-t td{padding:7px 4px;border-top:1px solid rgba(215,178,90,.1)}.ow-t td:last-child{text-align:right;color:var(--gold2);font-weight:600}
+.ow-bar{height:6px;background:#2a2318;border-radius:3px;overflow:hidden;margin-top:4px}.ow-bar b{display:block;height:100%;background:var(--gold)}
+
+/* ===== play screen v3 (game style) ===== */
+.su-h{display:flex;align-items:center;gap:10px;margin:22px 0 12px;color:var(--gold);font:700 10px Montserrat,sans-serif;letter-spacing:.34em}
+.su-h:first-child{margin-top:6px}
+.su-h::before,.su-h::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(215,178,90,.55))}
+.su-h::after{background:linear-gradient(270deg,transparent,rgba(215,178,90,.55))}
+.su-rand{order:3;background:none;border:0;padding:0 0 0 2px;color:#8d826d;font:600 9.5px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.su-h .su-rand{position:absolute;right:16px}
+.su-h{position:relative}
+.su-games{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.su-games .mode{width:100%;min-height:74px}
+.su-games .mode.wide{grid-column:1/-1}
+.su-games .mode.sel{box-shadow:inset 0 0 0 1.5px var(--gold2),0 0 24px -8px var(--gold);background:linear-gradient(160deg,rgba(66,52,26,.95),rgba(22,18,12,.95))}
+.su-games .mode.sel::before{width:100%;left:0;right:0;opacity:.9}
+.su-games .mode i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--gold);font-size:18px}
+.su-games .mode em{font-style:normal;color:#8d826d;font-size:10.5px;letter-spacing:.06em}
+.su-riv{border:none!important;border-radius:0!important;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:inset 0 0 0 1px rgba(215,178,90,.25);background:linear-gradient(160deg,rgba(38,32,24,.8),rgba(16,14,12,.8))!important}
+.su-riv>span{font:600 12px Cinzel,serif!important;letter-spacing:.1em;color:var(--gold2)!important}
+.su-seg button{border-radius:0!important;clip-path:polygon(5px 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%,0 5px);font-family:Cinzel,serif!important}
+.su-bl{border-radius:0!important;border:0!important;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);box-shadow:inset 0 0 0 1px rgba(215,178,90,.3)!important}
+.su-bl.sel{box-shadow:inset 0 0 0 2px var(--c)!important;transform:none!important}
+.su-bl.sel::before{border-radius:0!important;width:0!important;height:0!important;background:none!important;top:0!important;right:0!important;border-style:solid;border-width:0 34px 34px 0;border-color:transparent var(--c) transparent transparent}
+.su-bl::after{z-index:0}
+.su-bl span{z-index:2}
+.su-bl small{letter-spacing:.24em!important;font-size:9.5px!important;color:#cfc4ad!important}
+.su-det{border-radius:0!important;border:0!important;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);box-shadow:inset 3px 0 0 var(--c),inset 0 0 0 1px rgba(215,178,90,.2);background:linear-gradient(160deg,rgba(38,32,24,.85),rgba(16,14,12,.9))!important}
+.su-det p{font-size:13px!important}
+.su-trait{font:600 10.5px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c);margin:0 0 10px}
+.su-meta{font-size:11px!important}
+.su-dia{letter-spacing:2px;color:var(--c);margin-left:6px;font-size:10px}
+#setup .mp-sw{border-radius:0;border:0;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);box-shadow:inset 0 0 0 1px rgba(215,178,90,.25);background:linear-gradient(160deg,rgba(38,32,24,.8),rgba(16,14,12,.8))}
+#setup .mp-sw b{font-family:Cinzel,serif;color:var(--gold2)}
+#setup .mp-q{margin-top:0!important}
+.su-bar .btn{border-radius:0!important;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -907,20 +966,15 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
  <div class="crest" aria-hidden="true"><img src="crest.png" alt="" style="width:100%;height:100%;display:block"></div>
  <h1 onclick="proTap()" style="cursor:default">HEIRLINE</h1>
  <div class="deco"><i></i><span>ELARION · 2105</span><i></i></div>
- <p class="tag">The Onyx Order watches everything. Four Bloodlines want the city. Outplay your rivals, keep your Signal low, and build a Legacy nobody can take.</p>
- <div class="playhub">
-  <div class="ph-new" id="phNew" style="display:none" onclick="tutorial()"><span class="ph-badge">Start here</span><b>Learn to Play</b><small>A guided first round. About 3 minutes.</small><span class="ph-go">›</span></div>
-  <button class="btn pri big ph-main" onclick="if(window.__plShown){setup()}else{window.__plShown=1;window.__plAfter=()=>setup();playPrologue()}"><span>Play</span></button>
-  <div class="ph-sub">Against the computer · pick your game next</div>
-  <button class="ph-online" onclick="NET.open&&NET.open()"><span class="ph-oi"><i></i></span><span><b>Play Online</b><small>Classic (ranked) or Casual · friends or anyone</small></span><span class="ph-go">›</span></button>
-  <button class="ph-learn" id="phLearn" onclick="tutorial()">New here? <u>Learn to play in 3 minutes</u></button>
- </div>
+ <button class="btn pri big" onclick="if(window.__plShown){setup()}else{window.__plShown=1;window.__plAfter=()=>setup();playPrologue()}"><span>Play</span></button>
  <button class="btn" id="proBtn" style="display:none;width:min(340px,100%)" onclick="openPro()">Pro Training</button>
  <div class="prof" id="profBox" onclick="openRewards()"></div>
  <div class="arch"><div class="arch-h">THE ARCHIVE</div><div class="arch-g"><button onclick="openLore()"><i>I</i>The Books</button><button onclick="openStats()"><i>IV</i>Stats</button><button onclick="openLib()"><i>II</i>Cards</button><button onclick="openRules()"><i>V</i>Rulebook</button><button onclick="openDecks()"><i>III</i>My Decks</button><button onclick="openRewards()"><i>VI</i>Rewards</button></div></div><div class="foot"><button onclick="openSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button><button id="acctH" onclick="openAccount()" style="display:none"><span>Sign in</span><b class="ar">→</b></button></div><div class="legal"><button onclick="openInfo('faq')">FAQ</button><button onclick="openInfo('terms')">Terms</button><button onclick="openInfo('privacy')">Privacy</button><button class="discBtn" style="display:none" onclick="window.open(HL_DISCORD,'_blank')">Discord</button></div><div class="sig">HEIRLINE-GAME.COM</div>
 </div></section>
 <section id="infoScr" class="screen"><div class="bar"><button onclick="go(window.__infoFrom||'home')">Back</button><span class="t" id="infoT">FAQ</span><span class="ph"></span></div><div class="page" id="infoBody"></div></section>
 <section id="rwScr" class="screen"><div class="bar"><button onclick="go(window.__rwFrom||'home')">Back</button><span class="t">Rewards</span><span class="ph"></span></div><div class="page" id="rwBody"></div></section>
+<section id="lbScr" class="screen"><div class="bar"><button onclick="go(window.__lbFrom||'home')">Back</button><span class="t">Leaderboard</span><span class="ph"></span></div><div class="page" id="lbBody"></div></section>
+<section id="ownScr" class="screen"><div class="bar"><button onclick="go('setScr')">Back</button><span class="t">Owner dashboard</span><span class="ph"></span></div><div class="page" id="owBody"></div></section>
 <section id="setScr" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t">Settings</span><span class="ph"></span></div><div class="page" id="setBody"></div></section>
 
 <section id="loreScr" class="screen"><div class="bar"><button onclick="loreBack()">Back</button><span class="t">The Book of Elarion</span><span class="ph"></span></div><div class="page" id="loreBody"></div><div class="bk-nav" id="loreNav"></div></section>
@@ -933,15 +987,15 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
  <div class="seg" id="dkBl"></div>
  <div class="deckbar"><div class="cnt" id="dkCnt"></div><div class="btns" style="margin-top:8px;justify-content:flex-start;flex-wrap:wrap"><button class="btn ghost" id="dkAuto">Auto-fill</button><button class="btn ghost" id="dkClear">Clear</button><label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#e9dfc9"><input type="checkbox" id="dkUse"> Use my deck</label></div></div>
  <div id="dkList"></div></div></section>
-<section id="setup" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t" id="setupT">New Game</span><span class="ph"></span></div>
+<section id="setup" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t" id="setupT">Play</span><span class="ph"></span></div>
  <div class="page su">
-  <div class="su-step"><span class="su-n">1</span><h3>Game</h3></div>
+  <div class="su-h">HOW TO PLAY</div>
   <div class="su-games" id="suGames"></div>
   <div class="su-riv" id="rivBox"><span>Rivals</span><div class="su-seg" id="rivSeg"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3" class="sel">3</button></div></div>
-  <div class="su-step"><span class="su-n">2</span><h3>Bloodline</h3><button class="su-rand" id="suRand">Surprise me</button></div>
+  <div class="su-h">BLOODLINE <button class="su-rand" id="suRand">Random</button></div>
   <div class="su-bls" id="blList"></div>
   <div class="su-det" id="blDet"></div>
-  <div class="su-step"><span class="su-n">3</span><h3>Options</h3></div>
+  <div class="su-h" id="optH">OPTIONS</div>
   <div id="diffBox"></div>
   <p class="big" id="quickNote" style="display:none"></p>
   <div style="height:96px"></div>
@@ -1299,10 +1353,10 @@ $('#table').addEventListener('click',async e=>{const b=e.target.closest('button'
 });
 function showLog(){if($('#modal').classList.contains('on'))return;UI.info('Game log','',[]).then(()=>{});$('#sheet').innerHTML=`<h3>Game log</h3><div class="logp">${G.log.map(l=>{let ex='';const m=String(l).match(/(?:: plays | flips | springs )(.+?)(?: on .+)?$/);if(m&&typeof C!=='undefined'){const c=Object.values(C).find(z=>z.name===m[1]||z.name.split(',')[0]===m[1]);if(c&&!HH()&&(window.CTXT||{})[c.id])ex=`<small>${esc(CTXT[c.id])}</small>`}return `<div class="${/^ROUND/.test(l)?'rd':''}">${esc(l)}${ex}</div>`}).join('')}</div><div class="btns"><button class="btn pri" id="mOK">Close</button></div>`;$('#mOK').onclick=()=>mres();const s=$('#sheet');s.scrollTop=s.scrollHeight}
 function quit(){if($('#modal').classList.contains('on'))return location.reload();UI.ask('Leave this game? It will not be saved.').then(y=>{if(y)location.reload()})}
-async function start(){try{window.HL_HARD=(mode==='full'||mode==='quick')&&localStorage.getItem('hl-diff')==='table4'}catch(e){window.HL_HARD=false}if(window.NET){NET.kind=null;NET.ranked=false}CUSTOM=(mode==='full'||mode==='quick')?customFor(pickBl):null;newGame(pickBl,mode==='full'||mode==='starter'?nRiv:1,false,mode);$('#ticker').innerHTML='';go('game');SFX.shuffle();render();
+async function start(){hlTrack('game',{mode,bl:pickBl,blind:localStorage.getItem('hl-diff')==='table4'&&mode!=='starter',riv:mode==='quick'?1:nRiv});try{window.HL_HARD=(mode==='full'||mode==='quick')&&localStorage.getItem('hl-diff')==='table4'}catch(e){window.HL_HARD=false}if(window.NET){NET.kind=null;NET.ranked=false}CUSTOM=(mode==='full'||mode==='quick')?customFor(pickBl):null;newGame(pickBl,mode==='full'||mode==='starter'?nRiv:1,false,mode);$('#ticker').innerHTML='';go('game');SFX.shuffle();render();
  if(mode==='tutorial')await UI.coach('welcome');else if(mode==='starter')await UI.info(`Starter Game: you play ${pickBl}`,`Just Heirs and Moves this time. Play Heirs, Challenge your rivals, and keep your Signal under 10 so the Order doesn't Raid you. Most Legacy after ${G.rounds} rounds wins, or reach ${G.win} first.`);else await UI.info(`You play ${pickBl}`,`Your secret Agenda is "${G.players[0].agenda.name}": ${G.players[0].agenda.text} Win by having the most Legacy after ${G.rounds} rounds, or by reaching ${G.win} first. Open the Rulebook anytime from the top bar.`);
  const res=await run();showOver(res)}
-function showOver(res){CUSTOM=null;const r=res.rank;const won=r[0]===me;const aw=award(res);
+function showOver(res){CUSTOM=null;const r=res.rank;const won=r[0]===me;const aw=award(res);hlTrack('end',{mode:G.mode,won,online:!!(window.NET&&(NET.host||NET.client))});
  $('#overBody').innerHTML=`<h2>${won?'Elarion is yours':r[0].name+' takes Elarion'}</h2><p class="big" style="text-align:center;margin-bottom:16px">${G.kol?`${r[0].name==='You'?'You are':r[0].name+' is'} the last line standing.`:res.early?`Someone hit ${G.win} Legacy. The game ends on the spot.`:`${G.rounds===3?'Three':G.rounds===6?'All six':'All eight'} rounds are done. Final bonuses are in.`}${G.mode==='starter'?'<br><br>Nice. The full game adds the King, Trials, Council deals, Glitches, Cover-Ups and the Unsworn. Try it next.':''}${G.mode==='tutorial'?'<br><br>That\'s the whole game. A full game is 6 rounds against up to 3 rivals, first to 45 Legacy. Try a Quick Match next, or jump into a full game.':''}</p>
  ${r.map((p,i)=>`<div class="rank" style="--c:${BL[p.bl]}"><span class="n">${i+1}</span><span class="who">${p.name}<br><small style="color:var(--muted);font-weight:400">${p.bl} · Agenda: ${p.agenda.name}</small></span><span class="pts">${p.out?'OUT':p.legacy}</span></div>`).join('')}
  ${res.notes.length?`<p class="big">${res.notes.map(esc).join('<br>')}</p>`:''}${aw?`<p class="big" style="text-align:center;color:#e2b85c">+${aw.gain} XP${aw.up?` · Level ${aw.after}!`:''}${aw.un.length?`<br>Unlocked: ${aw.un.map(esc).join(', ')}`:''}${aw.rk?`<span class="rk-res">${aw.rk.msg?`<b>${aw.rk.msg}</b> `:''}${aw.rk.out==='win'?'Ranked win':aw.rk.out==='loss'?'Ranked loss':'Ranked: no change'} · ${aw.rk.after}${aw.rk.xp?` · +${aw.rk.xp} XP rank bonus`:''}</span>`:''}</p>`:''}<div class="btns"><button class="btn pri" onclick="setup(G.mode==='tutorial'?'quick':G.mode==='starter'?'full':G.mode)">${G.mode==='tutorial'?'Quick Match':G.mode==='starter'?'Play the full game':'Play again'}</button>${G.mode==='tutorial'?'<button class="btn" onclick="setup(\'full\')">Full game</button>':''}<button class="btn ghost" onclick="go('home')">Home</button></div>`;go('overScr')}
@@ -1362,7 +1416,7 @@ function hlBadge(){const p=prog();return (p.pres||0)>0?' ★'+(p.pres>1?p.pres:'
 function applyBack(){try{const p=prog();let b=localStorage.getItem('hl-back')||'classic';const it=BACKS.find(x=>x[0]===b);if(!it||!itemOk(p,it))b='classic';document.body.className=document.body.className.replace(/\bbk-\S+/g,'').trim();if(b!=='classic')document.body.classList.add('bk-'+b);
  let t=localStorage.getItem('hl-table')||'default';const ti=TABLES.find(x=>x[0]===t);if(!ti||!itemOk(p,ti))t='default';document.body.className=document.body.className.replace(/\btb-\S+/g,'').trim();if(t!=='default')document.body.classList.add('tb-'+t)}catch(e){}}
 function crestsHtml(p){return BLS.map(b=>{const t=mastOf(p,b);return t?`<i class="crest-b m-${t}" style="--c:${BL[b]}" title="${b} ${t}"></i>`:''}).join('')}
-function drawProf(){const p=prog(),l=lvlOf(p.xp),f=l>=MAXL?100:(p.xp%XPL)/XPL*100;const el=$('#profBox');if(el)el.innerHTML=`<div class="lv">${crestsHtml(p)}Level ${l}${stars(p)} · ${p.wins} win${p.wins===1?'':'s'}</div><div class="xb"><b style="width:${f}%"></b></div><div class="rkRow"><span class="rkL">Classic</span>${rkBadge(rkGet('easy'))}<span class="rkL">Classic Blind</span>${rkBadge(rkGet('hard'))}</div>`;try{proInit()}catch(e){}}
+function drawProf(){const p=prog(),l=lvlOf(p.xp),f=l>=MAXL?100:(p.xp%XPL)/XPL*100;const el=$('#profBox');if(el)el.innerHTML=`<div class="lv">${crestsHtml(p)}Level ${l}${stars(p)} · ${p.wins} win${p.wins===1?'':'s'}</div><div class="xb"><b style="width:${f}%"></b></div><div class="rkRow"><span class="rkL">Classic</span>${rkBadge(rkGet('easy'))}<span class="rkL">Classic Blind</span>${rkBadge(rkGet('hard'))}</div><button class="lb-link" onclick="event.stopPropagation();openLeaderboard()">Leaderboard ›</button>`;try{proInit()}catch(e){}}
 function openProfile(){openRewards()}
 function openRewards(){const p=prog(),l=lvlOf(p.xp),U=unl(p),cb=localStorage.getItem('hl-back')||'classic',ct=localStorage.getItem('hl-table')||'default';
  const toNext=l>=MAXL?0:XPL-(p.xp%XPL);
@@ -1372,7 +1426,7 @@ function openRewards(){const p=prog(),l=lvlOf(p.xp),U=unl(p),cb=localStorage.get
  $('#rwBody').innerHTML=`<div class="rw-head"><div class="rw-l">${l}</div><div><div class="rw-t">Level ${l}${stars(p)}</div><div class="xb"><b style="width:${l>=MAXL?100:(p.xp%XPL)/XPL*100}%"></b></div><small>${l>=MAXL?'Max level reached':`${toNext} XP to level ${l+1}`} · ${p.xp} XP total</small></div></div>
  <p class="big" style="font-size:12.5px;margin:0 0 18px">Every game gives 40 XP. A win adds 100, and you also get your final Legacy as XP. Each level takes ${XPL} XP.</p>
  ${l>=MAXL?`<div class="rw-pres"><b>Prestige ${(p.pres||0)+1}</b><p>Start again at level 1 with a gold star next to your name. You keep every reward you have unlocked.</p><button class="btn pri" id="rwPres">Prestige now</button></div>`:''}
- <h4 class="rw-h">Rank</h4><p class="big" style="font-size:12px;margin:-4px 0 10px">Only competitive online games with at least two people are ranked. Classic and Classic Blind (card abilities hidden) each have their own ladder. Games against the computer and Just for fun games still earn XP. Win to climb. Lose and you slide back. A new season starts on the 1st of every month, and everyone drops one rank. Reaching a new rank for the first time in a season pays bonus XP.</p>${rankHtml('easy')}<div style="height:8px"></div>${rankHtml('hard')}
+ <h4 class="rw-h">Rank</h4><p class="big" style="font-size:12px;margin:-4px 0 10px">Only competitive online games with at least two people are ranked. Classic and Classic Blind (card abilities hidden) each have their own ladder. Games against the computer and Just for fun games still earn XP. Win to climb. Lose and you slide back. A new season starts on the 1st of every month, and everyone drops one rank. Reaching a new rank for the first time in a season pays bonus XP.</p>${rankHtml('easy')}<div style="height:8px"></div>${rankHtml('hard')}<button class="btn" style="margin-top:10px" onclick="openLeaderboard()">See the leaderboard</button>
  <h4 class="rw-h">Bloodline mastery</h4><p class="big" style="font-size:12px;margin:-4px 0 10px">Win with a Bloodline to earn its crest. The crest shows next to your level.</p>${mast}
  <h4 class="rw-h">Card back</h4><div class="backs">${pick(BACKS,cb,'b')}</div>
  <h4 class="rw-h">Table</h4><div class="backs tbls">${pick(TABLES,ct,'t')}</div>
@@ -1800,28 +1854,72 @@ function zoomCard(c){if(!c)return;document.getElementById('zoomCard')?.remove();
  z.innerHTML=`<img src="${img(c.id)}" alt=""><b>${esc(c.name)}</b>${ab?`<p>${esc(ab)}</p>`:''}<small>Tap anywhere to close</small>`;z.onclick=()=>z.remove();document.body.appendChild(z)}
 
 /* ---------- setup v2 ---------- */
-const GAMES={quick:['Quick','1 rival · 3 rounds','~10 min'],full:['Full','1 to 3 rivals · 6 rounds','~30 min'],starter:['Starter','Simpler decks · learn the ropes','~20 min']};
+const GAMES={quick:['Quick Match','1 rival · 3 rounds','about 10 min'],full:['Full Game','1 to 3 rivals · 6 rounds','about 30 min'],starter:['Starter','Simpler decks','your first real game']};
 const BLX={Nyra:{d:3,chips:['Sees hidden cards','Reads hands','Punishes bluffs'],t:'Win by knowing more than everyone else. Peek at face-down cards, read hands and catch bluffs before they land.'},
  Obsidian:{d:1,chips:['Strongest Heirs','Best defense','Slow start'],t:'Win by being hard to break. Big Heirs and tough defenses. A slow start, then hard to stop.'},
  Velo:{d:2,chips:['Extra Challenges','Lots of traps','Low Signal'],t:'Win by moving fast and staying quiet. Extra Challenges, traps everywhere and a low Signal so the Order looks away.'},
  Concord:{d:2,chips:['Deals and votes','Wins Trials','Paid by partners'],t:'Win by working the room. Make deals, swing votes, win Trials and get paid when people work with you.'}};
-const DIFF=['','Easy to pick up','Medium','Hard to master'];
+const DIFF=['','Easy','Medium','Hard'];
 function suDraw(){const p=(typeof prog==='function')?prog():{by:{},games:0};
- $('#suGames').innerHTML=Object.entries(GAMES).map(([k,[n,a,t]])=>`<button class="su-g${k===mode?' sel':''}" data-m="${k}">${k==='starter'&&(p.games||0)<3?'<span class="tag">New players</span>':''}<b>${n}</b><small>${a}</small><em>${t}</em></button>`).join('');
+ $('#suGames').innerHTML=Object.entries(GAMES).map(([k,[n,a,t]])=>`<button class="mode${k===mode?' sel':''}" data-m="${k}"><b>${n}</b><small>${a}</small><em>${t}</em></button>`).join('')+`<button class="mode" data-go="learn"><b>Learn to Play</b><small>Guided first round</small><em>about 3 min</em></button><button class="mode wide" data-go="online"><b>Play Online</b><small>Classic (ranked) or Casual · friends or anyone</small><i>›</i></button>`;
  $('#rivBox').style.display=mode==='quick'?'none':'';
  $('#blList').innerHTML=Object.entries(BLINFO).map(([b,[t,,h]])=>`<button class="su-bl${b===pickBl?' sel':''}" style="--c:${BL[b]}" data-b="${b}"><img src="${img(h)}" alt=""><span><b>${b}</b><small>${t}</small></span></button>`).join('');
  const x=BLX[pickBl],w=(p.by&&p.by[pickBl])||0;
  $('#blDet').style.setProperty('--c',BL[pickBl]);
- $('#blDet').innerHTML=`<p>${x.t}</p><div class="su-chips">${x.chips.map(c=>`<i>${c}</i>`).join('')}</div><div class="su-meta"><span>${DIFF[x.d]}<span class="su-dots" style="--c:${BL[pickBl]}">${[1,2,3].map(i=>`<i class="${i<=x.d?'on':''}"></i>`).join('')}</span></span><span>${w?`You've won ${w} with ${pickBl}`:`No wins with ${pickBl} yet`}</span></div>`;
+ $('#blDet').innerHTML=`<div class="su-trait">${x.chips.join(' · ')}</div><p>${x.t}</p><div class="su-meta"><span>Difficulty: ${DIFF[x.d]}<span class="su-dia">${'◆'.repeat(x.d)}${'◇'.repeat(3-x.d)}</span></span><span>${w?`${w} win${w===1?'':'s'} with ${pickBl}`:''}</span></div>`;
  let blind=false;try{blind=localStorage.getItem('hl-diff')==='table4'}catch(e){}
  $('#suSum').innerHTML=`<b>${GAMES[mode][0]} · ${pickBl}</b><small>${mode==='quick'?'1 rival':nRiv+' rival'+(nRiv>1?'s':'')} · ${mode==='starter'?'Casual':blind?'Casual Blind':'Casual'}</small>`;
- $('#diffBox').style.display=mode==='starter'?'none':'';
+ $('#diffBox').style.display=mode==='starter'?'none':'';$('#optH').style.display=mode==='starter'?'none':'';
  try{localStorage.setItem('hl-lastmode',mode)}catch(e){}}
 function suStart(){start()}
-function setup(m){if(!m){try{m=localStorage.getItem('hl-lastmode')}catch(e){}if(!GAMES[m]){const p=(typeof prog==='function')?prog():{games:0};m=(p.games||0)<3?'starter':'quick'}}mode=m;$('#setupT').textContent='New Game';try{diffDraw()}catch(e){}suDraw();go('setup');$('#setup .page').scrollTop=0}
-$('#suGames').onclick=e=>{const b=e.target.closest('.su-g');if(!b)return;mode=b.dataset.m;suDraw()};
+function setup(m){if(!m){try{m=localStorage.getItem('hl-lastmode')}catch(e){}if(!GAMES[m]){const p=(typeof prog==='function')?prog():{games:0};m=(p.games||0)<3?'starter':'quick'}}mode=m;$('#setupT').textContent='Play';try{diffDraw()}catch(e){}suDraw();go('setup');$('#setup .page').scrollTop=0}
+$('#suGames').onclick=e=>{const b=e.target.closest('.mode');if(!b)return;if(b.dataset.go==='online'){NET.open&&NET.open();return}if(b.dataset.go==='learn'){tutorial();return}mode=b.dataset.m;suDraw()};
 $('#suRand').onclick=()=>{const k=Object.keys(BLINFO).filter(b=>b!==pickBl);pickBl=k[Math.floor(Math.random()*k.length)];suDraw()};
-(function(){const tick=()=>{try{const p=prog(),n=$('#phNew'),l=$('#phLearn');const fresh=(p.games||0)===0;n.style.display=fresh?'':'none';l.style.display=fresh?'none':''}catch(e){}};tick();new MutationObserver(tick).observe($('#home'),{attributes:true,attributeFilter:['class']})})();
+
+
+/* ---------- leaderboard ---------- */
+window.rkName=rkName;
+const LBT={classic:['Classic','classic','classic_rank',1],blind:['Classic Blind','blind','blind_rank',1],level:['Level','xp',null,0],wins:['Wins','wins',null,0]};
+let lbTab='classic';
+async function openLeaderboard(tab){if(tab)lbTab=tab;if(!$('#lbScr').classList.contains('on')){window.__lbFrom=document.querySelector('.screen.on')?.id||'home';go('lbScr')}
+ const A=window.HLAcct,web=!!(A&&A.ok),u=web&&A.user,T=LBT[lbTab],d=new Date(),season=d.getFullYear()*100+d.getMonth()+1;
+ const mon=d.toLocaleString('en-US',{month:'long'});
+ const head=`<div class="lb-tabs">${Object.entries(LBT).map(([k,v])=>`<button data-k="${k}" class="${k===lbTab?'sel':''}">${v[0]}</button>`).join('')}</div>
+ ${!web?`<div class="lb-cta">The leaderboard lives on heirline-game.com. Open the game there to see it.</div>`:!u?`<div class="lb-cta"><span>Sign in to put your name on the board.</span><button class="btn pri" onclick="openAccount()">Sign in</button></div>`:!(u.user_metadata&&u.user_metadata.name)?`<div class="lb-cta">Add a display name to your account to appear on the board.</div>`:''}
+ <p class="big" style="font-size:12px;margin:0 0 10px;color:var(--muted)">${T[3]?`${mon} season. Ranks reset on the 1st.`:'All time.'} Top 100.</p>`;
+ $('#lbBody').innerHTML=head+(web?'<div class="lb-list"><div class="lb-row"><span class="nm">Loading…</span></div></div>':'');
+ $('#lbBody').querySelector('.lb-tabs').onclick=e=>{const b=e.target.closest('button');if(b)openLeaderboard(b.dataset.k)};
+ if(!web)return;
+ try{if(u)await A.lbPush().catch(()=>{});const rows=await A.lbTop(T[1],T[3]?season:null);const L=rows.filter(r=>T[3]?r[T[1]]>0:true);
+  const val=r=>lbTab==='level'?`Level ${r.level}`:lbTab==='wins'?`${r.wins} win${r.wins===1?'':'s'}`:esc(r[T[2]]||'');
+  const sub=r=>lbTab==='wins'?`${r.games} games`:lbTab==='level'?`${r.xp} XP`:`Level ${r.level}`;
+  $('#lbBody').querySelector('.lb-list').innerHTML=L.length?L.map((r,i)=>`<div class="lb-row${u&&r.user_id===u.id?' me':''}"><span class="n">${i+1}</span><span class="nm">${esc(r.name)}<small>${sub(r)}</small></span><span class="v">${val(r)}</span></div>`).join(''):`<div class="lb-row"><span class="nm">No one on this board yet.${T[3]?' Win a Classic game online to get on it.':''}</span></div>`}
+ catch(e){$('#lbBody').querySelector('.lb-list').innerHTML=`<div class="lb-row"><span class="nm">Couldn't load the leaderboard. Check your connection and try again.</span></div>`}}
+/* ---------- owner dashboard ---------- */
+let owDays=30,owMe=false;
+async function openOwner(){const A=window.HLAcct;if(!(A&&A.isOwner))return;go('ownScr');$('#owBody').innerHTML='<p class="big">Loading…</p>';
+ let rows=[];try{rows=await A.ownerData(owDays)}catch(e){$('#owBody').innerHTML=`<p class="big">Couldn't load visits: ${esc(e.message||'error')}</p>`;return}
+ const day=t=>new Date(t).toLocaleDateString('en-CA'),now=Date.now(),uniq=a=>new Set(a.map(r=>r.vid)).size;
+ const opens=rows.filter(r=>r.ev==='open'),inLast=(a,d)=>a.filter(r=>now-new Date(r.at)<d*864e5);
+ const games=rows.filter(r=>r.ev==='game'),online=rows.filter(r=>r.ev==='online'),ends=rows.filter(r=>r.ev==='end');
+ const days=[...Array(owDays)].map((_,i)=>day(now-(owDays-1-i)*864e5)),per={};opens.forEach(r=>{const k=day(r.at);(per[k]=per[k]||new Set()).add(r.vid)});
+ const mx=Math.max(1,...days.map(d=>(per[d]||new Set()).size));
+ const count=(a,f)=>{const m={};a.forEach(r=>{const k=f(r)||'(none)';m[k]=(m[k]||0)+1});return Object.entries(m).sort((x,y)=>y[1]-x[1])};
+ const tbl=(L,tot)=>`<table class="ow-t">${L.slice(0,8).map(([k,v])=>`<tr><td>${esc(k)}<div class="ow-bar"><b style="width:${Math.round(v/tot*100)}%"></b></div></td><td>${v}</td></tr>`).join('')||'<tr><td>Nothing yet</td><td></td></tr>'}</table>`;
+ const firstSeen={};rows.slice().reverse().forEach(r=>{if(!firstSeen[r.vid])firstSeen[r.vid]=r.at});const newV=Object.values(firstSeen).filter(t=>now-new Date(t)<7*864e5).length;
+ $('#owBody').innerHTML=`<p class="big" style="font-size:12px;margin:0 0 12px;color:var(--muted)">Only you can see this page. Each visitor is an anonymous random ID, so you see how many people, not who they are. Your own visits are not counted.</p>
+ <div class="seg3" style="display:flex;gap:6px;margin:0 0 14px" id="owRange">${[7,30,90].map(d=>`<button class="btn${d===owDays?' pri':''}" style="flex:1;margin:0;padding:8px" data-d="${d}">${d} days</button>`).join('')}</div>
+ <div class="ow-kpis"><div class="ow-k"><b>${uniq(inLast(opens,1))}</b><small>Visitors today</small></div><div class="ow-k"><b>${uniq(inLast(opens,7))}</b><small>Last 7 days</small></div><div class="ow-k"><b>${uniq(opens)}</b><small>Last ${owDays} days</small></div>
+ <div class="ow-k"><b>${games.length}</b><small>Games started</small></div><div class="ow-k"><b>${online.length}</b><small>Online games</small></div><div class="ow-k"><b>${newV}</b><small>New this week</small></div></div>
+ <div class="ow-h">Visitors per day</div><div class="ow-chart">${days.map(d=>{const n=(per[d]||new Set()).size;return `<i style="height:${n/mx*100}%" title="${d}: ${n}"></i>`}).join('')}</div><div class="ow-ax"><span>${days[0]}</span><span>max ${mx}/day</span><span>${days[days.length-1]}</span></div>
+ <div class="ow-h">Where they came from</div>${tbl(count(opens,r=>r.ref||'Direct or typed in'),opens.length||1)}
+ <div class="ow-h">Devices</div>${tbl(count(opens,r=>(r.dev||'?')+(r.app?' (installed app)':'')),opens.length||1)}
+ <div class="ow-h">Time zones</div>${tbl(count(opens,r=>(r.tz||'').replace(/_/g,' ')),opens.length||1)}
+ <div class="ow-h">What they played</div>${tbl(count(games,r=>{const i=r.info||{};return `${i.mode||'?'}${i.blind?' Blind':''} · ${i.bl||''}`}),games.length||1)}
+ <div class="ow-h">Games finished</div><p class="big" style="font-size:13px">${ends.length} finished, ${ends.filter(r=>r.info&&r.info.won).length} won by the player.</p>
+ <div class="ow-h">Signed-in players</div><p class="big" style="font-size:13px">${new Set(rows.filter(r=>r.user_id).map(r=>r.user_id)).size} accounts were active in this window.</p>`;
+ $('#owRange').onclick=e=>{const b=e.target.closest('button');if(b){owDays=+b.dataset.d;openOwner()}}}
+function hlTrack(ev,info){try{window.HLAcct&&HLAcct.track&&HLAcct.track(ev,info)}catch(e){}}
 /* ---------- settings screen ---------- */
 (function(){try{const v=localStorage.getItem('hl-speed');window.HL_SPEED=v?+v:1}catch(e){window.HL_SPEED=1}})();
 function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!!(window.HLAcct&&HLAcct.ok),u=web&&HLAcct.user;
@@ -1835,11 +1933,12 @@ function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!
  <div class="sg"><h4>Your progress</h4>${row('sGet','Get my save code','Copy a code that moves your progress to another device','›')}${row('sLoad','Load a save code','Paste a code from another device','›')}</div>
  <div class="sg"><h4>Look</h4>${row('sBack','Rewards and looks','Card backs, tables, crests and level rewards','›')}</div>
  <div class="sg"><h4>Help</h4>${row('sHow','How to Play','The 60-second version','›')}${row('sPro','Watch the prologue','About a minute, sound on','›')}${row('sRules','Rulebook','Every rule in one place','›')}</div>
+ ${window.HLAcct&&HLAcct.isOwner?`<div class="sg"><h4>Owner</h4>${row('sOwn','Owner dashboard','Who is visiting and playing. Only you see this.','›')}</div>`:''}
  <div class="sg"><h4>About</h4>${row('sFaq','FAQ','Answers to common questions','›')}${row('sTerms','Terms of Use','','›')}${row('sPriv','Privacy Policy','What the game saves and why','›')}${HL_DISCORD_ON?row('sDisc','Join the Discord','Find people to play with, share decks and report bugs','›'):''}${row('sMail','Contact us',HL_CONTACT,'›')}</div>
  <p class="big" style="text-align:center;font-size:11px;color:var(--muted);margin:20px 0 6px">HEIRLINE · heirline-game.com</p>`;
  const b=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
  b('sAcct',()=>openAccount());b('sSfx',()=>{SFX.setSfx(!SFX.on);openSettings()});b('sMus',()=>{SFX.setMusic(!SFX.music);openSettings()});
- b('sGet',()=>saveExport());b('sLoad',()=>saveImport());b('sBack',()=>openProfile());b('sHow',()=>openHowTo());b('sPro',()=>playPrologue());b('sRules',()=>openRules());b('sFaq',()=>openInfo('faq'));b('sTerms',()=>openInfo('terms'));b('sPriv',()=>openInfo('privacy'));b('sDisc',()=>window.open(HL_DISCORD,'_blank'));b('sMail',()=>{location.href='mailto:'+HL_CONTACT});
+ b('sGet',()=>saveExport());b('sLoad',()=>saveImport());b('sBack',()=>openProfile());b('sHow',()=>openHowTo());b('sPro',()=>playPrologue());b('sRules',()=>openRules());b('sOwn',()=>openOwner());b('sFaq',()=>openInfo('faq'));b('sTerms',()=>openInfo('terms'));b('sPriv',()=>openInfo('privacy'));b('sDisc',()=>window.open(HL_DISCORD,'_blank'));b('sMail',()=>{location.href='mailto:'+HL_CONTACT});
  document.querySelectorAll('#setBody .seg3 button').forEach(x=>x.onclick=()=>{window.HL_SPEED=+x.dataset.v;try{localStorage.setItem('hl-speed',x.dataset.v)}catch(e){}openSettings()});
  if(!$('#setScr').classList.contains('on'))go('setScr')}
 

@@ -96,7 +96,7 @@ let pend=null,turnWait=null,notes=[],nid=0,lastAct={},pubT=0,pubQ=false,overInfo
 function hostStart(){const ppl=lobbyPeople();const used=new Set();const seats=ppl.map(p=>{let b=p.presence.bl;const want=b;if(!b||used.has(b))b=null;if(b)used.add(b);return{name:cut(p.presence.nm,16),bl:b,want,human:true,rid:p.peer}});
  for(let i=0;i<lobbyAI&&seats.length<4;i++)seats.push({name:null,bl:null,human:false});
  seats.forEach(s=>{if(!s.bl){s.bl=BLS.find(b=>!used.has(b));used.add(s.bl)}if(!s.name)s.name=s.bl});
- started=true;dirLeave();N.kind=lobbyKind;N.ranked=GK[lobbyKind].comp&&ppl.length>=2;window.HL_HARD=!!GK[lobbyKind].hard;newGameSeats(seats,lobbyMode);MYSEAT=0;G.remote=p=>p.rid&&!p.ai&&p.i!==MYSEAT?proxy(p):null;
+ started=true;dirLeave();N.kind=lobbyKind;try{hlTrack('online',{kind:lobbyKind,players:ppl.length,pub:!!N.pub})}catch(e){}N.ranked=GK[lobbyKind].comp&&ppl.length>=2;window.HL_HARD=!!GK[lobbyKind].hard;newGameSeats(seats,lobbyMode);MYSEAT=0;G.remote=p=>p.rid&&!p.ai&&p.i!==MYSEAT?proxy(p):null;
  const oRender=UI.render,oFlash=UI.flash;UI.render=()=>{oRender();publish()};UI.flash=(c,t)=>{note(-1,'','',[c],t);return oFlash(c,t)};
  $('#ticker').innerHTML='';go('game');SFX.shuffle();render();
  G.players.forEach(p=>{const st=seats[p.i]||{};const sw=st.want&&st.want!==p.bl?`Someone else picked ${st.want} first, so you play ${p.bl} this game. `:'';if(p.rid&&p.i!==MYSEAT)note(p.i,`You play ${p.bl}`,sw+`Your secret Agenda is "${p.agenda.name}": ${p.agenda.text} Win by having the most Legacy after ${G.rounds} rounds, or by reaching ${G.win} first.`,[])});
