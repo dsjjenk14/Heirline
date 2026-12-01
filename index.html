@@ -1868,7 +1868,7 @@ const BLX={Nyra:{d:3,chips:['Sees hidden cards','Reads hands','Punishes bluffs']
  Concord:{d:2,chips:['Deals and votes','Wins Trials','Paid by partners'],t:'Win by working the room. Make deals, swing votes, win Trials and get paid when people work with you.'}};
 const DIFF=['','Easy','Medium','Hard'];
 function suDraw(){const p=(typeof prog==='function')?prog():{by:{},games:0};
- $('#suGames').innerHTML=Object.entries(GAMES).map(([k,[n,a,t]])=>`<button class="mode${k===mode?' sel':''}" data-m="${k}"><b>${n}</b><small>${a}</small><em>${t}</em></button>`).join('')+`<button class="mode" data-go="learn"><b>Learn to Play</b><small>Guided first round</small><em>about 3 min</em></button><button class="mode wide" data-go="online"><b>Play Online</b><small>Classic (ranked) or Casual · friends or anyone</small><i>›</i></button>`;
+ $('#suGames').innerHTML=Object.entries(GAMES).map(([k,[n,a,t]])=>`<button class="mode${k===mode?' sel':''}" data-m="${k}"><b>${n}</b><small>${a}</small><em>${t}</em></button>`).join('')+`<button class="mode" data-go="learn"><b>Learn to Play</b><small>Guided first round</small><em>about 3 min</em></button><button class="mode wide" data-go="online"><b>Play Online</b><small>Classic (ranked) or Casual · friends or anyone. You pick your Bloodline in the room.</small><i>›</i></button>`;
  $('#rivBox').style.display=mode==='quick'?'none':'';
  $('#blList').innerHTML=Object.entries(BLINFO).map(([b,[t,,h]])=>`<button class="su-bl${b===pickBl?' sel':''}" style="--c:${BL[b]}" data-b="${b}"><img src="${img(h)}" alt=""><span><b>${b}</b><small>${t}</small></span></button>`).join('');
  const x=BLX[pickBl],w=(p.by&&p.by[pickBl])||0;
