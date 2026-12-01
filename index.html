@@ -133,6 +133,28 @@ body.bk-bl-Concord img[src*="cards/back"],.bk-bl-Concord{filter:sepia(1) hue-rot
 .rk-card small{color:var(--muted);font-size:11.5px}.rk-card p{color:#cfc4ad;font-size:12.5px;margin:6px 0 0}
 #profBox .rk{font-size:10px;padding:2px 7px;margin-top:6px}
 .rk-res{display:block;margin-top:6px;font-size:13px}
+
+/* clearer card choices + zoom */
+.opt.cardopt{align-items:flex-start;padding:10px 12px}
+.opt.cardopt img{width:58px;flex:none;cursor:zoom-in}
+.opt.cardopt span{flex:1;min-width:0}
+.opt .abl{display:block;margin-top:4px;font:500 12px/1.4 Montserrat,sans-serif;color:#d9cfbb}
+.opt .zh{display:block;margin-top:4px;font:600 9.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8d826d}
+.chain .abl{display:block;font-size:12px;color:#d9cfbb;margin:2px 0 4px 14px}
+#zoomCard{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;animation:zc .18s ease both}
+#zoomCard img{width:min(78vw,340px);border-radius:10px;box-shadow:0 20px 60px #000}
+#zoomCard b{font:600 17px Cinzel,serif;color:var(--gold2);text-align:center}
+#zoomCard p{max-width:340px;color:#e9e1cf;font-size:14px;line-height:1.5;text-align:center;margin:0}
+#zoomCard small{color:#8d826d;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+@keyframes zc{from{opacity:0}to{opacity:1}}
+/* play pop-up lives in the middle of the board now */
+.mini-flash.mid{bottom:auto!important;top:var(--mfy,36vh);transform:translate(-50%,-50%)!important;animation:mfm .25s ease both!important}
+@keyframes mfm{from{opacity:0;transform:translate(-50%,-40%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.mini-flash.mid.wide{width:min(88vw,380px)}
+.mini-flash.mid.wide img{width:48px}
+.mini-flash .x{position:absolute;top:4px;right:8px;color:#8d826d;font-size:15px}
+.rkRow{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:6px}.rkL{font:600 9px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8d826d;margin-left:6px}#profBox .rkRow .rk{margin-top:0}
+.rk-div{font:600 10px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a99878;margin-bottom:6px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -835,6 +857,8 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
   <div id="rivBox"><h2>How many rivals?</h2>
   <div class="seg" id="rivSeg"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3" class="sel">3</button></div>
   <p class="big" style="margin:-8px 0 18px">Your rivals are played by the computer. Each one gets a different Bloodline.</p></div><p class="big" id="quickNote" style="display:none;margin:0 0 18px">One rival, 3 rounds, first to 30 Legacy. Everyone starts with 6 cards, 6 Gold and 3 Signal, so things heat up fast.</p>
+  <div id="diffBox"><h2>Mode</h2><div class="seg" id="diffSeg"><button data-d="cardroom">Card Room · Easy</button><button data-d="table4">Table Four · Hard</button></div>
+  <p class="big" id="diffNote" style="margin:-8px 0 18px"></p></div>
   <button class="btn pri" style="width:100%" onclick="start()">Start the game</button>
  </div></section>
 
@@ -875,7 +899,8 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&'
 const img=id=>`cards/${id}.jpg`;
 const BLINFO={Nyra:['Information','Sees hidden cards, reads hands, punishes bluffs.','ixa-archive-mind'],Obsidian:['Power','The strongest Heirs and the best defense. Slow start, hard to break.','obanor-iron-crown'],Velo:['Speed','Slips past the Order. Extra Challenges, lots of traps, low Signal.','seyo-ghost-runner'],Concord:['Alliances','Deals and votes. Wins Trials and gets paid when people work with it.','amare-unbroken-vote']};
 let pickBl='Nyra',nRiv=3,lastScreen='home',mode='full',coachOff=false;const seen={};
-function setup(m){mode=m;$('#setupT').textContent=m==='quick'?'Quick Match':m==='starter'?'Starter Game':'New Game';$('#rivBox').style.display=m==='quick'?'none':'';$('#quickNote').style.display=m==='quick'?'':'none';go('setup')}
+function diffDraw(){let d='cardroom';try{d=localStorage.getItem('hl-diff')||'cardroom'}catch(e){}document.querySelectorAll('#diffSeg button').forEach(b=>b.classList.toggle('sel',b.dataset.d===d));$('#diffNote').textContent=GK[d].desc}
+function setup(m){mode=m;try{diffDraw();$('#diffBox').style.display=m==='starter'?'none':'';$('#diffSeg').onclick=e=>{const b=e.target.closest('button');if(b){try{localStorage.setItem('hl-diff',b.dataset.d)}catch(_){}diffDraw()}}}catch(e){}$('#setupT').textContent=m==='quick'?'Quick Match':m==='starter'?'Starter Game':'New Game';$('#rivBox').style.display=m==='quick'?'none':'';$('#quickNote').style.display=m==='quick'?'':'none';go('setup')}
 function tutorial(){mode='tutorial';pickBl='Obsidian';document.querySelectorAll('.bl-opt').forEach(x=>x.classList.toggle('sel',x.dataset.b==='Obsidian'));start()}
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');if(!['rulesScr','libScr'].includes(id))lastScreen=id}
 function closeOverlay(){go(lastScreen)}
@@ -927,7 +952,7 @@ const SFX=(()=>{let ctx=null,on=true,mus=true;try{on=localStorage.getItem('hl-sn
   label(){document.querySelectorAll('#sndB,#sndH').forEach(b=>{b.classList.toggle('off',!on&&!mus);b.setAttribute('aria-label','Sound settings')})}};
  return S})();
 setTimeout(()=>SFX.label(),0);
-function mini(c,t){try{SFX.toss()}catch(e){}document.querySelectorAll('.mini-flash').forEach(e=>e.remove());const ab=(window.CTXT||{})[c.id]||'';const el=document.createElement('div');el.className='mini-flash'+(ab?' wide':'');el.innerHTML=`<img src="${img(c.id)}" alt=""><span><b>${esc(t)}</b>${ab?`<i>${esc(ab)}</i>`:''}</span>`;el.onclick=()=>el.remove();document.body.appendChild(el);const keep=ab?Math.min(9000,3500+ab.length*25):2600;setTimeout(()=>el.remove(),keep);const sp=(typeof HL_SPEED!=='undefined'?HL_SPEED:0.6);return new Promise(r=>setTimeout(r,ab?Math.max(900,1800*sp/0.6):700))}
+function mini(c,t){try{SFX.toss()}catch(e){}document.querySelectorAll('.mini-flash').forEach(e=>e.remove());const ab=HH()?'':((window.CTXT||{})[c.id]||'');const el=document.createElement('div');el.className='mini-flash mid'+(ab?' wide':'');el.innerHTML=`<img src="${img(c.id)}" alt=""><span><b>${esc(t)}</b>${ab?`<i>${esc(ab)}</i>`:''}</span>${ab?'<em class="x">×</em>':''}`;try{const m=document.querySelector('#game.on .mid');if(m){const r=m.getBoundingClientRect();if(r.height>40)el.style.setProperty('--mfy',(r.top+r.height/2)+'px')}}catch(e){}el.onclick=()=>el.remove();document.body.appendChild(el);const keep=ab?Math.min(9000,3500+ab.length*25):2600;setTimeout(()=>el.remove(),keep);const sp=(typeof HL_SPEED!=='undefined'?HL_SPEED:0.6);return new Promise(r=>setTimeout(r,ab?Math.max(900,1800*sp/0.6):700))}
 function sheet(html,bind){return new Promise(res=>{$('#sheet').innerHTML=html;$('#sheet').querySelectorAll('.opt,.grid button,.bigcard').forEach((el,i)=>el.style.setProperty('--i',i));$('#modal').classList.add('on');$('#sheet').scrollTop=0;mres=v=>{$('#modal').classList.remove('on');mres=null;res(v)};bind&&bind(mres)})}
 function cardBack(c){const F=(window.FLAV||{})[c.id]||'';const bl=c.bl==='Any'?'Unsworn':c.bl==='Order'?'Onyx Order':c.bl;const BC={Nyra:'var(--nyra)',Obsidian:'var(--obsidian)',Velo:'var(--velo)',Concord:'var(--concord)'}[c.bl]||'#d9b25f';
  const ex=[];try{const pre=c.id.split('-').slice(0,2).join('-');(typeof BONDS!=='undefined'?BONDS:[]).forEach(([a,b,n])=>{if(c.id.startsWith(a))ex.push(`<b>Bond · ${esc(n)}</b> with ${esc(bondName(b).split(',')[0])}`);else if(c.id.startsWith(b))ex.push(`<b>Bond · ${esc(n)}</b> with ${esc(bondName(a).split(',')[0])}`)});
@@ -935,21 +960,21 @@ function cardBack(c){const F=(window.FLAV||{})[c.id]||'';const bl=c.bl==='Any'?'
  const parts=c.name.split(', ');return `<div class="cback" style="--bc:${BC}"><div class="cb-k">${esc(c.type)} · ${esc(bl)}</div><div class="cb-n">${esc(parts[0])}</div>${parts[1]?`<div class="cb-t">${esc(parts.slice(1).join(', '))}</div>`:''}<div class="cb-r"></div><p class="cb-f">${esc(F)||'<i>No story recorded.</i>'}</p>${ex.length?`<div class="cb-x">${ex.join('<br>')}</div>`:''}<div class="cb-h">Tap to flip back</div></div>`}
 const cardImg=c=>c?`<div class="flip bigcard" data-flip="1"><div class="fi"><img class="front" src="${img(c.id)}" alt="${esc(c.name)}">${cardBack(c)}</div><div class="fliphint">Tap the card to flip it</div></div>`:'';
 document.addEventListener('click',e=>{const f=e.target.closest('.flip');if(!f)return;e.stopPropagation();f.classList.toggle('on');try{SFX.select()}catch(_){}} ,true);
-function optsHtml(opts){return `<div class="opts">${opts.map((o,i)=>`<button class="opt${o.no?' no':''}" data-i="${i}">${o.c?`<img src="${img(o.c.id)}" alt="">`:''}<span>${esc(o.l)}${o.sub?`<br><small style="color:var(--muted)">${esc(o.sub)}</small>`:''}</span></button>`).join('')}</div>`}
+function optsHtml(opts){return `<div class="opts">${opts.map((o,i)=>{const ab=o.c&&!o.sub&&!HH()?((window.CTXT||{})[o.c.id]||''):'';return `<button class="opt${o.no?' no':''}${o.c?' cardopt':''}" data-i="${i}">${o.c?`<img src="${img(o.c.id)}" alt="" data-z="${i}">`:''}<span>${esc(o.l)}${o.sub?`<br><small style="color:var(--muted)">${esc(o.sub)}</small>`:''}${ab?`<i class="abl">${esc(ab)}</i>`:''}${o.c?'<i class="zh">Tap the card to see it big</i>':''}</span></button>`}).join('')}</div>`}
 function pickFx(el,cb){const sh=el&&el.closest('.sheet');if(!sh||sh.classList.contains('picking'))return;sh.classList.add('picking');el.classList.add('chosen');try{SFX.toss()}catch(e){}setTimeout(()=>{sh.classList.remove('picking');cb()},850)}
-function bindOpts(done,opts){$('#sheet').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.i];if(!o.no)pickFx(b,()=>done(o.v))})}
+function bindOpts(done,opts,full){$('#sheet').querySelectorAll('.opt').forEach(b=>b.onclick=e=>{const i=+b.dataset.i;if(e.target.dataset&&e.target.dataset.z!==undefined){const c=(full||opts)[i]&&(full||opts)[i].c;if(c){zoomCard(c);return}}const o=opts[i];if(!o.no)pickFx(b,()=>done(o.v))})}
 let busy=false,turnRes=null,me=null,MYSEAT=0;var NET=window.NET||{};
 UI={
  log(t){tick(t)},
  render(){render()},
  async flash(c,t){if(!/\b(You|you|Your|your)\b/.test(t)){return mini(c,t)}SFX.flip();const f=$('#flash');f.querySelector('img').src=img(c.id);f.querySelector('div').textContent=t;f.classList.remove('on');void f.offsetWidth;f.classList.add('on');f.classList.add('wait');await new Promise(r=>{const st=Date.now();setTimeout(()=>f.classList.remove('wait'),1100);const t=setTimeout(done,14000);function done(){clearTimeout(t);f.onclick=null;r()}f.onclick=()=>{if(Date.now()-st>1100)done()}});f.classList.remove('on')},
- ask:(text,c)=>sheet(`${cardImg(c)}<h3>${esc(text)}</h3><div class="btns"><button class="btn ghost" id="mN">No</button><button class="btn pri" id="mY">Yes</button></div>`,d=>{$('#mY').onclick=()=>d(true);$('#mN').onclick=()=>d(false)}),
+ ask:(text,c)=>sheet(`${cardImg(c)}<h3>${esc(text)}</h3>${c&&!HH()&&(window.CTXT||{})[c.id]?`<p style="font-size:13px;color:#d9cfbb"><b>${esc(c.name)}:</b> ${esc(CTXT[c.id])}</p>`:''}<div class="btns"><button class="btn ghost" id="mN">No</button><button class="btn pri" id="mY">Yes</button></div>`,d=>{$('#mY').onclick=()=>d(true);$('#mN').onclick=()=>d(false)}),
  pick:(title,opts,cancel)=>sheet(`<h3>${esc(title)}</h3>${optsHtml(opts)}${cancel?'<div class="btns"><button class="btn ghost" id="mC">Cancel</button></div>':''}`,d=>{bindOpts(d,opts);if(cancel)$('#mC').onclick=()=>d(null)}),
- cards:(title,cards,o={})=>sheet(`<h3>${esc(title)}</h3><div class="grid">${cards.map((c,i)=>`<button data-i="${i}"><img src="${img(c.id)}" alt="${esc(c.name)}"></button>`).join('')}</div>${o.pick?'':'<div class="btns"><button class="btn pri" id="mOK">OK</button></div>'}`,d=>{if(o.pick)$('#sheet').querySelectorAll('.grid button').forEach(b=>b.onclick=()=>pickFx(b,()=>d(cards[+b.dataset.i])));else $('#mOK').onclick=()=>d(null)}),
+ cards:(title,cards,o={})=>{if(o.pick){const op=cards.map(c=>({l:c.name,c,v:c}));return sheet(`<h3>${esc(title)}</h3>${optsHtml(op)}`,d=>bindOpts(d,op))}return sheet(`<h3>${esc(title)}</h3><div class="grid">${cards.map((c,i)=>`<button data-i="${i}"><img src="${img(c.id)}" alt="${esc(c.name)}"></button>`).join('')}</div><p style="font-size:12px;color:var(--muted);text-align:center">Tap a card to see it big</p><div class="btns"><button class="btn pri" id="mOK">OK</button></div>`,d=>{$('#sheet').querySelectorAll('.grid button').forEach(b=>b.onclick=()=>zoomCard(cards[+b.dataset.i]));$('#mOK').onclick=()=>d(null)})},
  number:(title,min,max)=>{let v=min;return sheet(`<h3>${esc(title)}</h3><p>Choose ${min} to ${max}. You have ${me.gold} Gold.</p><div class="stepper"><button id="mm">−</button><b id="mv">${v}</b><button id="mp">+</button></div><div class="btns"><button class="btn pri" id="mOK">Lock it in</button></div>`,d=>{const s=()=>$('#mv').textContent=v;$('#mm').onclick=()=>{v=Math.max(min,v-1);s()};$('#mp').onclick=()=>{v=Math.min(max,v+1);s()};$('#mOK').onclick=()=>d(v)})},
  info:(title,text,cards=[])=>sheet(`${cards.length===1?cardImg(cards[0]):''}<h3>${esc(title)}</h3>${text?`<p>${esc(text)}</p>`:''}${cards.length>1?`<div class="grid">${cards.map(c=>`<button><img src="${img(c.id)}" alt="${esc(c.name)}"></button>`).join('')}</div>`:''}${!cards.length&&!text?'<p>Nothing to see.</p>':''}<div class="btns"><button class="btn pri" id="mOK">OK</button></div>`,d=>$('#mOK').onclick=()=>d()),
  name:(title,list)=>sheet(`<h3>${esc(title)}</h3><input class="search" id="ns" placeholder="Search card names"><div class="opts" id="nl"></div>`,d=>{const draw=q=>{const f=list.filter(x=>x.name.toLowerCase().includes(q.toLowerCase())).slice(0,40);$('#nl').innerHTML=f.map(x=>`<button class="opt" data-id="${x.id}"><img src="${img(x.id)}" alt=""><span>${esc(x.name)}</span></button>`).join('');$('#nl').querySelectorAll('.opt').forEach(b=>b.onclick=()=>d(b.dataset.id))};draw('');$('#ns').oninput=e=>draw(e.target.value)}),
- respond:async(chain,opts)=>{await UI.coach('chain');return sheet(`<h3>Respond?</h3><div class="chain">${chain.map((k,i)=>`<div>${i+1}. <b>${esc(k.o.name)}</b>: ${esc(k.c.name)}${k.t?' → '+esc(k.t.name):''}</div>`).join('')}</div><p>You can answer the last link with one of these. The last card in the chain resolves first.</p>${optsHtml(opts.map(s=>({l:s.c.name+(s.hand?' (from your hand, 1 Gold)':''),v:s,c:s.c})))}<div class="btns"><button class="btn ghost" id="mP">Pass</button></div>`,d=>{bindOpts(d,opts.map(s=>({v:s})));$('#mP').onclick=()=>d(null)})},
+ respond:async(chain,opts)=>{await UI.coach('chain');return sheet(`<h3>Respond?</h3><div class="chain">${chain.map((k,i)=>`<div>${i+1}. <b>${esc(k.o.name)}</b>: ${esc(k.c.name)}${k.t?' → '+esc(k.t.name):''}${!HH()&&(window.CTXT||{})[k.c.id]?`<i class="abl">${esc(CTXT[k.c.id])}</i>`:''}</div>`).join('')}</div><p>You can answer the last link with one of these. The last card in the chain resolves first.</p>${optsHtml(opts.map(s=>({l:s.c.name+(s.hand?' (from your hand, 1 Gold)':''),v:s,c:s.c})))}<div class="btns"><button class="btn ghost" id="mP">Pass</button></div>`,d=>{bindOpts(d,opts.map(s=>({v:s})),opts.map(s=>({c:s.c})));$('#mP').onclick=()=>d(null)})},
  async council(p){const left=dealsLeft(p);const rs=rivals(p);const o=[];
   rs.forEach(t=>{o.push({l:`Pact with ${t.name}`,sub:"Neither of you Challenges the other this round. Breaking it gives you +2 Signal.",v:{t,kind:'pact'}});
    o.push({l:`Buy a card from ${t.name}`,sub:'Pay 3 Gold, take a random card from their hand.',v:{t,kind:'buy'},no:p.gold<3||!t.hand.length});
@@ -1185,9 +1210,9 @@ $('#table').addEventListener('click',async e=>{const b=e.target.closest('button'
   else if(v&&v.startsWith('a:'))doAct({a:'ab',h:+d.mh,k:v.slice(2)});
   else if(v==='asc')doAct({a:'asc',h:+d.mh})}
 });
-function showLog(){if($('#modal').classList.contains('on'))return;UI.info('Game log','',[]).then(()=>{});$('#sheet').innerHTML=`<h3>Game log</h3><div class="logp">${G.log.map(l=>{let ex='';const m=String(l).match(/(?:: plays | flips | springs )(.+?)(?: on .+)?$/);if(m&&typeof C!=='undefined'){const c=Object.values(C).find(z=>z.name===m[1]||z.name.split(',')[0]===m[1]);if(c&&(window.CTXT||{})[c.id])ex=`<small>${esc(CTXT[c.id])}</small>`}return `<div class="${/^ROUND/.test(l)?'rd':''}">${esc(l)}${ex}</div>`}).join('')}</div><div class="btns"><button class="btn pri" id="mOK">Close</button></div>`;$('#mOK').onclick=()=>mres();const s=$('#sheet');s.scrollTop=s.scrollHeight}
+function showLog(){if($('#modal').classList.contains('on'))return;UI.info('Game log','',[]).then(()=>{});$('#sheet').innerHTML=`<h3>Game log</h3><div class="logp">${G.log.map(l=>{let ex='';const m=String(l).match(/(?:: plays | flips | springs )(.+?)(?: on .+)?$/);if(m&&typeof C!=='undefined'){const c=Object.values(C).find(z=>z.name===m[1]||z.name.split(',')[0]===m[1]);if(c&&!HH()&&(window.CTXT||{})[c.id])ex=`<small>${esc(CTXT[c.id])}</small>`}return `<div class="${/^ROUND/.test(l)?'rd':''}">${esc(l)}${ex}</div>`}).join('')}</div><div class="btns"><button class="btn pri" id="mOK">Close</button></div>`;$('#mOK').onclick=()=>mres();const s=$('#sheet');s.scrollTop=s.scrollHeight}
 function quit(){if($('#modal').classList.contains('on'))return location.reload();UI.ask('Leave this game? It will not be saved.').then(y=>{if(y)location.reload()})}
-async function start(){CUSTOM=(mode==='full'||mode==='quick')?customFor(pickBl):null;newGame(pickBl,mode==='full'||mode==='starter'?nRiv:1,false,mode);$('#ticker').innerHTML='';go('game');SFX.shuffle();render();
+async function start(){try{window.HL_HARD=(mode==='full'||mode==='quick')&&localStorage.getItem('hl-diff')==='table4'}catch(e){window.HL_HARD=false}if(window.NET){NET.kind=null;NET.ranked=false}CUSTOM=(mode==='full'||mode==='quick')?customFor(pickBl):null;newGame(pickBl,mode==='full'||mode==='starter'?nRiv:1,false,mode);$('#ticker').innerHTML='';go('game');SFX.shuffle();render();
  if(mode==='tutorial')await UI.coach('welcome');else if(mode==='starter')await UI.info(`Starter Game: you play ${pickBl}`,`Just Heirs and Moves this time. Play Heirs, Challenge your rivals, and keep your Signal under 10 so the Order doesn't Raid you. Most Legacy after ${G.rounds} rounds wins, or reach ${G.win} first.`);else await UI.info(`You play ${pickBl}`,`Your secret Agenda is "${G.players[0].agenda.name}": ${G.players[0].agenda.text} Win by having the most Legacy after ${G.rounds} rounds, or by reaching ${G.win} first. Open the Rulebook anytime from the top bar.`);
  const res=await run();showOver(res)}
 function showOver(res){CUSTOM=null;const r=res.rank;const won=r[0]===me;const aw=award(res);
@@ -1205,7 +1230,7 @@ UI.moment=async(kind,d)=>{try{if(G&&G.online&&NET.client)return;const el=$('#mom
  else return;
  c.innerHTML=html+'<div class="mh">Tap to continue</div>';el.className='on '+kind;await new Promise(r=>{let done=false;const f=()=>{if(done)return;done=true;el.className='';el.onclick=null;r()};el.onclick=f;setTimeout(f,ms)})}catch(e){}};
 /* hint glow */
-const _render0=render;render=function(){_render0.apply(this,arguments);try{const h=$('#hint');if(h)h.classList.toggle('go',isMyTurn()&&!busy)}catch(e){}};
+const _render0=render;render=function(){_render0.apply(this,arguments);try{const h=$('#hint');if(h){h.classList.toggle('go',isMyTurn()&&!busy);h.style.display=HH()?'none':''}}catch(e){}};
 /* online: tap the room code to copy */
 document.addEventListener('click',e=>{const c=e.target.closest('#lbCode');if(!c)return;const t=c.textContent.trim();try{navigator.clipboard.writeText(t);c.dataset.cp='1';setTimeout(()=>delete c.dataset.cp,1200)}catch(_){}});
 /* ---------- decks ---------- */
@@ -1250,7 +1275,7 @@ function hlBadge(){const p=prog();return (p.pres||0)>0?' ★'+(p.pres>1?p.pres:'
 function applyBack(){try{const p=prog();let b=localStorage.getItem('hl-back')||'classic';const it=BACKS.find(x=>x[0]===b);if(!it||!itemOk(p,it))b='classic';document.body.className=document.body.className.replace(/\bbk-\S+/g,'').trim();if(b!=='classic')document.body.classList.add('bk-'+b);
  let t=localStorage.getItem('hl-table')||'default';const ti=TABLES.find(x=>x[0]===t);if(!ti||!itemOk(p,ti))t='default';document.body.className=document.body.className.replace(/\btb-\S+/g,'').trim();if(t!=='default')document.body.classList.add('tb-'+t)}catch(e){}}
 function crestsHtml(p){return BLS.map(b=>{const t=mastOf(p,b);return t?`<i class="crest-b m-${t}" style="--c:${BL[b]}" title="${b} ${t}"></i>`:''}).join('')}
-function drawProf(){const p=prog(),l=lvlOf(p.xp),f=l>=MAXL?100:(p.xp%XPL)/XPL*100;const el=$('#profBox');if(el)el.innerHTML=`<div class="lv">${crestsHtml(p)}Level ${l}${stars(p)} · ${p.wins} win${p.wins===1?'':'s'}</div><div class="xb"><b style="width:${f}%"></b></div>${rkBadge(rkGet())}`;try{proInit()}catch(e){}}
+function drawProf(){const p=prog(),l=lvlOf(p.xp),f=l>=MAXL?100:(p.xp%XPL)/XPL*100;const el=$('#profBox');if(el)el.innerHTML=`<div class="lv">${crestsHtml(p)}Level ${l}${stars(p)} · ${p.wins} win${p.wins===1?'':'s'}</div><div class="xb"><b style="width:${f}%"></b></div><div class="rkRow"><span class="rkL">Open Ledger</span>${rkBadge(rkGet('easy'))}<span class="rkL">Red Door</span>${rkBadge(rkGet('hard'))}</div>`;try{proInit()}catch(e){}}
 function openProfile(){openRewards()}
 function openRewards(){const p=prog(),l=lvlOf(p.xp),U=unl(p),cb=localStorage.getItem('hl-back')||'classic',ct=localStorage.getItem('hl-table')||'default';
  const toNext=l>=MAXL?0:XPL-(p.xp%XPL);
@@ -1260,7 +1285,7 @@ function openRewards(){const p=prog(),l=lvlOf(p.xp),U=unl(p),cb=localStorage.get
  $('#rwBody').innerHTML=`<div class="rw-head"><div class="rw-l">${l}</div><div><div class="rw-t">Level ${l}${stars(p)}</div><div class="xb"><b style="width:${l>=MAXL?100:(p.xp%XPL)/XPL*100}%"></b></div><small>${l>=MAXL?'Max level reached':`${toNext} XP to level ${l+1}`} · ${p.xp} XP total</small></div></div>
  <p class="big" style="font-size:12.5px;margin:0 0 18px">Every game gives 40 XP. A win adds 100, and you also get your final Legacy as XP. Each level takes ${XPL} XP.</p>
  ${l>=MAXL?`<div class="rw-pres"><b>Prestige ${(p.pres||0)+1}</b><p>Start again at level 1 with a gold star next to your name. You keep every reward you have unlocked.</p><button class="btn pri" id="rwPres">Prestige now</button></div>`:''}
- <h4 class="rw-h">Rank</h4><p class="big" style="font-size:12px;margin:-4px 0 10px">Only online games with at least two people are ranked. Games against the computer still earn XP but don't change your rank. Win to climb. Lose and you slide back. A new season starts on the 1st of every month, and everyone drops one rank. Reaching a new rank for the first time in a season pays bonus XP.</p>${rankHtml()}
+ <h4 class="rw-h">Rank</h4><p class="big" style="font-size:12px;margin:-4px 0 10px">Only competitive online games with at least two people are ranked. Open Ledger (abilities shown) and Red Door (no help) each have their own ladder. Games against the computer and Just for fun games still earn XP. Win to climb. Lose and you slide back. A new season starts on the 1st of every month, and everyone drops one rank. Reaching a new rank for the first time in a season pays bonus XP.</p>${rankHtml('easy')}<div style="height:8px"></div>${rankHtml('hard')}
  <h4 class="rw-h">Bloodline mastery</h4><p class="big" style="font-size:12px;margin:-4px 0 10px">Win with a Bloodline to earn its crest. The crest shows next to your level.</p>${mast}
  <h4 class="rw-h">Card back</h4><div class="backs">${pick(BACKS,cb,'b')}</div>
  <h4 class="rw-h">Table</h4><div class="backs tbls">${pick(TABLES,ct,'t')}</div>
@@ -1270,27 +1295,34 @@ function openRewards(){const p=prog(),l=lvlOf(p.xp),U=unl(p),cb=localStorage.get
  if(!$('#rwScr').classList.contains('on')){window.__rwFrom=document.querySelector('.screen.on')?.id||'home';go('rwScr')}}
 function doPres(){const p=prog();if(lvlOf(p.xp)<MAXL)return;p.pres=(p.pres||0)+1;p.xp=0;localStorage.setItem('hl-prog',JSON.stringify(p));drawProf();openRewards()}
 
+/* ---------- game modes ---------- */
+const GK={ledger:{name:'Open Ledger',comp:1,hard:0,desc:'Competitive and ranked. Card abilities are shown when cards are played and when you choose.'},
+ reddoor:{name:'Red Door',comp:1,hard:1,desc:'Competitive and ranked on its own ladder. No help: card abilities and hints are hidden, so you have to know your cards.'},
+ cardroom:{name:'Card Room',comp:0,hard:0,desc:'Just for fun, not ranked. Card abilities are shown.'},
+ table4:{name:'Table Four',comp:0,hard:1,desc:'Just for fun, not ranked. No help: card abilities and hints are hidden.'}};
+const HH=()=>!!window.HL_HARD;
 /* ---------- ranked ---------- */
 const RT=[['Unsworn',1,0],['Runner',2,0],['Keeper',3,1],['Clerk',3,1],['Inspector',4,2],['Bloodline Head',4,2],['Council Seat',5,2],['Crown',5,2],['Warden',5,2],['Onyx',5,2]];/* name, wins per division, loss rule: 0 none, 1 lose pips but stay in tier, 2 can drop tiers */
 const RXP=[0,100,150,200,300,400,500,600,750,1000],DIVN=['V','IV','III','II','I'];
 const seasonId=()=>{const d=new Date();return d.getFullYear()*100+d.getMonth()+1};
-function rkGet(){let r;try{r=JSON.parse(localStorage.getItem('hl-rank')||'null')}catch(e){}r=Object.assign({t:0,d:0,pip:0,str:0,best:0,season:seasonId(),hit:[0]},r||{});
- if(r.season!==seasonId()){const nt=Math.max(Math.min(r.t,1),r.t-1);r.last={t:r.t,d:r.d,season:r.season};r.t=nt;r.d=0;r.pip=0;r.str=0;r.best=nt;r.hit=Array.from({length:nt+1},(_,i)=>i);r.season=seasonId();r.reset=1;try{localStorage.setItem('hl-rank',JSON.stringify(r))}catch(e){}}return r}
+const rkKey=d=>d==='hard'?'hl-rank-rd':'hl-rank';
+function rkGet(d){d=d||'easy';const K=rkKey(d);let r;try{r=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}r=Object.assign({t:0,d:0,pip:0,str:0,best:0,season:seasonId(),hit:[0]},r||{});
+ if(r.season!==seasonId()){const nt=Math.max(Math.min(r.t,1),r.t-1);r.last={t:r.t,d:r.d,season:r.season};r.t=nt;r.d=0;r.pip=0;r.str=0;r.best=nt;r.hit=Array.from({length:nt+1},(_,i)=>i);r.season=seasonId();r.reset=1;try{localStorage.setItem(K,JSON.stringify(r))}catch(e){}}r.div=d;return r}
 const rkName=r=>RT[r.t][0]+(r.t===0?'':' '+DIVN[r.d]);
 const rkNeed=r=>RT[r.t][1];
 const rkRanked=()=>G&&!G.pro&&window.NET&&NET.ranked;
-function rkApply(res){if(!rkRanked())return null;const r=rkGet(),before=rkName(r),bt=r.t,n=res.rank.length,place=res.rank.indexOf(me)+1;
+function rkApply(res){if(!rkRanked())return null;const dv=(GK[NET.kind]||{}).hard?'hard':'easy',r=rkGet(dv),before=rkName(r),bt=r.t,n=res.rank.length,place=res.rank.indexOf(me)+1;
  const out=place===1?'win':(n>=3&&place===2)?'hold':'loss';let msg='',xp=0;
  if(out==='win'){r.str++;let g=r.str>=3?2:1;while(g-->0&&!(r.t===RT.length-1&&r.d===4&&r.pip>=rkNeed(r)-1)){r.pip++;if(r.pip>=rkNeed(r)){r.pip=0;if(r.t===0||r.d===4){if(r.t<RT.length-1){r.t++;r.d=0}else r.pip=rkNeed(r)}else r.d++}}
   if(r.t>bt){if(!r.hit.includes(r.t)){r.hit.push(r.t);xp=RXP[r.t]}msg=`Promoted to ${RT[r.t][0]}!`}}
  else if(out==='loss'){r.str=0;const rule=RT[r.t][2];if(rule>0){if(r.pip>0)r.pip--;else if(r.d>0){r.d--;r.pip=rkNeed(r)-1}else if(rule===2&&r.t>0){r.t--;r.d=4;r.pip=rkNeed(r)-1;msg=`Dropped to ${RT[r.t][0]}`}}}
  else r.str=0;
- r.best=Math.max(r.best,r.t);try{localStorage.setItem('hl-rank',JSON.stringify(r))}catch(e){}
+ r.best=Math.max(r.best,r.t);try{localStorage.setItem(rkKey(dv),JSON.stringify(r))}catch(e){}
  if(xp){const p=prog();p.xp+=xp;localStorage.setItem('hl-prog',JSON.stringify(p))}
- const after=rkName(r);return{out,before,after,msg,xp,str:r.str,pip:r.pip,need:rkNeed(r)}}
+ const after=(dv==='hard'?'Red Door ':'Open Ledger ')+rkName(r);return{out,before,after,msg,xp,str:r.str,pip:r.pip,need:rkNeed(r)}}
 function rkPips(r){const n=rkNeed(r);return Array.from({length:n},(_,i)=>`<i class="pip${i<r.pip?' on':''}"></i>`).join('')}
 function rkBadge(r){return `<span class="rk rk-t${r.t}">${rkName(r)}</span>`}
-function rankHtml(){const r=rkGet(),rule=RT[r.t][2];return `<div class="rk-card"><div class="rk-top">${rkBadge(r)}<span class="rk-p">${rkPips(r)}</span></div>
+function rankHtml(d){const r=rkGet(d),rule=RT[r.t][2];return `<div class="rk-card"><div class="rk-div">${d==='hard'?'Red Door · Hard':'Open Ledger · Easy'}</div><div class="rk-top">${rkBadge(r)}<span class="rk-p">${rkPips(r)}</span></div>
  <small>${r.t===RT.length-1&&r.d===4&&r.pip>=rkNeed(r)?'Top of the ladder. Hold it.':`${rkNeed(r)-r.pip} more win${rkNeed(r)-r.pip===1?'':'s'} to move up`}${r.str>=2?` · ${r.str} win streak${r.str>=3?', wins count double':''}`:''}</small>
  <p>${rule===0?'Losses do not count against you here.':rule===1?`Losses take away progress, but you cannot fall out of ${RT[r.t][0]}.`:'Losses take away progress and can drop you to the rank below.'}</p></div>`}
 function rewardsBetween(p,a,b,pre){const out=[];if(!(p.pres>0))for(let n=a+1;n<=b;n++)(LVR[n]||[]).forEach(r=>out.push(r));for(const bl of BLS){const x=mastOf(p,bl);if(x!==pre[bl])out.push(`${bl} ${x} crest${x==='Silver'?' + '+bl+' card back':x==='Gold'?' + '+bl+' table':''}`)}return out}
@@ -1315,7 +1347,7 @@ applyBack();drawProf();
 function openStats(){const p=prog(),l=lvlOf(p.xp),g=p.games||0,wr=g?Math.round(p.wins/g*100):0,avg=g?Math.round((p.leg||0)/g):0;
  const tile=(v,k)=>`<div style="background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-family:Cinzel,serif;font-size:24px;color:#f3e6c4">${v}</div><div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#b9a98a;margin-top:4px">${k}</div></div>`;
  const BLS=['Nyra','Obsidian','Velo','Concord'];const MN={full:'Full',quick:'Quick',starter:'Starter',tutorial:'Learn to Play'};
- $('#statBody').innerHTML=`<p class="big" style="margin:0 0 12px">Level ${l} · ${rkName(rkGet())} · ${p.xp} XP</p>
+ $('#statBody').innerHTML=`<p class="big" style="margin:0 0 12px">Level ${l} · ${rkName(rkGet('easy'))} · ${p.xp} XP</p>
  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${tile(g,'Games')}${tile(p.wins||0,'Wins')}${tile(wr+'%','Win rate')}${tile(p.best||0,'Best Legacy')}${tile(avg,'Avg Legacy')}${tile(p.bestStreak||0,'Best streak')}${tile(p.streak||0,'Current streak')}${tile(p.raids||0,'Times Raided')}${tile(Object.keys(p.by||{}).length,'Bloodlines won with')}</div>
  <div class="dh">By Bloodline</div>${BLS.map(b=>{const gg=(p.gb||{})[b]||0,ww=(p.by||{})[b]||0;return `<div class="rank" style="--c:${BL[b]}"><span class="who">${b}<br><small style="color:var(--muted);font-weight:400">${gg} game${gg===1?'':'s'} · ${ww} win${ww===1?'':'s'}</small></span><span class="pts">${gg?Math.round(ww/gg*100):0}%</span></div>`}).join('')}
  <div class="dh">Recent games</div>${(p.recent||[]).length?(p.recent||[]).map(r=>`<div class="rank" style="--c:${BL[r.bl]}"><span class="n">${r.place}</span><span class="who">${r.won?'Won':'Place '+r.place+' of '+r.n} · ${r.bl}<br><small style="color:var(--muted);font-weight:400">${MN[r.mode]||r.mode} · ${new Date(r.d).toLocaleDateString()}${r.ag?' · Agenda: '+esc(r.ag)+(r.agOk?' ✓':''):''}</small></span><span class="pts">${r.leg}</span></div>`).join(''):'<p class="big">Play a game and it shows up here.</p>'}
@@ -1606,7 +1638,8 @@ const HL_FAQ=[
  ['I have never played a card game like this. Where do I start?','Tap Learn to Play on the home screen. It walks you through a real first round and explains each step as it comes up. After that, try a Starter game, which uses simpler decks. The 60-second How to Play is good if you just want the big picture.'],
  ['Is it free?','Yes. Heirline is free to play in your browser. There are no ads and nothing to buy.'],
  ['Do the computer players cheat?','No. They play by the same rules you do, with their own hidden hands. They are not told what is in your hand or what is coming off the deck.'],
- ['How does rank work?','Only online games with at least two people are ranked. Games against the computer still give you XP, but they do not change your rank. Finish 1st to win a game on the ladder. In games with 3 or 4 players, 2nd place keeps your spot. Anything lower is a loss. You climb Elarion the way the city sees it. Everyone starts Unsworn, with no Bloodline on file, then works up through Runner, Keeper, Clerk, Inspector, Bloodline Head, Council Seat, Crown and Warden, to the very top: Onyx. After Unsworn, each rank has five divisions, V up to I. As Unsworn or a Runner, losses do not count against you. As a Keeper or Clerk, a loss takes away progress but cannot drop you out of the rank. From Inspector up, losses can drop you to the rank below. Win three in a row and your wins start counting double. Every month a new season starts and everyone drops one rank.'],
+ ['What are the game modes?','There are four. Open Ledger is competitive and ranked, and it shows what every card does when it is played and when you choose. Red Door is competitive and ranked on its own ladder, with no help: no ability text and no hints, so you have to know your cards. Card Room and Table Four are just for fun and not ranked. Card Room shows abilities and Table Four hides them. Against the computer you can pick Card Room or Table Four.'],
+ ['How does rank work?','Only competitive online games (Open Ledger and Red Door) with at least two people are ranked, and each has its own ladder. Games against the computer still give you XP, but they do not change your rank. Finish 1st to win a game on the ladder. In games with 3 or 4 players, 2nd place keeps your spot. Anything lower is a loss. You climb Elarion the way the city sees it. Everyone starts Unsworn, with no Bloodline on file, then works up through Runner, Keeper, Clerk, Inspector, Bloodline Head, Council Seat, Crown and Warden, to the very top: Onyx. After Unsworn, each rank has five divisions, V up to I. As Unsworn or a Runner, losses do not count against you. As a Keeper or Clerk, a loss takes away progress but cannot drop you out of the rank. From Inspector up, losses can drop you to the rank below. Win three in a row and your wins start counting double. Every month a new season starts and everyone drops one rank.'],
  ['How do I unlock card backs?','Every game you finish earns XP, and you earn more if you win. As you level up, new card backs unlock. You can switch your card back in Settings under Look.']]],
 ['Playing with friends',[
  ['How do I play with people I don\'t know?','Tap Play Online, enter your name and tap Find a game. You will see every open game, with the ones closest to your rank at the top. Tap one to join. If nothing is open, tap Host a public game and your game will show up for everyone who is looking. A public game needs at least two people to start.'],
@@ -1658,6 +1691,10 @@ function openInfo(tab){tab=tab||'faq';const T={faq:'FAQ',terms:'Terms of Use',pr
  if(!$('#infoScr').classList.contains('on')){window.__infoFrom=document.querySelector('.screen.on')?.id||'home';go('infoScr')}$('#infoBody').scrollTop=0}
 
 if(HL_DISCORD_ON)document.querySelectorAll('.discBtn').forEach(b=>b.style.display='');
+
+/* ---------- card zoom ---------- */
+function zoomCard(c){if(!c)return;document.getElementById('zoomCard')?.remove();const ab=HH()?'':((window.CTXT||{})[c.id]||'');const z=document.createElement('div');z.id='zoomCard';
+ z.innerHTML=`<img src="${img(c.id)}" alt=""><b>${esc(c.name)}</b>${ab?`<p>${esc(ab)}</p>`:''}<small>Tap anywhere to close</small>`;z.onclick=()=>z.remove();document.body.appendChild(z)}
 /* ---------- settings screen ---------- */
 (function(){try{const v=localStorage.getItem('hl-speed');window.HL_SPEED=v?+v:1}catch(e){window.HL_SPEED=1}})();
 function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!!(window.HLAcct&&HLAcct.ok),u=web&&HLAcct.user;

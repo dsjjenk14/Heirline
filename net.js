@@ -9,7 +9,7 @@ const cut=(t,n)=>{t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t};
 const BLS=['Nyra','Obsidian','Velo','Concord'];
 const N=window.NET=Object.assign(window.NET||{},{client:false,host:false,myTurn:false,waiting:false});
 let room=null,myPeer=null,myName='',myBl='',code='',hostPeer=null,started=false;
-let lastSeq=-1,seenNote=0,answered=-1,showing=null,actN=0,queue=[],pumping=false,lobbyMode='full',lobbyAI=0;
+let lastSeq=-1,seenNote=0,answered=-1,showing=null,actN=0,queue=[],pumping=false,lobbyMode='full',lobbyAI=0,lobbyKind='cardroom';
 
 /* ---------- screens ---------- */
 document.body.insertAdjacentHTML('beforeend',`
@@ -33,6 +33,8 @@ const $=s=>document.querySelector(s);
 document.head.insertAdjacentHTML('beforeend',`<style>.olCard{background:rgba(20,18,22,.7);border:1px solid rgba(215,178,90,.18);border-radius:12px;padding:14px;margin:18px 0 0}.olCard h2{margin-top:0!important}
 .pubG{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(20,18,22,.75);border:1px solid rgba(215,178,90,.2);border-radius:12px;padding:12px 14px;margin:0 0 8px;color:#efe4c8;cursor:pointer}.pubG:hover{border-color:var(--gold2)}
 .pg-l b{display:block;font:600 15px Cinzel,serif}.pg-l small,.pg-r small{color:var(--muted);font-size:11.5px}.pg-r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.gkGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gkGrid button{text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(20,18,22,.7);color:#e9dcbf;cursor:pointer}.gkGrid button b{display:block;font:600 14px Cinzel,serif}.gkGrid button small{color:var(--muted);font-size:11px}.gkGrid button.sel{border-color:var(--gold2);box-shadow:inset 0 0 0 1px var(--gold2)}.gkGrid button.sel b{color:var(--gold2)}
+.gkTag{display:inline-block;font:700 9.5px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:#2a2520;color:#cfc4ad;margin-right:4px}.gkTag.comp{background:#3a2c12;color:var(--gold2)}
 .olEmpty{border:1px dashed rgba(215,178,90,.3);border-radius:12px;padding:18px;text-align:center;color:#cfc4ad;font-size:13px;line-height:1.5}</style>`);
 try{$('#olName').value=localStorage.getItem('hl-name')||''}catch(e){}
 
@@ -40,32 +42,32 @@ async function getRoom(){if(window.__roomShim)return window.__roomShim;if(!windo
 N.open=()=>{go('onlineScr');$('#olMsg').textContent=''};
 function needName(){myName=$('#olName').value.trim().slice(0,16);if(!myName){$('#olMsg').textContent='Type your name first.';return false}try{localStorage.setItem('hl-name',myName)}catch(e){}return true}
 const mkCode=()=>Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');
-$('#olCreate').onclick=async()=>{if(!needName())return;N.pub=false;code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');N.host=true;await enter()};
+$('#olCreate').onclick=async()=>{if(!needName())return;N.pub=false;lobbyKind='cardroom';code=Array.from({length:4},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');N.host=true;await enter()};
 $('#olJoin').onclick=async()=>{if(!needName())return;N.pub=false;code=$('#olCode').value.trim().toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==4){$('#olMsg').textContent='Room codes are 4 letters.';return}N.host=false;await enter()};
 async function enter(){$('#olMsg').textContent='Connecting…';const R=await getRoom();
  if(!R){$('#olMsg').textContent="Couldn't connect. Check your internet and try again.";return}
  try{room=await R.join('heirline-'+code.toLowerCase())}catch(e){console.error(e);$('#olMsg').textContent=(!window.isSecureContext)?"Online play needs the secure version of the site. Open https://heirline-game.com (with the lock icon) and try again.":"Couldn't open the room. Try again in a moment.";return}
  myBl='';room.onPeers(onPeers,()=>{});await room.presence({nm:myName+(window.hlBadge?hlBadge():''),role:N.host?'host':'player',bl:null,code});
  $('#lbCode').textContent=code;go('lobbyScr');drawLobby()}
-N.leave=()=>{dirLeave();if(room){room.leave().catch(()=>{});room=null}N.host=N.client=false;N.pub=false;N.ranked=false;started=false;go('home')};
+N.leave=()=>{dirLeave();if(room){room.leave().catch(()=>{});room=null}N.host=N.client=false;N.pub=false;N.ranked=false;N.kind=null;window.HL_HARD=false;started=false;go('home')};
 /* ---------- public lobby directory ---------- */
 const DIR='heirline-open-games-v1';let dir=null,dirTimer=null;
-const myRk=()=>{try{const r=rkGet();return{t:r.t,n:rkName(r)}}catch(e){return{t:0,n:'Unsworn'}}};
+const myRk=k=>{try{const r=rkGet(GK[k]&&GK[k].hard?'hard':'easy');return{t:r.t,n:rkName(r)}}catch(e){return{t:0,n:'Unsworn'}}};
 async function dirJoin(pres){const R=await getRoom();if(!R)return null;if(!dir){try{dir=await R.join(DIR)}catch(e){dir=null;return null}}await dir.presence(pres);return dir}
 function dirLeave(){if(dirTimer){clearInterval(dirTimer);dirTimer=null}if(dir){const d=dir;dir=null;d.leave().catch(()=>{})}}
 function openGames(){if(!dir)return[];return dir.peers().filter(p=>!(p.isMe&&p.sameTab)&&p.presence&&p.presence.g&&p.presence.n<4&&Date.now()-(p.presence.at||0)<90000)}
-function drawPub(){if(!dir)return;const me=myRk(),L=openGames().sort((a,b)=>Math.abs(a.presence.rt-me.t)-Math.abs(b.presence.rt-me.t)||b.presence.n-a.presence.n);
- $('#pubMe').innerHTML=`<p class="big" style="margin:0 0 12px">Your rank: ${typeof rkBadge==='function'?rkBadge(rkGet()):me.n}. Games closest to your rank are listed first.</p>`;
- $('#pubList').innerHTML=L.length?L.map(p=>{const g=p.presence,close=Math.abs(g.rt-me.t)<=1;return `<button class="pubG" data-c="${esc(g.g)}"><span class="pg-l"><b>${esc(g.nm)}</b><small>${g.md==='quick'?'Quick · 3 rounds':'Full game'}${close?' · Near your rank':''}</small></span><span class="pg-r"><span class="rk rk-t${g.rt|0}">${esc(g.rn||'')}</span><small>${g.n}/4 players</small></span></button>`}).join(''):`<div class="olEmpty"><b>No open games right now.</b><br>Host one and it will show up here for everyone who is looking. Keep the screen open while you wait.</div>`;
+function drawPub(){if(!dir)return;const me=myRk('ledger'),meH=myRk('reddoor'),dist=g=>Math.abs(g.rt-((GK[g.gk]||{}).hard?meH.t:me.t))+((GK[g.gk]||{}).comp?0:20),L=openGames().sort((a,b)=>dist(a.presence)-dist(b.presence)||b.presence.n-a.presence.n);
+ $('#pubMe').innerHTML=`<p class="big" style="margin:0 0 12px">Open Ledger ${rkBadge(rkGet('easy'))} &nbsp; Red Door ${rkBadge(rkGet('hard'))}<br>Competitive games closest to your rank are listed first.</p>`;
+ $('#pubList').innerHTML=L.length?L.map(p=>{const g=p.presence,K=GK[g.gk]||GK.ledger,close=K.comp&&dist(g)<=1;return `<button class="pubG" data-c="${esc(g.g)}"><span class="pg-l"><b>${esc(g.nm)}</b><small><span class="gkTag${K.comp?' comp':''}">${K.name}</span> ${g.md==='quick'?'Quick':'Full game'}${close?' · Near your rank':''}</small></span><span class="pg-r">${K.comp?`<span class="rk rk-t${g.rt|0}">${esc(g.rn||'')}</span>`:''}<small>${g.n}/4 players</small></span></button>`}).join(''):`<div class="olEmpty"><b>No open games right now.</b><br>Host one and it will show up here for everyone who is looking. Keep the screen open while you wait.</div>`;
  $('#pubList').onclick=e=>{const b=e.target.closest('.pubG');if(!b)return;code=b.dataset.c;N.host=false;N.pub=true;dirLeave();go('onlineScr');enter()}}
 N.closePub=()=>{dirLeave();go('onlineScr')};
 $('#olFind').onclick=async()=>{if(!needName())return;$('#olMsg').textContent='Looking for games…';const d=await dirJoin({look:1,nm:myName});
  if(!d){$('#olMsg').textContent=(!window.isSecureContext)?"Online play needs the secure version of the site. Open https://heirline-game.com (with the lock icon) and try again.":"Couldn't reach the lobby. Check your internet and try again.";return}
  $('#olMsg').textContent='';d.onPeers(()=>{if($('#pubScr').classList.contains('on'))drawPub()});go('pubScr');drawPub();dirTimer=setInterval(()=>{if($('#pubScr').classList.contains('on'))drawPub()},4000)};
-const hostPub=async()=>{if(!needName())return;dirLeave();N.pub=true;code=mkCode();N.host=true;go('onlineScr');await enter();if(room)advertise()};
+const hostPub=async()=>{if(!needName())return;dirLeave();N.pub=true;lobbyKind='ledger';code=mkCode();N.host=true;go('onlineScr');await enter();if(room)advertise()};
 $('#olPub').onclick=hostPub;$('#pubHost').onclick=hostPub;
-async function advertise(){if(!N.pub||!N.host||!room||started)return;const r=myRk(),n=lobbyPeople().length;
- await dirJoin({g:code,nm:cut(myName,16),rt:r.t,rn:r.n,md:lobbyMode,n,at:Date.now()});
+async function advertise(){if(!N.pub||!N.host||!room||started)return;const r=myRk(lobbyKind),n=lobbyPeople().length;
+ await dirJoin({g:code,nm:cut(myName,16),rt:r.t,rn:r.n,md:lobbyMode,gk:lobbyKind,n,at:Date.now()});
  if(!dirTimer)dirTimer=setInterval(()=>{if(started||!room){dirLeave();return}advertise()},20000)}
 function me$(){return room?room.peers().find(p=>p.isMe&&p.sameTab):null}
 function others(){return room?room.peers().filter(p=>!(p.isMe&&p.sameTab)&&p.presence&&p.presence.nm):[]}
@@ -73,26 +75,28 @@ function others(){return room?room.peers().filter(p=>!(p.isMe&&p.sameTab)&&p.pre
 /* ---------- lobby ---------- */
 function lobbyPeople(){const all=room.peers().filter(p=>p.presence&&p.presence.nm);const h=all.find(p=>p.presence.role==='host');return(h?[h]:[]).concat(all.filter(p=>p!==h&&p.presence.role!=='host')).slice(0,4)}
 function drawLobby(){if(!room||started)return;const ppl=lobbyPeople();myPeer=(me$()||{}).peer;
- if(N.host&&N.pub)advertise();
- $('#lbInfo').textContent=N.host&&N.pub?`Your game is listed in Open games. Players who are looking can join until you start. You need at least one other person to start, and it's ranked.`:N.host?`Tell your friends to open HEIRLINE, tap Play Online and enter code ${code}. Empty seats are filled by the computer.`:`Waiting for the host to start. Pick your Bloodline below.`;
+ if(N.host&&N.pub)advertise();if(N.host&&room){const me0=me$();if(me0&&(me0.presence||{}).gk!==lobbyKind)room.presence({gk:lobbyKind})}
+ const hostP=(room.peers().find(p=>p.presence&&p.presence.role==='host')||{}).presence||{},KK=GK[N.host?lobbyKind:hostP.gk]||GK.cardroom;
+ $('#lbInfo').textContent=(N.host&&N.pub?`Your game is listed in Open games. Players who are looking can join until you start. `:N.host?`Tell your friends to open HEIRLINE, tap Play Online and enter code ${code}. Empty seats are filled by the computer. `:`Waiting for the host to start. Pick your Bloodline below. `)+`Mode: ${KK.name}. ${KK.desc}`+(N.host&&N.pub&&KK.comp?' You need at least one other person to start.':'');
  $('#lbPlayers').innerHTML=ppl.map(p=>`<div class="rank" style="--c:${p.presence.bl?BL[p.presence.bl]:'#555'}"><span class="n">${p.presence.role==='host'?'★':'•'}</span><span class="who">${esc(p.presence.nm)}${p.isMe&&p.sameTab?' (you)':''}<br><small style="color:var(--muted);font-weight:400">${p.presence.bl||'Choosing a Bloodline'}</small></span></div>`).join('')+(N.host&&lobbyAI?`<div class="rank" style="--c:#555"><span class="n">+${lobbyAI}</span><span class="who">Computer player${lobbyAI>1?'s':''}</span></div>`:'');
  const taken=new Set(ppl.filter(p=>!(p.isMe&&p.sameTab)).map(p=>p.presence.bl).filter(Boolean));
  $('#lbBl').innerHTML=BLS.map(b=>`<button class="${b===myBl?'sel':''}" data-b="${b}" ${taken.has(b)?'disabled style="opacity:.35"':''}>${b}</button>`).join('');
  $('#lbBl').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;myBl=b.dataset.b;room.presence({bl:myBl});drawLobby()};
- if(N.host){const humans=ppl.length,max=4-humans;lobbyAI=Math.min(lobbyAI,max);if(humans===1&&lobbyAI<1&&!N.pub)lobbyAI=1;
-  $('#lbHost').innerHTML=`<h2 style="margin-top:18px">Game</h2><div class="seg" id="lbMode"><button data-m="full" class="${lobbyMode==='full'?'sel':''}">Full · ${FULLR} rounds</button><button data-m="quick" class="${lobbyMode==='quick'?'sel':''}">Quick · 3 rounds</button></div>
-  <h2 style="margin-top:14px">Computer players</h2><div class="seg" id="lbAI">${[0,1,2,3].filter(n=>n<=max).map(n=>`<button data-n="${n}" class="${n===lobbyAI?'sel':''}" ${humans===1&&n===0&&!N.pub?'disabled style="opacity:.35"':''}>${n}</button>`).join('')}</div>
-  <button class="btn pri" id="lbStart" style="margin-top:18px"${N.pub&&humans<2?' disabled':''}>${N.pub&&humans<2?'Waiting for another player…':`Start the game · ${humans+lobbyAI} players${humans>=2?' · Ranked':''}`}</button>`;
+ if(N.host){const humans=ppl.length,max=4-humans;lobbyAI=Math.min(lobbyAI,max);if(humans===1&&lobbyAI<1&&!(N.pub&&KK.comp))lobbyAI=1;
+  $('#lbHost').innerHTML=`<h2 style="margin-top:18px">Mode</h2><div class="gkGrid" id="lbKind">${Object.entries(GK).map(([k,v])=>`<button data-k="${k}" class="${k===lobbyKind?'sel':''}"><b>${v.name}</b><small>${v.comp?'Competitive':'Just for fun'} · ${v.hard?'Hard':'Easy'}</small></button>`).join('')}</div><h2 style="margin-top:14px">Length</h2><div class="seg" id="lbMode"><button data-m="full" class="${lobbyMode==='full'?'sel':''}">Full · ${FULLR} rounds</button><button data-m="quick" class="${lobbyMode==='quick'?'sel':''}">Quick · 3 rounds</button></div>
+  <h2 style="margin-top:14px">Computer players</h2><div class="seg" id="lbAI">${[0,1,2,3].filter(n=>n<=max).map(n=>`<button data-n="${n}" class="${n===lobbyAI?'sel':''}" ${humans===1&&n===0&&!(N.pub&&KK.comp)?'disabled style="opacity:.35"':''}>${n}</button>`).join('')}</div>
+  <button class="btn pri" id="lbStart" style="margin-top:18px"${N.pub&&KK.comp&&humans<2?' disabled':''}>${N.pub&&KK.comp&&humans<2?'Waiting for another player…':`Start the game · ${humans+lobbyAI} players${humans>=2&&KK.comp?' · Ranked':''}`}</button>`;
   $('#lbMode').onclick=e=>{const b=e.target.closest('button');if(b){lobbyMode=b.dataset.m;drawLobby()}};
+  $('#lbKind').onclick=e=>{const b=e.target.closest('button');if(b){lobbyKind=b.dataset.k;drawLobby()}};
   $('#lbAI').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){lobbyAI=+b.dataset.n;drawLobby()}};
-  $('#lbStart').onclick=()=>{if(N.pub&&lobbyPeople().length<2)return;hostStart()}}else $('#lbHost').innerHTML=''}
+  $('#lbStart').onclick=()=>{if(N.pub&&GK[lobbyKind].comp&&lobbyPeople().length<2)return;hostStart()}}else $('#lbHost').innerHTML=''}
 
 /* ---------- host ---------- */
 let pend=null,turnWait=null,notes=[],nid=0,lastAct={},pubT=0,pubQ=false,overInfo=null,seq=0;
 function hostStart(){const ppl=lobbyPeople();const used=new Set();const seats=ppl.map(p=>{let b=p.presence.bl;const want=b;if(!b||used.has(b))b=null;if(b)used.add(b);return{name:cut(p.presence.nm,16),bl:b,want,human:true,rid:p.peer}});
  for(let i=0;i<lobbyAI&&seats.length<4;i++)seats.push({name:null,bl:null,human:false});
  seats.forEach(s=>{if(!s.bl){s.bl=BLS.find(b=>!used.has(b));used.add(s.bl)}if(!s.name)s.name=s.bl});
- started=true;dirLeave();N.ranked=ppl.length>=2;newGameSeats(seats,lobbyMode);MYSEAT=0;G.remote=p=>p.rid&&!p.ai&&p.i!==MYSEAT?proxy(p):null;
+ started=true;dirLeave();N.kind=lobbyKind;N.ranked=GK[lobbyKind].comp&&ppl.length>=2;window.HL_HARD=!!GK[lobbyKind].hard;newGameSeats(seats,lobbyMode);MYSEAT=0;G.remote=p=>p.rid&&!p.ai&&p.i!==MYSEAT?proxy(p):null;
  const oRender=UI.render,oFlash=UI.flash;UI.render=()=>{oRender();publish()};UI.flash=(c,t)=>{note(-1,'','',[c],t);return oFlash(c,t)};
  $('#ticker').innerHTML='';go('game');SFX.shuffle();render();
  G.players.forEach(p=>{const st=seats[p.i]||{};const sw=st.want&&st.want!==p.bl?`Someone else picked ${st.want} first, so you play ${p.bl} this game. `:'';if(p.rid&&p.i!==MYSEAT)note(p.i,`You play ${p.bl}`,sw+`Your secret Agenda is "${p.agenda.name}": ${p.agenda.text} Win by having the most Legacy after ${G.rounds} rounds, or by reaching ${G.win} first.`,[])});
@@ -115,7 +119,7 @@ function proxy(p){return{
   const v=await proxy(pp).pick(`The Council: make up to ${left} deal${left>1?'s':''}. Gold and cards swap right away. Tap Cancel for no more deals.`,o.filter(x=>!pp.r.asked[x.v.t.i+x.v.kind]),true);
   if(v&&v.kind==='sell')v.card=await proxy(pp).cards(`Which card do you sell to ${v.t.name}?`,pp.hand,{pick:true});return v},
  turn:pp=>new Promise(res=>{turnWait={s:pp.i,res,busy:false};pend=null;publish(true)})}}
-function snapshot(){const P=G.players;return{kd:G.kingD||null,ins:G.insp==null?-1:G.insp,kg:G.kingAt==null?-1:G.kingAt,tp:G.cur&&G.cur.r?G.cur.r.phase||'':'',v:++seq,rd:G.round,rs:G.rounds,ph:G.phase,md:G.mode,w:G.win,ev:G.event?CI[G.event]:-1,tr:G.trial?CI[G.trial]:-1,cu:G.cur?G.cur.i:-1,
+function snapshot(){const P=G.players;return{kd:G.kingD||null,ins:G.insp==null?-1:G.insp,kg:G.kingAt==null?-1:G.kingAt,tp:G.cur&&G.cur.r?G.cur.r.phase||'':'',v:++seq,rd:G.round,rs:G.rounds,ph:G.phase,md:G.mode,gk:N.kind||'cardroom',w:G.win,ev:G.event?CI[G.event]:-1,tr:G.trial?CI[G.trial]:-1,cu:G.cur?G.cur.i:-1,
  gr:[G.r.noChal?1:0,G.r.noMoves?1:0,G.r.curfew?1:0,G.r.black?CI[G.r.black]:-1,G.r.blackBy??-1],bk:[...(G.r.block||[])],pc:[...(G.r.pacts||[])],
  P:P.map(p=>({n:p.name,b:p.bl,id:p.rid||'',l:p.legacy,g:p.gold,s:p.signal,h:p.hand.map(ci),dk:p.deck.length,
   bd:p.board.map(h=>[ci(h.c),h.mod,h.tmp,(h.asc?1:0)|(h.snared>=G.round?2:0),Object.keys(h.used||{}).filter(k=>h.used[k]===G.round),(h.inh||[]).map(id=>CI[id]??-1)]),
@@ -146,7 +150,7 @@ function clientPeers(){const h=room.peers().find(p=>p.presence&&p.presence.role=
  if(!h){if(started){started=false;N.client=false;UI.info('The host left','The game ended because the host closed it.').then(()=>N.leave())}else drawLobby();return}
  hostPeer=h.peer;const st=h.presence.st;if(!st){drawLobby();return}if(st.v===lastSeq)return;lastSeq=st.v;
  myPeer=(me$()||{}).peer;const seat=st.P.findIndex(x=>x.id===myPeer);if(seat<0){if(!started){$('#lbMsg').textContent='The game started without you. Ask the host to start a new room.'}return}
- if(!started){started=true;N.client=true;N.ranked=true;dirLeave();$('#ticker').innerHTML='';go('game');SFX.shuffle()}
+ if(!started){started=true;N.client=true;N.kind=st.gk||'cardroom';N.ranked=!!(GK[N.kind]||{}).comp;window.HL_HARD=!!(GK[N.kind]||{}).hard;dirLeave();$('#ticker').innerHTML='';go('game');SFX.shuffle()}
  G=decode(st);MYSEAT=seat;const mine=G.players[seat];
  N.myTurn=!!(st.q&&st.q.k==='turn'&&st.q.s===seat);N.waiting=actN>(mine.k||0);
  (st.lg||[]).forEach(t=>{if(!N.seenLog||!N.seenLog.includes(t))tick(t)});N.seenLog=st.lg;
