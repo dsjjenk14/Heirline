@@ -77,19 +77,19 @@ function lobbyPeople(){const all=room.peers().filter(p=>p.presence&&p.presence.n
 function drawLobby(){if(!room||started)return;const ppl=lobbyPeople();myPeer=(me$()||{}).peer;
  if(N.host&&N.pub)advertise();if(N.host&&room){const me0=me$();if(me0&&(me0.presence||{}).gk!==lobbyKind)room.presence({gk:lobbyKind})}
  const hostP=(room.peers().find(p=>p.presence&&p.presence.role==='host')||{}).presence||{},KK=GK[N.host?lobbyKind:hostP.gk]||GK.cardroom;
- $('#lbInfo').textContent=(N.host&&N.pub?`Your game is listed in Open games. Players who are looking can join until you start. `:N.host?`Tell your friends to open HEIRLINE, tap Play Online and enter code ${code}. Empty seats are filled by the computer. `:`Waiting for the host to start. Pick your Bloodline below. `)+`Mode: ${KK.name}. ${KK.desc}`+(N.host&&N.pub&&KK.comp?' You need at least one other person to start.':'');
+ $('#lbInfo').textContent=(N.host&&N.pub?`Your game is listed in Open games. Players who are looking can join until you start. `:N.host?`Tell your friends to open HEIRLINE, tap Play Online and enter code ${code}. Empty seats are filled by the computer. `:`Waiting for the host to start. Pick your Bloodline below. `)+(N.host&&N.pub&&KK.comp?'Ranked games need at least one other person to start.':'');
  $('#lbPlayers').innerHTML=ppl.map(p=>`<div class="rank" style="--c:${p.presence.bl?BL[p.presence.bl]:'#555'}"><span class="n">${p.presence.role==='host'?'★':'•'}</span><span class="who">${esc(p.presence.nm)}${p.isMe&&p.sameTab?' (you)':''}<br><small style="color:var(--muted);font-weight:400">${p.presence.bl||'Choosing a Bloodline'}</small></span></div>`).join('')+(N.host&&lobbyAI?`<div class="rank" style="--c:#555"><span class="n">+${lobbyAI}</span><span class="who">Computer player${lobbyAI>1?'s':''}</span></div>`:'');
  const taken=new Set(ppl.filter(p=>!(p.isMe&&p.sameTab)).map(p=>p.presence.bl).filter(Boolean));
  $('#lbBl').innerHTML=BLS.map(b=>`<button class="${b===myBl?'sel':''}" data-b="${b}" ${taken.has(b)?'disabled style="opacity:.35"':''}>${b}</button>`).join('');
  $('#lbBl').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;myBl=b.dataset.b;room.presence({bl:myBl});drawLobby()};
  if(N.host){const humans=ppl.length,max=4-humans;lobbyAI=Math.min(lobbyAI,max);if(humans===1&&lobbyAI<1&&!(N.pub&&KK.comp))lobbyAI=1;
-  $('#lbHost').innerHTML=`<h2 style="margin-top:18px">Mode</h2><div class="gkGrid" id="lbKind">${Object.entries(GK).map(([k,v])=>`<button data-k="${k}" class="${k===lobbyKind?'sel':''}"><b>${v.name}</b><small>${v.comp?'Competitive':'Just for fun'} · ${v.hard?'Hard':'Easy'}</small></button>`).join('')}</div><h2 style="margin-top:14px">Length</h2><div class="seg" id="lbMode"><button data-m="full" class="${lobbyMode==='full'?'sel':''}">Full · ${FULLR} rounds</button><button data-m="quick" class="${lobbyMode==='quick'?'sel':''}">Quick · 3 rounds</button></div>
+  $('#lbHost').innerHTML=`<div id="lbKind">${modePicker(lobbyKind)}</div><h2 style="margin-top:14px">Length</h2><div class="seg" id="lbMode"><button data-m="full" class="${lobbyMode==='full'?'sel':''}">Full · ${FULLR} rounds</button><button data-m="quick" class="${lobbyMode==='quick'?'sel':''}">Quick · 3 rounds</button></div>
   <h2 style="margin-top:14px">Computer players</h2><div class="seg" id="lbAI">${[0,1,2,3].filter(n=>n<=max).map(n=>`<button data-n="${n}" class="${n===lobbyAI?'sel':''}" ${humans===1&&n===0&&!(N.pub&&KK.comp)?'disabled style="opacity:.35"':''}>${n}</button>`).join('')}</div>
   <button class="btn pri" id="lbStart" style="margin-top:18px"${N.pub&&KK.comp&&humans<2?' disabled':''}>${N.pub&&KK.comp&&humans<2?'Waiting for another player…':`Start the game · ${humans+lobbyAI} players${humans>=2&&KK.comp?' · Ranked':''}`}</button>`;
   $('#lbMode').onclick=e=>{const b=e.target.closest('button');if(b){lobbyMode=b.dataset.m;drawLobby()}};
-  $('#lbKind').onclick=e=>{const b=e.target.closest('button');if(b){lobbyKind=b.dataset.k;drawLobby()}};
+  bindModePicker($('#lbKind'),lobbyKind,k=>{lobbyKind=k;drawLobby()});
   $('#lbAI').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){lobbyAI=+b.dataset.n;drawLobby()}};
-  $('#lbStart').onclick=()=>{if(N.pub&&GK[lobbyKind].comp&&lobbyPeople().length<2)return;hostStart()}}else $('#lbHost').innerHTML=''}
+  $('#lbStart').onclick=()=>{if(N.pub&&GK[lobbyKind].comp&&lobbyPeople().length<2)return;hostStart()}}else $('#lbHost').innerHTML=`<h2 style="margin-top:18px">Mode</h2><div class="mp-ro">${modeSummary(GK[hostP.gk]?hostP.gk:'cardroom')}</div>`}
 
 /* ---------- host ---------- */
 let pend=null,turnWait=null,notes=[],nid=0,lastAct={},pubT=0,pubQ=false,overInfo=null,seq=0;

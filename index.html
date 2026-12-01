@@ -155,6 +155,30 @@ body.bk-bl-Concord img[src*="cards/back"],.bk-bl-Concord{filter:sepia(1) hue-rot
 .mini-flash .x{position:absolute;top:4px;right:8px;color:#8d826d;font-size:15px}
 .rkRow{display:flex;gap:6px;justify-content:center;align-items:center;margin-top:6px}.rkL{font:600 9px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8d826d;margin-left:6px}#profBox .rkRow .rk{margin-top:0}
 .rk-div{font:600 10px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a99878;margin-bottom:6px}
+
+/* mode picker v2 */
+.mp{margin:18px 0 6px}
+.mp-q{font:600 10.5px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#b9a98a;margin:0 0 8px}
+.mp-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mp-two button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:14px 14px 13px;border-radius:14px;border:1px solid rgba(215,178,90,.18);background:rgba(20,18,22,.72);color:#e9dcbf;cursor:pointer;transition:border-color .15s,background .15s}
+.mp-two button svg{width:22px;height:22px;stroke:#8d826d;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mp-two button b{font:600 16px Cinzel,serif;letter-spacing:.03em}
+.mp-two button small{font:500 11.5px/1.35 Montserrat,sans-serif;color:#9d9483}
+.mp-two button.sel{border-color:var(--gold2);background:linear-gradient(160deg,rgba(58,44,18,.85),rgba(20,16,10,.9));box-shadow:0 0 0 1px var(--gold2) inset,0 8px 24px -10px rgba(240,207,115,.35)}
+.mp-two button.sel svg{stroke:var(--gold2)}.mp-two button.sel b{color:var(--gold2)}.mp-two button.sel small{color:#cfc4ad}
+.mp-two button.sel::after{content:'';position:absolute;top:12px;right:12px;width:16px;height:16px;border-radius:50%;background:var(--gold2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231a1408' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+.mp-sw{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;padding:14px;border-radius:14px;border:1px solid rgba(215,178,90,.18);background:rgba(20,18,22,.72);color:#efe4c8;cursor:pointer}
+.mp-sw b{display:block;font:600 15px Montserrat,sans-serif}
+.mp-sw small{display:block;font:500 11.5px/1.4 Montserrat,sans-serif;color:#9d9483;margin-top:3px}
+.mp-sw .tg{flex:none;width:46px;height:26px;border-radius:13px;background:#3a352c;position:relative;transition:background .18s}
+.mp-sw .tg::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#8d8473;transition:left .18s,background .18s}
+.mp-sw .tg.on{background:#6b5426}.mp-sw .tg.on::after{left:23px;background:var(--gold2)}
+.mp-sum{display:flex;gap:12px;align-items:center;margin:10px 0 0;padding:12px 14px;border-radius:14px;border:1px dashed rgba(215,178,90,.35);background:rgba(215,178,90,.05)}
+.mp-sum .ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(215,178,90,.5);background:radial-gradient(circle at 50% 30%,#3a2f1a,#120f0a)}
+.mp-sum .ic svg{width:19px;height:19px;stroke:var(--gold2);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mp-sum b{display:block;font:600 15px Cinzel,serif;color:var(--gold2);letter-spacing:.04em}
+.mp-sum small{display:block;font:500 12px/1.4 Montserrat,sans-serif;color:#cfc4ad;margin-top:2px}
+.mp-ro{margin:6px 0 0}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -857,8 +881,7 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
   <div id="rivBox"><h2>How many rivals?</h2>
   <div class="seg" id="rivSeg"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3" class="sel">3</button></div>
   <p class="big" style="margin:-8px 0 18px">Your rivals are played by the computer. Each one gets a different Bloodline.</p></div><p class="big" id="quickNote" style="display:none;margin:0 0 18px">One rival, 3 rounds, first to 30 Legacy. Everyone starts with 6 cards, 6 Gold and 3 Signal, so things heat up fast.</p>
-  <div id="diffBox"><h2>Mode</h2><div class="seg" id="diffSeg"><button data-d="cardroom">Card Room · Easy</button><button data-d="table4">Table Four · Hard</button></div>
-  <p class="big" id="diffNote" style="margin:-8px 0 18px"></p></div>
+  <div id="diffBox" style="margin-bottom:18px"></div>
   <button class="btn pri" style="width:100%" onclick="start()">Start the game</button>
  </div></section>
 
@@ -899,8 +922,8 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&'
 const img=id=>`cards/${id}.jpg`;
 const BLINFO={Nyra:['Information','Sees hidden cards, reads hands, punishes bluffs.','ixa-archive-mind'],Obsidian:['Power','The strongest Heirs and the best defense. Slow start, hard to break.','obanor-iron-crown'],Velo:['Speed','Slips past the Order. Extra Challenges, lots of traps, low Signal.','seyo-ghost-runner'],Concord:['Alliances','Deals and votes. Wins Trials and gets paid when people work with it.','amare-unbroken-vote']};
 let pickBl='Nyra',nRiv=3,lastScreen='home',mode='full',coachOff=false;const seen={};
-function diffDraw(){let d='cardroom';try{d=localStorage.getItem('hl-diff')||'cardroom'}catch(e){}document.querySelectorAll('#diffSeg button').forEach(b=>b.classList.toggle('sel',b.dataset.d===d));$('#diffNote').textContent=GK[d].desc}
-function setup(m){mode=m;try{diffDraw();$('#diffBox').style.display=m==='starter'?'none':'';$('#diffSeg').onclick=e=>{const b=e.target.closest('button');if(b){try{localStorage.setItem('hl-diff',b.dataset.d)}catch(_){}diffDraw()}}}catch(e){}$('#setupT').textContent=m==='quick'?'Quick Match':m==='starter'?'Starter Game':'New Game';$('#rivBox').style.display=m==='quick'?'none':'';$('#quickNote').style.display=m==='quick'?'':'none';go('setup')}
+function diffDraw(){let d='cardroom';try{d=localStorage.getItem('hl-diff')||'cardroom'}catch(e){}if(!GK[d]||GK[d].comp)d='cardroom';const box=$('#diffBox');box.innerHTML=modePicker(d,{casualOnly:1})+'<p class="big" style="font-size:12px;color:var(--muted);margin:8px 0 0">Games against the computer are always casual. Ranked games are online.</p>';bindModePicker(box,d,k=>{try{localStorage.setItem('hl-diff',k)}catch(_){}diffDraw()})}
+function setup(m){mode=m;try{diffDraw();$('#diffBox').style.display=m==='starter'?'none':''}catch(e){}$('#setupT').textContent=m==='quick'?'Quick Match':m==='starter'?'Starter Game':'New Game';$('#rivBox').style.display=m==='quick'?'none':'';$('#quickNote').style.display=m==='quick'?'':'none';go('setup')}
 function tutorial(){mode='tutorial';pickBl='Obsidian';document.querySelectorAll('.bl-opt').forEach(x=>x.classList.toggle('sel',x.dataset.b==='Obsidian'));start()}
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');if(!['rulesScr','libScr'].includes(id))lastScreen=id}
 function closeOverlay(){go(lastScreen)}
@@ -1301,6 +1324,22 @@ const GK={ledger:{name:'Open Ledger',comp:1,hard:0,desc:'Competitive and ranked.
  cardroom:{name:'Card Room',comp:0,hard:0,desc:'Just for fun, not ranked. Card abilities are shown.'},
  table4:{name:'Table Four',comp:0,hard:1,desc:'Just for fun, not ranked. No help: card abilities and hints are hidden.'}};
 const HH=()=>!!window.HL_HARD;
+
+/* ---------- mode picker v2 ---------- */
+const MPI={trophy:'<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
+ cup:'<svg viewBox="0 0 24 24"><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 2c0 1.5 1 1.5 1 3M12 2c0 1.5 1 1.5 1 3"/></svg>',
+ eye:'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ eyeoff:'<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>'};
+const gkOf=(ranked,help)=>ranked?(help?'ledger':'reddoor'):(help?'cardroom':'table4');
+function modeSummary(k){const v=GK[k];return `<div class="mp-sum"><span class="ic">${v.comp?MPI.trophy:MPI.cup}</span><span><b>${v.name}</b><small>${v.comp?(v.hard?'Ranked on the hard ladder.':'Ranked.'):'Not ranked.'} ${v.hard?'No card help.':'Card help on.'}</small></span></div>`}
+function modePicker(k,opts){opts=opts||{};const v=GK[k];
+ return `<div class="mp">${opts.casualOnly?'':`<div class="mp-q">How do you want to play?</div><div class="mp-two" data-mp="type">
+  <button data-v="1" class="${v.comp?'sel':''}">${MPI.trophy}<b>Ranked</b><small>Wins and losses move your rank.</small></button>
+  <button data-v="0" class="${v.comp?'':'sel'}">${MPI.cup}<b>Casual</b><small>Just for fun. Your rank stays put.</small></button></div>`}
+ <div class="mp-q" style="margin-top:14px">Card help</div>
+ <button class="mp-sw" data-mp="help" role="switch" aria-checked="${!v.hard}"><span><b>${v.hard?'Off':'On'}</b><small>${v.hard?'No ability text or hints. You have to know your cards.':'Shows what each card does when it is played and when you choose.'}</small></span><span class="tg${v.hard?'':' on'}"></span></button>
+ ${modeSummary(k)}</div>`}
+function bindModePicker(root,k,set){const v=GK[k];root.querySelectorAll('[data-mp="type"] button').forEach(b=>b.onclick=()=>set(gkOf(b.dataset.v==='1',!v.hard)));const h=root.querySelector('[data-mp="help"]');if(h)h.onclick=()=>set(gkOf(!!v.comp,!!v.hard))}
 /* ---------- ranked ---------- */
 const RT=[['Unsworn',1,0],['Runner',2,0],['Keeper',3,1],['Clerk',3,1],['Inspector',4,2],['Bloodline Head',4,2],['Council Seat',5,2],['Crown',5,2],['Warden',5,2],['Onyx',5,2]];/* name, wins per division, loss rule: 0 none, 1 lose pips but stay in tier, 2 can drop tiers */
 const RXP=[0,100,150,200,300,400,500,600,750,1000],DIVN=['V','IV','III','II','I'];
