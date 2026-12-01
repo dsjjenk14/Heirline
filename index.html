@@ -179,6 +179,64 @@ body.bk-bl-Concord img[src*="cards/back"],.bk-bl-Concord{filter:sepia(1) hue-rot
 .mp-sum b{display:block;font:600 15px Cinzel,serif;color:var(--gold2);letter-spacing:.04em}
 .mp-sum small{display:block;font:500 12px/1.4 Montserrat,sans-serif;color:#cfc4ad;margin-top:2px}
 .mp-ro{margin:6px 0 0}
+
+/* ===== home play hub ===== */
+.playhub{width:min(340px,100%);display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.playhub .ph-main{width:100%!important}
+.ph-sub{margin-top:-4px;text-align:center;font:500 11px Montserrat,sans-serif;letter-spacing:.08em;color:#9d9483}
+.ph-online{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 14px;border-radius:12px;border:1px solid rgba(215,178,90,.35);background:rgba(14,13,16,.82);color:#efe4c8;cursor:pointer}
+.ph-online:hover{border-color:var(--gold2)}
+.ph-online b{display:block;font:600 15px Cinzel,serif;color:var(--gold2);letter-spacing:.05em}
+.ph-online small{display:block;font:500 11.5px Montserrat,sans-serif;color:#a99c84;margin-top:2px}
+.ph-online>span:nth-child(2){flex:1}
+.ph-oi{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(215,178,90,.45);background:radial-gradient(circle at 50% 35%,#2c2416,#0e0c09)}
+.ph-oi i{width:9px;height:9px;border-radius:50%;background:#7fd08a;box-shadow:0 0 0 0 rgba(127,208,138,.6);animation:live 2s infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(127,208,138,.55)}70%{box-shadow:0 0 0 9px rgba(127,208,138,0)}100%{box-shadow:0 0 0 0 rgba(127,208,138,0)}}
+.ph-go{color:var(--gold);font-size:22px;line-height:1}
+.ph-learn{background:none;border:0;color:#a99c84;font:500 12px Montserrat,sans-serif;cursor:pointer;padding:4px}
+.ph-learn u{color:var(--gold2);text-underline-offset:3px}
+.ph-new{position:relative;display:block;text-align:left;padding:14px 40px 14px 14px;border-radius:12px;cursor:pointer;border:1px solid var(--gold2);background:linear-gradient(160deg,rgba(58,44,18,.9),rgba(20,16,10,.92));box-shadow:0 10px 30px -12px rgba(240,207,115,.45)}
+.ph-new b{display:block;font:600 17px Cinzel,serif;color:var(--gold2)}.ph-new small{color:#cfc4ad;font-size:12px}
+.ph-new .ph-go{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.ph-badge{display:inline-block;font:700 9px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#1a1408;background:var(--gold2);padding:3px 7px;border-radius:4px;margin-bottom:6px}
+/* ===== setup v2 ===== */
+.su{padding-bottom:0}
+.su-step{display:flex;align-items:center;gap:10px;margin:22px 0 10px}.su-step:first-child{margin-top:4px}
+.su-step h3{margin:0;font:600 18px Cinzel,serif;color:#f1e3bf;letter-spacing:.05em;flex:1}
+.su-n{width:22px;height:22px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 11px Montserrat,sans-serif;color:#1a1408;background:var(--gold2)}
+.su-rand{background:none;border:1px solid rgba(215,178,90,.35);border-radius:999px;padding:6px 12px;color:var(--gold2);font:600 11px Montserrat,sans-serif;letter-spacing:.06em;cursor:pointer}
+.su-games{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.su-g{position:relative;text-align:left;padding:12px 10px 11px;border-radius:12px;border:1px solid rgba(215,178,90,.18);background:rgba(20,18,22,.75);color:#e9dcbf;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:104px}
+.su-g b{font:600 15px Cinzel,serif}
+.su-g small{font:500 11px/1.35 Montserrat,sans-serif;color:#9d9483}
+.su-g em{margin-top:auto;font:600 10px Montserrat,sans-serif;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#7d7464}
+.su-g.sel{border-color:var(--gold2);background:linear-gradient(160deg,rgba(58,44,18,.85),rgba(20,16,10,.9));box-shadow:inset 0 0 0 1px var(--gold2)}
+.su-g.sel b{color:var(--gold2)}.su-g.sel small{color:#cfc4ad}.su-g.sel em{color:var(--gold)}
+.su-g .tag{position:absolute;top:-7px;right:8px;font:700 8.5px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#7fd08a;color:#0c1a0e;padding:2px 6px;border-radius:4px}
+.su-riv{display:flex;align-items:center;justify-content:space-between;margin:10px 0 0;padding:10px 14px;border-radius:12px;border:1px solid rgba(215,178,90,.14);background:rgba(20,18,22,.55)}
+.su-riv>span{font:600 13px Montserrat,sans-serif;color:#cfc4ad}
+.su-seg{display:flex;gap:6px}.su-seg button{width:40px;height:34px;border-radius:8px;border:1px solid rgba(215,178,90,.25);background:none;color:#cfc4ad;font:700 14px Montserrat,sans-serif;cursor:pointer}
+.su-seg button.sel{background:var(--gold2);color:#1a1408;border-color:var(--gold2)}
+.su-bls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.su-bl{position:relative;aspect-ratio:3/3.4;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08);padding:0;cursor:pointer;background:#000;transition:transform .15s,box-shadow .2s}
+.su-bl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.25);transform-origin:50% 10%;filter:saturate(.85) brightness(.75);transition:filter .2s}
+.su-bl::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.92) 18%,rgba(0,0,0,.15) 60%,transparent)}
+.su-bl span{position:absolute;left:12px;right:10px;bottom:10px;z-index:1;text-align:left}
+.su-bl b{display:block;font:700 18px Cinzel,serif;color:var(--c);letter-spacing:.04em;text-shadow:0 2px 10px #000}
+.su-bl small{display:block;font:600 10px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#e9e1cf}
+.su-bl.sel{box-shadow:0 0 0 2px var(--c),0 10px 30px -8px var(--c);transform:translateY(-2px)}
+.su-bl.sel img{filter:saturate(1.05) brightness(.95)}
+.su-bl.sel::before{content:'';position:absolute;top:10px;right:10px;z-index:2;width:20px;height:20px;border-radius:50%;background:var(--c) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23111' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.su-det{margin:10px 0 0;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.07);border-left:3px solid var(--c);background:rgba(20,18,22,.75)}
+.su-det p{margin:0 0 10px;color:#e3d9c4;font-size:13.5px;line-height:1.5}
+.su-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.su-chips i{font:600 11px Montserrat,sans-serif;font-style:normal;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:#e9e1cf;border:1px solid rgba(255,255,255,.08)}
+.su-meta{display:flex;justify-content:space-between;align-items:center;font:500 11.5px Montserrat,sans-serif;color:#9d9483}
+.su-dots{display:inline-flex;gap:4px;margin-left:6px;vertical-align:middle}.su-dots i{width:8px;height:8px;border-radius:50%;background:#3a352c}.su-dots i.on{background:var(--c)}
+#setup .mp{margin-top:0}#setup .mp-sum{display:none}
+.su-bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,rgba(8,7,9,.98) 70%,rgba(8,7,9,.85));border-top:1px solid rgba(215,178,90,.22)}
+.su-bar .btn{width:auto!important;flex:none;padding:14px 26px;margin:0}
+.su-sum{flex:1;min-width:0}.su-sum b{display:block;font:600 14px Cinzel,serif;color:#f1e3bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.su-sum small{display:block;font:500 11px Montserrat,sans-serif;color:#9d9483;margin-top:2px}
+#setup.on{display:flex;flex-direction:column;height:100vh;height:100dvh}#setup .page{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -850,12 +908,12 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
  <h1 onclick="proTap()" style="cursor:default">HEIRLINE</h1>
  <div class="deco"><i></i><span>ELARION · 2105</span><i></i></div>
  <p class="tag">The Onyx Order watches everything. Four Bloodlines want the city. Outplay your rivals, keep your Signal low, and build a Legacy nobody can take.</p>
- <button class="btn pri big" onclick="if(window.__plShown){setup('full')}else{window.__plShown=1;window.__plAfter=()=>setup('full');playPrologue()}"><span>Play</span></button>
- <div class="modes">
-  <button class="mode" id="starterBtn" onclick="setup('starter')"><b>Starter</b><small>Your first real game</small></button>
-  <button class="mode" onclick="setup('quick')"><b>Quick Match</b><small>1v1 · about 10 min</small></button>
-  <button class="mode" onclick="NET.open&&NET.open()"><b>Play Online</b><small>Ranked · friends or anyone</small></button>
-  <button class="mode" onclick="tutorial()"><b>Learn to Play</b><small>Guided first round</small></button>
+ <div class="playhub">
+  <div class="ph-new" id="phNew" style="display:none" onclick="tutorial()"><span class="ph-badge">Start here</span><b>Learn to Play</b><small>A guided first round. About 3 minutes.</small><span class="ph-go">›</span></div>
+  <button class="btn pri big ph-main" onclick="if(window.__plShown){setup()}else{window.__plShown=1;window.__plAfter=()=>setup();playPrologue()}"><span>Play</span></button>
+  <div class="ph-sub">Against the computer · pick your game next</div>
+  <button class="ph-online" onclick="NET.open&&NET.open()"><span class="ph-oi"><i></i></span><span><b>Play Online</b><small>Classic (ranked) or Casual · friends or anyone</small></span><span class="ph-go">›</span></button>
+  <button class="ph-learn" id="phLearn" onclick="tutorial()">New here? <u>Learn to play in 3 minutes</u></button>
  </div>
  <button class="btn" id="proBtn" style="display:none;width:min(340px,100%)" onclick="openPro()">Pro Training</button>
  <div class="prof" id="profBox" onclick="openRewards()"></div>
@@ -876,14 +934,20 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
  <div class="deckbar"><div class="cnt" id="dkCnt"></div><div class="btns" style="margin-top:8px;justify-content:flex-start;flex-wrap:wrap"><button class="btn ghost" id="dkAuto">Auto-fill</button><button class="btn ghost" id="dkClear">Clear</button><label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#e9dfc9"><input type="checkbox" id="dkUse"> Use my deck</label></div></div>
  <div id="dkList"></div></div></section>
 <section id="setup" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t" id="setupT">New Game</span><span class="ph"></span></div>
- <div class="page">
-  <h2>Choose your Bloodline</h2><div id="blList"></div>
-  <div id="rivBox"><h2>How many rivals?</h2>
-  <div class="seg" id="rivSeg"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3" class="sel">3</button></div>
-  <p class="big" style="margin:-8px 0 18px">Your rivals are played by the computer. Each one gets a different Bloodline.</p></div><p class="big" id="quickNote" style="display:none;margin:0 0 18px">One rival, 3 rounds, first to 30 Legacy. Everyone starts with 6 cards, 6 Gold and 3 Signal, so things heat up fast.</p>
-  <div id="diffBox" style="margin-bottom:18px"></div>
-  <button class="btn pri" style="width:100%" onclick="start()">Start the game</button>
- </div></section>
+ <div class="page su">
+  <div class="su-step"><span class="su-n">1</span><h3>Game</h3></div>
+  <div class="su-games" id="suGames"></div>
+  <div class="su-riv" id="rivBox"><span>Rivals</span><div class="su-seg" id="rivSeg"><button data-n="1">1</button><button data-n="2">2</button><button data-n="3" class="sel">3</button></div></div>
+  <div class="su-step"><span class="su-n">2</span><h3>Bloodline</h3><button class="su-rand" id="suRand">Surprise me</button></div>
+  <div class="su-bls" id="blList"></div>
+  <div class="su-det" id="blDet"></div>
+  <div class="su-step"><span class="su-n">3</span><h3>Options</h3></div>
+  <div id="diffBox"></div>
+  <p class="big" id="quickNote" style="display:none"></p>
+  <div style="height:96px"></div>
+ </div>
+ <div class="su-bar"><div class="su-sum" id="suSum"></div><button class="btn pri" onclick="suStart()">Start</button></div>
+</section>
 
 <section id="game" class="screen v2">
  <div class="bar gbar"><div class="gt"><span class="t">HEIRLINE</span><span class="ph" id="ph"></span></div><button class="ib" id="sndB" aria-label="Sound" onclick="SFX.toggle()"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg></button><button class="ib" aria-label="Log" onclick="showLog()"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg></button><button class="ib" aria-label="Rules" onclick="openRules()"><svg viewBox="0 0 24 24"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/></svg></button><button class="ib" aria-label="Quit" onclick="quit()"><svg viewBox="0 0 24 24"><path d="M14 4H6v16h8"/><path d="M11 12h10M17 8l4 4-4 4"/></svg></button></div>
@@ -922,14 +986,14 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&'
 const img=id=>`cards/${id}.jpg`;
 const BLINFO={Nyra:['Information','Sees hidden cards, reads hands, punishes bluffs.','ixa-archive-mind'],Obsidian:['Power','The strongest Heirs and the best defense. Slow start, hard to break.','obanor-iron-crown'],Velo:['Speed','Slips past the Order. Extra Challenges, lots of traps, low Signal.','seyo-ghost-runner'],Concord:['Alliances','Deals and votes. Wins Trials and gets paid when people work with it.','amare-unbroken-vote']};
 let pickBl='Nyra',nRiv=3,lastScreen='home',mode='full',coachOff=false;const seen={};
-function diffDraw(){let d='cardroom';try{d=localStorage.getItem('hl-diff')||'cardroom'}catch(e){}if(!GK[d]||GK[d].comp)d='cardroom';const box=$('#diffBox');box.innerHTML=modePicker(d,{casualOnly:1})+'<p class="big" style="font-size:12px;color:var(--muted);margin:8px 0 0">Games against the computer are always Casual. Classic (ranked) games are online.</p>';bindModePicker(box,d,k=>{try{localStorage.setItem('hl-diff',k)}catch(_){}diffDraw()})}
-function setup(m){mode=m;try{diffDraw();$('#diffBox').style.display=m==='starter'?'none':''}catch(e){}$('#setupT').textContent=m==='quick'?'Quick Match':m==='starter'?'Starter Game':'New Game';$('#rivBox').style.display=m==='quick'?'none':'';$('#quickNote').style.display=m==='quick'?'':'none';go('setup')}
+function diffDraw(){let d='cardroom';try{d=localStorage.getItem('hl-diff')||'cardroom'}catch(e){}if(!GK[d]||GK[d].comp)d='cardroom';const box=$('#diffBox');box.innerHTML=modePicker(d,{casualOnly:1});bindModePicker(box,d,k=>{try{localStorage.setItem('hl-diff',k)}catch(_){}diffDraw();try{suDraw()}catch(_){}})}
+
 function tutorial(){mode='tutorial';pickBl='Obsidian';document.querySelectorAll('.bl-opt').forEach(x=>x.classList.toggle('sel',x.dataset.b==='Obsidian'));start()}
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on');if(!['rulesScr','libScr'].includes(id))lastScreen=id}
 function closeOverlay(){go(lastScreen)}
-$('#blList').innerHTML=Object.entries(BLINFO).map(([b,[t,d,h]])=>`<button class="bl-opt${b===pickBl?' sel':''}" style="--c:${BL[b]}" data-b="${b}"><img src="${img(h)}" alt=""><div><b>${b}</b> · ${t}<small>${d}</small></div></button>`).join('');
-$('#blList').onclick=e=>{const b=e.target.closest('.bl-opt');if(!b)return;pickBl=b.dataset.b;document.querySelectorAll('.bl-opt').forEach(x=>x.classList.toggle('sel',x===b))};
-$('#rivSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;nRiv=+b.dataset.n;document.querySelectorAll('#rivSeg button').forEach(x=>x.classList.toggle('sel',x===b))};
+
+$('#blList').onclick=e=>{const b=e.target.closest('.su-bl');if(!b)return;pickBl=b.dataset.b;try{suDraw()}catch(_){}};
+$('#rivSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;nRiv=+b.dataset.n;document.querySelectorAll('#rivSeg button').forEach(x=>x.classList.toggle('sel',x===b));try{suDraw()}catch(_){}};
 
 /* ---------- modal plumbing ---------- */
 let mres=null;
@@ -1734,6 +1798,30 @@ if(HL_DISCORD_ON)document.querySelectorAll('.discBtn').forEach(b=>b.style.displa
 /* ---------- card zoom ---------- */
 function zoomCard(c){if(!c)return;document.getElementById('zoomCard')?.remove();const ab=HH()?'':((window.CTXT||{})[c.id]||'');const z=document.createElement('div');z.id='zoomCard';
  z.innerHTML=`<img src="${img(c.id)}" alt=""><b>${esc(c.name)}</b>${ab?`<p>${esc(ab)}</p>`:''}<small>Tap anywhere to close</small>`;z.onclick=()=>z.remove();document.body.appendChild(z)}
+
+/* ---------- setup v2 ---------- */
+const GAMES={quick:['Quick','1 rival · 3 rounds','~10 min'],full:['Full','1 to 3 rivals · 6 rounds','~30 min'],starter:['Starter','Simpler decks · learn the ropes','~20 min']};
+const BLX={Nyra:{d:3,chips:['Sees hidden cards','Reads hands','Punishes bluffs'],t:'Win by knowing more than everyone else. Peek at face-down cards, read hands and catch bluffs before they land.'},
+ Obsidian:{d:1,chips:['Strongest Heirs','Best defense','Slow start'],t:'Win by being hard to break. Big Heirs and tough defenses. A slow start, then hard to stop.'},
+ Velo:{d:2,chips:['Extra Challenges','Lots of traps','Low Signal'],t:'Win by moving fast and staying quiet. Extra Challenges, traps everywhere and a low Signal so the Order looks away.'},
+ Concord:{d:2,chips:['Deals and votes','Wins Trials','Paid by partners'],t:'Win by working the room. Make deals, swing votes, win Trials and get paid when people work with you.'}};
+const DIFF=['','Easy to pick up','Medium','Hard to master'];
+function suDraw(){const p=(typeof prog==='function')?prog():{by:{},games:0};
+ $('#suGames').innerHTML=Object.entries(GAMES).map(([k,[n,a,t]])=>`<button class="su-g${k===mode?' sel':''}" data-m="${k}">${k==='starter'&&(p.games||0)<3?'<span class="tag">New players</span>':''}<b>${n}</b><small>${a}</small><em>${t}</em></button>`).join('');
+ $('#rivBox').style.display=mode==='quick'?'none':'';
+ $('#blList').innerHTML=Object.entries(BLINFO).map(([b,[t,,h]])=>`<button class="su-bl${b===pickBl?' sel':''}" style="--c:${BL[b]}" data-b="${b}"><img src="${img(h)}" alt=""><span><b>${b}</b><small>${t}</small></span></button>`).join('');
+ const x=BLX[pickBl],w=(p.by&&p.by[pickBl])||0;
+ $('#blDet').style.setProperty('--c',BL[pickBl]);
+ $('#blDet').innerHTML=`<p>${x.t}</p><div class="su-chips">${x.chips.map(c=>`<i>${c}</i>`).join('')}</div><div class="su-meta"><span>${DIFF[x.d]}<span class="su-dots" style="--c:${BL[pickBl]}">${[1,2,3].map(i=>`<i class="${i<=x.d?'on':''}"></i>`).join('')}</span></span><span>${w?`You've won ${w} with ${pickBl}`:`No wins with ${pickBl} yet`}</span></div>`;
+ let blind=false;try{blind=localStorage.getItem('hl-diff')==='table4'}catch(e){}
+ $('#suSum').innerHTML=`<b>${GAMES[mode][0]} · ${pickBl}</b><small>${mode==='quick'?'1 rival':nRiv+' rival'+(nRiv>1?'s':'')} · ${mode==='starter'?'Casual':blind?'Casual Blind':'Casual'}</small>`;
+ $('#diffBox').style.display=mode==='starter'?'none':'';
+ try{localStorage.setItem('hl-lastmode',mode)}catch(e){}}
+function suStart(){start()}
+function setup(m){if(!m){try{m=localStorage.getItem('hl-lastmode')}catch(e){}if(!GAMES[m]){const p=(typeof prog==='function')?prog():{games:0};m=(p.games||0)<3?'starter':'quick'}}mode=m;$('#setupT').textContent='New Game';try{diffDraw()}catch(e){}suDraw();go('setup');$('#setup .page').scrollTop=0}
+$('#suGames').onclick=e=>{const b=e.target.closest('.su-g');if(!b)return;mode=b.dataset.m;suDraw()};
+$('#suRand').onclick=()=>{const k=Object.keys(BLINFO).filter(b=>b!==pickBl);pickBl=k[Math.floor(Math.random()*k.length)];suDraw()};
+(function(){const tick=()=>{try{const p=prog(),n=$('#phNew'),l=$('#phLearn');const fresh=(p.games||0)===0;n.style.display=fresh?'':'none';l.style.display=fresh?'none':''}catch(e){}};tick();new MutationObserver(tick).observe($('#home'),{attributes:true,attributeFilter:['class']})})();
 /* ---------- settings screen ---------- */
 (function(){try{const v=localStorage.getItem('hl-speed');window.HL_SPEED=v?+v:1}catch(e){window.HL_SPEED=1}})();
 function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!!(window.HLAcct&&HLAcct.ok),u=web&&HLAcct.user;
