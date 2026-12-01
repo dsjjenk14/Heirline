@@ -296,6 +296,17 @@ body.bk-bl-Concord img[src*="cards/back"],.bk-bl-Concord{filter:sepia(1) hue-rot
 #setup .mp-sw b{font-family:Cinzel,serif;color:var(--gold2)}
 #setup .mp-q{margin-top:0!important}
 .su-bar .btn{border-radius:0!important;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+
+/* reviews */
+.rv-avg{display:flex;align-items:center;gap:12px;margin:0 0 14px}.rv-avg b{font:700 34px Cinzel,serif;color:var(--gold2)}.rv-avg small{color:var(--muted);font-size:12px;display:block}
+.rv-st{color:var(--gold2);letter-spacing:2px;font-size:15px}.rv-st i{font-style:normal;color:#4a4335}
+.rv-form{background:rgba(20,18,22,.75);box-shadow:inset 0 0 0 1px rgba(215,178,90,.25);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);padding:14px;margin:0 0 18px}
+.rv-pick{display:flex;gap:6px;margin:6px 0 12px}.rv-pick button{background:none;border:0;font-size:30px;line-height:1;color:#4a4335;cursor:pointer;padding:2px}.rv-pick button.on{color:var(--gold2)}
+.rv-form textarea{width:100%;min-height:90px;background:#0e0d10;border:1px solid var(--line);border-radius:8px;color:#efe4c8;padding:10px;font:14px/1.5 Montserrat,sans-serif;resize:vertical}
+.rv-form small{display:block;color:var(--muted);font-size:11.5px;margin:8px 0 10px}
+.rv-item{padding:12px 2px;border-top:1px solid rgba(215,178,90,.14)}.rv-item p{margin:6px 0 4px;color:#e3d9c4;font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.rv-item small{color:#8d826d;font-size:11px}
+.rv-item .acts{display:flex;gap:8px;margin-top:8px}.rv-item .acts button{width:auto;padding:7px 14px;margin:0;font-size:11px}
+.rv-pend{font:700 9px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#3a2c12;color:var(--gold2);padding:2px 6px;border-radius:4px;margin-left:8px}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -969,12 +980,13 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
  <button class="btn pri big" onclick="if(window.__plShown){setup()}else{window.__plShown=1;window.__plAfter=()=>setup();playPrologue()}"><span>Play</span></button>
  <button class="btn" id="proBtn" style="display:none;width:min(340px,100%)" onclick="openPro()">Pro Training</button>
  <div class="prof" id="profBox" onclick="openRewards()"></div>
- <div class="arch"><div class="arch-h">THE ARCHIVE</div><div class="arch-g"><button onclick="openLore()"><i>I</i>The Books</button><button onclick="openStats()"><i>IV</i>Stats</button><button onclick="openLib()"><i>II</i>Cards</button><button onclick="openRules()"><i>V</i>Rulebook</button><button onclick="openDecks()"><i>III</i>My Decks</button><button onclick="openRewards()"><i>VI</i>Rewards</button></div></div><div class="foot"><button onclick="openSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button><button id="acctH" onclick="openAccount()" style="display:none"><span>Sign in</span><b class="ar">→</b></button></div><div class="legal"><button onclick="openInfo('faq')">FAQ</button><button onclick="openInfo('terms')">Terms</button><button onclick="openInfo('privacy')">Privacy</button><button class="discBtn" style="display:none" onclick="window.open(HL_DISCORD,'_blank')">Discord</button></div><div class="sig">HEIRLINE-GAME.COM</div>
+ <div class="arch"><div class="arch-h">THE ARCHIVE</div><div class="arch-g"><button onclick="openLore()"><i>I</i>The Books</button><button onclick="openStats()"><i>IV</i>Stats</button><button onclick="openLib()"><i>II</i>Cards</button><button onclick="openRules()"><i>V</i>Rulebook</button><button onclick="openDecks()"><i>III</i>My Decks</button><button onclick="openRewards()"><i>VI</i>Rewards</button></div></div><div class="foot"><button onclick="openSettings()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</button><button id="acctH" onclick="openAccount()" style="display:none"><span>Sign in</span><b class="ar">→</b></button></div><div class="legal"><button onclick="openReviews()">Reviews</button><button onclick="openInfo('faq')">FAQ</button><button onclick="openInfo('terms')">Terms</button><button onclick="openInfo('privacy')">Privacy</button><button class="discBtn" style="display:none" onclick="window.open(HL_DISCORD,'_blank')">Discord</button></div><div class="sig">HEIRLINE-GAME.COM</div>
 </div></section>
 <section id="infoScr" class="screen"><div class="bar"><button onclick="go(window.__infoFrom||'home')">Back</button><span class="t" id="infoT">FAQ</span><span class="ph"></span></div><div class="page" id="infoBody"></div></section>
 <section id="rwScr" class="screen"><div class="bar"><button onclick="go(window.__rwFrom||'home')">Back</button><span class="t">Rewards</span><span class="ph"></span></div><div class="page" id="rwBody"></div></section>
 <section id="lbScr" class="screen"><div class="bar"><button onclick="go(window.__lbFrom||'home')">Back</button><span class="t">Leaderboard</span><span class="ph"></span></div><div class="page" id="lbBody"></div></section>
 <section id="ownScr" class="screen"><div class="bar"><button onclick="go('setScr')">Back</button><span class="t">Owner dashboard</span><span class="ph"></span></div><div class="page" id="owBody"></div></section>
+<section id="rvScr" class="screen"><div class="bar"><button onclick="go(window.__rvFrom||'home')">Back</button><span class="t">Reviews</span><span class="ph"></span></div><div class="page" id="rvBody"></div></section>
 <section id="setScr" class="screen"><div class="bar"><button onclick="go('home')">Back</button><span class="t">Settings</span><span class="ph"></span></div><div class="page" id="setBody"></div></section>
 
 <section id="loreScr" class="screen"><div class="bar"><button onclick="loreBack()">Back</button><span class="t">The Book of Elarion</span><span class="ph"></span></div><div class="page" id="loreBody"></div><div class="bk-nav" id="loreNav"></div></section>
@@ -1838,6 +1850,7 @@ const HL_PRIV=`<p class="upd">Last updated ${HL_UPDATED}</p>
 <h3>If you create an account</h3><p>When you sign up, we store your email address, the display name you pick and a copy of your saved progress (the same information listed above). We use this only to sign you in and to bring your progress back on any device. Your password is handled by our sign-in provider and is stored in scrambled form. We cannot see it.</p>
 <h3>Online games</h3><p>Online rooms connect players directly to each other. To set up that connection, your browser shares technical connection details, including your IP address, with the other players in your room and with the public relay servers that help players find each other. Your display name and your moves are shared with the people in your room. We do not keep a record of your online games.</p>
 <h3>Basic visit counts</h3><p>To see how many people play, the website records anonymous visits: a random ID stored in your browser (not your name or email), the time, whether you are on a phone or computer, your time zone, the site that linked you here, and when a game starts or ends. Only the game's owner can see these counts. If your browser has Do Not Track turned on, nothing is recorded.</p>
+<h3>Reviews</h3><p>If you leave a review, we store your star rating and what you wrote, with the date. We do not store your name, email or account with it. Reviews may be shown publicly after we check them.</p>
 <h3>Leaderboard</h3><p>If you sign in and set a display name, your display name, level, wins and ranks appear on the public leaderboard. Your email is never shown. Sign out or ask us to delete your account to remove your row.</p>
 <h3>What we do not do</h3><p>We do not show ads. We do not use advertising cookies. We do not sell or rent your information, and we do not share it with anyone for marketing.</p>
 <h3>Services we rely on</h3><p>The website is hosted on GitHub Pages. Accounts and online saves are run on Supabase. Fonts are loaded from Google Fonts. Like any website host, these services may see basic technical information, such as your IP address and browser type, when your device connects to them. Each has its own privacy policy.</p>
@@ -1924,9 +1937,30 @@ async function openOwner(){const A=window.HLAcct;if(!(A&&A.isOwner))return;go('o
  <div class="ow-h">Time zones</div>${tbl(count(opens,r=>(r.tz||'').replace(/_/g,' ')),opens.length||1)}
  <div class="ow-h">What they played</div>${tbl(count(games,r=>{const i=r.info||{};return `${i.mode||'?'}${i.blind?' Blind':''} · ${i.bl||''}`}),games.length||1)}
  <div class="ow-h">Games finished</div><p class="big" style="font-size:13px">${ends.length} finished, ${ends.filter(r=>r.info&&r.info.won).length} won by the player.</p>
+ <div class="ow-h">Reviews</div><div id="owRev"><p class="big" style="font-size:12.5px">Loading…</p></div>
  <div class="ow-h">Signed-in players</div><p class="big" style="font-size:13px">${new Set(rows.filter(r=>r.user_id).map(r=>r.user_id)).size} accounts were active in this window.</p>`;
- $('#owRange').onclick=e=>{const b=e.target.closest('button');if(b){owDays=+b.dataset.d;openOwner()}}}
+ $('#owRange').onclick=e=>{const b=e.target.closest('button');if(b){owDays=+b.dataset.d;openOwner()}};ownerReviews()}
 function hlTrack(ev,info){try{window.HLAcct&&HLAcct.track&&HLAcct.track(ev,info)}catch(e){}}
+
+/* ---------- anonymous reviews ---------- */
+const rvStars=n=>`<span class="rv-st">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`;
+const rvWhen=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+let rvPick=0;
+async function openReviews(){if(!$('#rvScr').classList.contains('on')){window.__rvFrom=document.querySelector('.screen.on')?.id||'home';go('rvScr')}
+ const A=window.HLAcct,web=!!(A&&A.ok);let last=0;try{last=+localStorage.getItem('hl-rv-at')||0}catch(e){}const wait=Date.now()-last<864e5;
+ $('#rvBody').innerHTML=!web?`<p class="big">Reviews live on <b>heirline-game.com</b>. Open the game there to read them or leave one.</p>`:
+ `<div id="rvTop"></div><div class="rv-form">${wait?`<b style="color:var(--gold2);font-family:Cinzel,serif">Thank you for your review.</b><small style="margin-bottom:0">It will show up here once it has been checked. You can leave another one tomorrow.</small>`:`<b style="color:var(--gold2);font-family:Cinzel,serif">Leave a review</b><div class="rv-pick" id="rvPick">${[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-label="${n} star${n>1?'s':''}">★</button>`).join('')}</div><textarea id="rvText" maxlength="600" placeholder="What did you think? What should change?"></textarea><small>Anonymous. No name, email or account. Reviews show up after they are checked.</small><button class="btn pri" id="rvSend">Post review</button><p class="big" id="rvMsg" style="margin:8px 0 0;font-size:12.5px;color:#ffb3bf"></p>`}</div><div id="rvList"><p class="big">Loading…</p></div>`;
+ if(!web)return;
+ if(!wait){rvPick=0;$('#rvPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;rvPick=+b.dataset.n;$('#rvPick').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.n<=rvPick))};
+  $('#rvSend').onclick=async()=>{const t=$('#rvText').value.trim();if(!rvPick){$('#rvMsg').textContent='Tap a star rating first.';return}$('#rvSend').disabled=true;try{await A.reviewAdd(rvPick,t);try{localStorage.setItem('hl-rv-at',Date.now())}catch(e){}hlTrack('review',{stars:rvPick});openReviews()}catch(e){$('#rvSend').disabled=false;$('#rvMsg').textContent="Couldn't send your review. Check your connection and try again."}}}
+ try{const L=await A.reviewsList(false);const avg=L.length?(L.reduce((a,r)=>a+r.stars,0)/L.length):0;
+  $('#rvTop').innerHTML=L.length?`<div class="rv-avg"><b>${avg.toFixed(1)}</b><span>${rvStars(Math.round(avg))}<small>${L.length} review${L.length===1?'':'s'}</small></span></div>`:'';
+  $('#rvList').innerHTML=L.length?L.map(r=>`<div class="rv-item">${rvStars(r.stars)}${r.body?`<p>${esc(r.body)}</p>`:''}<small>${rvWhen(r.at)} · Anonymous player</small></div>`).join(''):`<p class="big" style="color:var(--muted)">No reviews yet. Be the first.</p>`}
+ catch(e){$('#rvList').innerHTML=`<p class="big" style="color:var(--muted)">Couldn't load reviews right now.</p>`}}
+async function ownerReviews(){const A=window.HLAcct,box=document.getElementById('owRev');if(!box)return;try{const L=await A.reviewsList(true);const pend=L.filter(r=>!r.approved).length;
+  box.innerHTML=`<p class="big" style="font-size:12.5px">${L.length} total, ${pend} waiting for you. Approved reviews are public. Nobody else sees the rest.</p>`+(L.map(r=>`<div class="rv-item">${rvStars(r.stars)}${r.approved?'':'<span class="rv-pend">Waiting</span>'}${r.body?`<p>${esc(r.body)}</p>`:''}<small>${rvWhen(r.at)}</small><div class="acts">${r.approved?`<button class="btn" data-a="hide" data-id="${r.id}">Hide</button>`:`<button class="btn pri" data-a="ok" data-id="${r.id}">Approve</button>`}<button class="btn ghost" data-a="del" data-id="${r.id}">Delete</button></div></div>`).join('')||'');
+  box.onclick=async e=>{const b=e.target.closest('button[data-a]');if(!b)return;b.disabled=true;try{if(b.dataset.a==='del')await A.reviewDel(+b.dataset.id);else await A.reviewSet(+b.dataset.id,b.dataset.a==='ok')}catch(_){}ownerReviews()}}
+ catch(e){box.innerHTML=`<p class="big" style="font-size:12.5px">Couldn't load reviews: ${esc(e.message||'error')}</p>`}}
 /* ---------- settings screen ---------- */
 (function(){try{const v=localStorage.getItem('hl-speed');window.HL_SPEED=v?+v:1}catch(e){window.HL_SPEED=1}})();
 function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!!(window.HLAcct&&HLAcct.ok),u=web&&HLAcct.user;
@@ -1941,11 +1975,11 @@ function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!
  <div class="sg"><h4>Look</h4>${row('sBack','Rewards and looks','Card backs, tables, crests and level rewards','›')}</div>
  <div class="sg"><h4>Help</h4>${row('sHow','How to Play','The 60-second version','›')}${row('sPro','Watch the prologue','About a minute, sound on','›')}${row('sRules','Rulebook','Every rule in one place','›')}</div>
  ${window.HLAcct&&HLAcct.isOwner?`<div class="sg"><h4>Owner</h4>${row('sOwn','Owner dashboard','Who is visiting and playing. Only you see this.','›')}</div>`:''}
- <div class="sg"><h4>About</h4>${row('sFaq','FAQ','Answers to common questions','›')}${row('sTerms','Terms of Use','','›')}${row('sPriv','Privacy Policy','What the game saves and why','›')}${HL_DISCORD_ON?row('sDisc','Join the Discord','Find people to play with, share decks and report bugs','›'):''}${row('sMail','Contact us',HL_CONTACT,'›')}</div>
+ <div class="sg"><h4>About</h4>${row('sRev','Review the game','Anonymous. Tell us what you think.','›')}${row('sFaq','FAQ','Answers to common questions','›')}${row('sTerms','Terms of Use','','›')}${row('sPriv','Privacy Policy','What the game saves and why','›')}${HL_DISCORD_ON?row('sDisc','Join the Discord','Find people to play with, share decks and report bugs','›'):''}${row('sMail','Contact us',HL_CONTACT,'›')}</div>
  <p class="big" style="text-align:center;font-size:11px;color:var(--muted);margin:20px 0 6px">HEIRLINE · heirline-game.com</p>`;
  const b=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
  b('sAcct',()=>openAccount());b('sSfx',()=>{SFX.setSfx(!SFX.on);openSettings()});b('sMus',()=>{SFX.setMusic(!SFX.music);openSettings()});
- b('sGet',()=>saveExport());b('sLoad',()=>saveImport());b('sBack',()=>openProfile());b('sHow',()=>openHowTo());b('sPro',()=>playPrologue());b('sRules',()=>openRules());b('sOwn',()=>openOwner());b('sFaq',()=>openInfo('faq'));b('sTerms',()=>openInfo('terms'));b('sPriv',()=>openInfo('privacy'));b('sDisc',()=>window.open(HL_DISCORD,'_blank'));b('sMail',()=>{location.href='mailto:'+HL_CONTACT});
+ b('sGet',()=>saveExport());b('sLoad',()=>saveImport());b('sBack',()=>openProfile());b('sHow',()=>openHowTo());b('sPro',()=>playPrologue());b('sRules',()=>openRules());b('sOwn',()=>openOwner());b('sRev',()=>openReviews());b('sFaq',()=>openInfo('faq'));b('sTerms',()=>openInfo('terms'));b('sPriv',()=>openInfo('privacy'));b('sDisc',()=>window.open(HL_DISCORD,'_blank'));b('sMail',()=>{location.href='mailto:'+HL_CONTACT});
  document.querySelectorAll('#setBody .seg3 button').forEach(x=>x.onclick=()=>{window.HL_SPEED=+x.dataset.v;try{localStorage.setItem('hl-speed',x.dataset.v)}catch(e){}openSettings()});
  if(!$('#setScr').classList.contains('on'))go('setScr')}
 

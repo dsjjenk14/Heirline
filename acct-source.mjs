@@ -32,9 +32,14 @@ async function lbPush(){if(!user||!sb)return;const nm=(user.user_metadata&&user.
   const row={user_id:user.id,name:nm.slice(0,24),classic:c&&c.season===season?rs(c):0,classic_rank:c&&c.season===season?rn(c):'Unsworn',blind:b&&b.season===season?rs(b):0,blind_rank:b&&b.season===season?rn(b):'Unsworn',level:p.xp?Math.min(20,Math.floor(p.xp/1000)+1):1,xp:p.xp||0,wins:p.wins||0,games:p.games||0,season,updated_at:new Date().toISOString()}
   const {error}=await sb.from('leaderboard').upsert(row);if(error)console.warn('leaderboard',error.message)}
 async function lbTop(col,season){if(!sb)throw new Error('offline');let q=sb.from('leaderboard').select('user_id,name,classic,classic_rank,blind,blind_rank,level,xp,wins,games,season').order(col,{ascending:false}).limit(100);if(season)q=q.eq('season',season);const {data,error}=await q;if(error)throw error;return data||[]}
+// ---------- anonymous reviews ----------
+async function reviewAdd(stars,body){if(!sb)throw new Error('offline');const {error}=await sb.from('reviews').insert({stars:Math.max(1,Math.min(5,stars|0)),body:String(body||'').trim().slice(0,600)});if(error)throw error}
+async function reviewsList(all){if(!sb)throw new Error('offline');let q=sb.from('reviews').select('id,at,stars,body,approved').order('at',{ascending:false}).limit(200);if(!all)q=q.eq('approved',true);const {data,error}=await q;if(error)throw error;return data||[]}
+async function reviewSet(id,approved){const {error}=await sb.from('reviews').update({approved}).eq('id',id);if(error)throw error}
+async function reviewDel(id){const {error}=await sb.from('reviews').delete().eq('id',id);if(error)throw error}
 async function ownerData(days){if(!owner)throw new Error('not owner');const since=new Date(Date.now()-days*864e5).toISOString();let all=[],from=0;for(;;){const {data,error}=await sb.from('visits').select('at,vid,ev,ref,dev,tz,app,info,user_id').gte('at',since).order('at',{ascending:false}).range(from,from+999);if(error)throw error;all=all.concat(data||[]);if(!data||data.length<1000||all.length>=20000)break;from+=1000}return all}
 const A={
-  ok:false,get user(){return user},get isOwner(){return owner},onChange(f){subs.push(f);f(user)},track,lbPush,lbTop,ownerData,
+  ok:false,get user(){return user},get isOwner(){return owner},onChange(f){subs.push(f);f(user)},track,lbPush,lbTop,ownerData,reviewAdd,reviewsList,reviewSet,reviewDel,
   async init(){if(window.claude&&window.claude.use)return; // inside Claude: accounts live on the website version
     try{sb=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});A.ok=true}catch(e){return}
     const {data}=await sb.auth.getSession();user=data.session?data.session.user:null
