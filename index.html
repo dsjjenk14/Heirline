@@ -1054,7 +1054,12 @@ let mres=null;
 
 /* ---------- sound ---------- */
 const SFX=(()=>{let ctx=null,on=true,mus=true;try{on=localStorage.getItem('hl-snd')!=='0';mus=localStorage.getItem('hl-mus')!=='0'}catch(e){}
- const ac=()=>{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A()}if(ctx.state==='suspended')ctx.resume();return ctx};
+ let unl=false,keep=null;
+ const unlock=()=>{if(unl)return;unl=true;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  try{keep=new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=');keep.loop=true;keep.setAttribute('playsinline','');keep.volume=0.01;const pr=keep.play();if(pr&&pr.catch)pr.catch(()=>{unl=false})}catch(e){}};
+ const ac=()=>{if(!ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A()}if(ctx.state!=='running')ctx.resume().catch(()=>{});return ctx};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})});
+ ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>{unlock();const c=ac();if(c&&c.state!=='running')c.resume().catch(()=>{})},{capture:true,passive:true}));
  function noise(t,dur,f,q,vol,type='bandpass'){const c=ac();if(!c)return;const n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.5);
   const s=c.createBufferSource();s.buffer=b;const fl=c.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=c.createGain();g.gain.value=vol;s.connect(fl).connect(g).connect(c.destination);s.start(c.currentTime+t)}
  function thump(t,f,vol){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(f,c.currentTime+t);o.frequency.exponentialRampToValueAtTime(f*.45,c.currentTime+t+.12);g.gain.setValueAtTime(vol,c.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+.16);o.connect(g).connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+.2)}
