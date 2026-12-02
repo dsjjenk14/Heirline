@@ -572,6 +572,8 @@ body{background:#0a090c}
 #home .deco{display:flex;align-items:center;gap:12px;width:min(320px,90%);color:var(--gold);font:700 10px Montserrat,sans-serif;letter-spacing:.35em}
 #home .deco i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 #home .deco i:last-child{background:linear-gradient(270deg,transparent,var(--gold))}
+#home .eaTag{margin:-4px 0 2px;padding:1px;border:0;background:linear-gradient(90deg,#8a6d2b,var(--gold),#8a6d2b);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);cursor:pointer}
+#home .eaTag span{display:block;padding:5px 18px;background:#0d0b08;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);color:var(--gold);font:700 9px Montserrat,sans-serif;letter-spacing:.3em}
 #home .tag{font-size:13px;max-width:320px;margin:0 0 6px}
 #home .btn.big{width:min(340px,100%);padding:18px;font-size:17px;letter-spacing:.3em}
 #home .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(340px,100%)}
@@ -991,6 +993,7 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
  <div class="crest" aria-hidden="true"><img src="crest.png" alt="" style="width:100%;height:100%;display:block"></div>
  <h1 onclick="proTap()" style="cursor:default">HEIRLINE</h1>
  <div class="deco"><i></i><span>ELARION · 2105</span><i></i></div>
+ <button class="eaTag" onclick="openInfo('faq')" aria-label="Early Access, tap for details"><span>EARLY ACCESS</span></button>
  <button class="btn pri big" onclick="if(window.__plShown){setup()}else{window.__plShown=1;window.__plAfter=()=>setup();playPrologue()}"><span>Play</span></button>
  <button class="btn" id="proBtn" style="display:none;width:min(340px,100%)" onclick="openPro()">Pro Training</button>
  <div class="ownAlert" id="ownAlert" style="display:none" onclick="openOwner()"></div><div class="prof" id="profBox" onclick="openRewards()"></div>
@@ -1822,6 +1825,7 @@ setTimeout(()=>{if(window.HLAcct)HLAcct.onChange(()=>{acctLabel();try{ownerAlert
 const HL_DISCORD_ON=false,HL_DISCORD='https://discord.gg/GmnFr4ZCG',HL_CONTACT='hello@heirline-game.com',HL_UPDATED='December 1, 2026';
 const HL_FAQ=[
 ['The game',[
+ ['What does Early Access mean?','Heirline is brand new and still growing. You can play everything now, but you may run into the odd bug, and cards, ranks and rewards may get balanced as more people play. Your progress is saved and stays with you. If something looks wrong, email hello@heirline-game.com.'],
  ['What is Heirline?','Heirline is a strategy card game for 2 to 4 players set in Elarion, a city run by the Onyx Order in the year 2105. Four Bloodlines fight for control. You play Heirs, pull off Schemes, answer with Cover-Ups and try to build the most Legacy without letting your Signal climb so high that the Order raids you.'],
  ['How long does a game take?','A Quick Match against one rival is about 10 minutes. A full game with 3 rivals usually runs 25 to 40 minutes, depending on how long people think about their moves. You can speed the computer players up in Settings under Game speed.'],
  ['I have never played a card game like this. Where do I start?','Tap Learn to Play on the home screen. It walks you through a real first round and explains each step as it comes up. After that, try a Starter game, which uses simpler decks. The 60-second How to Play is good if you just want the big picture.'],
