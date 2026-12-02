@@ -1,4 +1,4 @@
-# HEIRLINE
+# HEIRLINE™
 
 A 2 to 4 player strategy card game of Bloodlines, secrets and Signal, set in the city of Elarion.
 

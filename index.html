@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>HEIRLINE</title>
+<title>HEIRLINE™</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -537,6 +537,7 @@ table.t{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}table.t 
 .bk-nav button{flex:0 1 160px}
 .bk-nav .pg{color:var(--muted);font-size:12px;min-width:56px;text-align:center}
 
+#home h1 .tm{font:600 13px Montserrat,sans-serif;letter-spacing:0;vertical-align:top;position:relative;top:6px;margin-left:2px;-webkit-text-fill-color:#c9a24a;color:#c9a24a}
 /* ===== HEIRLINE skin v2: onyx and gold deco ===== */
 :root{--gold:#d7b25a;--gold2:#f1d993;--goldD:#8a6420;--line:#3b3222;--panel:#141217;--glass:rgba(20,18,24,.78)}
 body{background:#0a090c}
@@ -991,7 +992,7 @@ body.bk-ice img[src*="cards/back"],.bk-ice{filter:grayscale(.6) hue-rotate(160de
 <div id="prologue"><video id="plVid" playsinline preload="auto" src="prologue/heirline-prologue.mp4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;z-index:2;display:none"></video><div class="pl-img" id="plA"></div><div class="pl-img" id="plB"></div><div class="pl-vig"></div><div class="pl-bar t"></div><div class="pl-bar b"></div><div class="pl-txt" id="plTxt"></div><div class="pl-title" id="plTitle"><h1>HEIRLINE</h1><p>Every family has a line. Only one will hold.</p></div><button class="pl-skip" id="plSkip">Skip</button><div class="pl-start" id="plStart"><h2>PROLOGUE</h2><p>About a minute · sound on</p><button class="btn pri" id="plGo">Watch</button><button class="btn ghost" id="plHow" onclick="$('#howto').style.zIndex=10001;openHowTo()">How to play · 60 sec</button><button class="btn ghost" id="plNo">Skip to the game</button></div></div>
 <section id="home" class="screen on"><div class="veil">
  <div class="crest" aria-hidden="true"><img src="crest.png" alt="" style="width:100%;height:100%;display:block"></div>
- <h1 onclick="proTap()" style="cursor:default">HEIRLINE</h1>
+ <h1 onclick="proTap()" style="cursor:default">HEIRLINE<sup class="tm">™</sup></h1>
  <div class="deco"><i></i><span>ELARION · 2105</span><i></i></div>
  <button class="eaTag" onclick="openInfo('faq')" aria-label="Early Access, tap for details"><span>EARLY ACCESS</span></button>
  <button class="btn pri big" onclick="if(window.__plShown){setup()}else{window.__plShown=1;window.__plAfter=()=>setup();playPrologue()}"><span>Play</span></button>
@@ -1588,7 +1589,7 @@ function bondName(k){return(Object.values(C).find(c=>c.id.startsWith(k))||{}).na
 function openRules(){$('#twinTxt').textContent=TWIN_TXT;$('#twinList').innerHTML='<table>'+TWINS.map(t=>`<tr><td><b>${t[2]}</b></td><td>${[t[0],t[1]].map(k=>{const c=Object.values(C).find(c=>c.id.startsWith(k));return c.name.split(',')[0]+' ('+c.bl+')'}).join(' and ')}</td></tr>`).join('')+'</table>';$('#comboList').innerHTML='<table>'+COMBOS.map(cb=>`<tr><td><b>${cb.name}</b><br><small style="color:var(--muted)">${cb.bl}</small></td><td>${cb.req.map(r=>(r[0]==='board'?'Have '+C[r[1]].name.split(',')[0]+' on your board':'Play '+C[r[1]].name)).join(' + ')}. ${cb.txt}</td></tr>`).join('')+'</table>';go2('rulesScr');$('#rulesScr .page').scrollTop=0}
 $('#rulesBody').innerHTML=`
 <div class="toc">${[['Quick start','rq']].concat(['Goal','Setup','A round','Your turn','Card types','Challenges','Chains','Blood Ties','Ascension','The Council','Trials','Being Marked','Signal','Events','Scoring','Agendas','Glossary'].map((s,i)=>[s,'r'+i])).map(([s,id])=>`<a href="#${id}" onclick="event.preventDefault();document.getElementById('${id}').scrollIntoView({behavior:'smooth'})">${s}</a>`).join('')}</div>
-<p>Elarion, 2105. The Onyx Order runs the city and watches everyone through the Veyl. Four Bloodlines are fighting to take it over without getting crushed. That's HEIRLINE.</p>
+<p>Elarion, 2105. The Onyx Order runs the city and watches everyone through the Veyl. Four Bloodlines are fighting to take it over without getting crushed. That's HEIRLINE™.</p>
 <h3 id="rq">Quick start: your first turn, step by step</h3>
 <ol><li><b>Read the table.</b> Rivals sit along the top with their Gold, Signal and Legacy. The middle is the board: rival Heirs above the line, yours below it. Your hand is along the bottom. Swipe it sideways when it's full.</li>
 <li><b>Draw.</b> You draw 2 cards automatically at the start of your turn.</li>
@@ -2003,7 +2004,7 @@ function openSettings(){const on=SFX.on,mu=SFX.music,sp=window.HL_SPEED||1,web=!
  <div class="sg"><h4>Help</h4>${row('sHow','How to Play','The 60-second version','›')}${row('sPro','Watch the prologue','About a minute, sound on','›')}${row('sRules','Rulebook','Every rule in one place','›')}</div>
  ${window.HLAcct&&HLAcct.isOwner?`<div class="sg"><h4>Owner</h4>${row('sOwn','Owner dashboard','Who is visiting and playing. Only you see this.','›')}</div>`:''}
  <div class="sg"><h4>About</h4>${row('sRev','Review the game','Anonymous. Tell us what you think.','›')}${row('sFaq','FAQ','Answers to common questions','›')}${row('sTerms','Terms of Use','','›')}${row('sPriv','Privacy Policy','What the game saves and why','›')}${HL_DISCORD_ON?row('sDisc','Join the Discord','Find people to play with, share decks and report bugs','›'):''}${row('sMail','Contact us',HL_CONTACT,'›')}</div>
- <p class="big" style="text-align:center;font-size:11px;color:var(--muted);margin:20px 0 6px">HEIRLINE · heirline-game.com</p>`;
+ <p class="big" style="text-align:center;font-size:11px;color:var(--muted);margin:20px 0 6px">HEIRLINE™ · heirline-game.com</p>`;
  const b=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
  b('sAcct',()=>openAccount());b('sSfx',()=>{SFX.setSfx(!SFX.on);openSettings()});b('sMus',()=>{SFX.setMusic(!SFX.music);openSettings()});
  b('sGet',()=>saveExport());b('sLoad',()=>saveImport());b('sBack',()=>openProfile());b('sHow',()=>openHowTo());b('sPro',()=>playPrologue());b('sRules',()=>openRules());b('sOwn',()=>openOwner());b('sRev',()=>openReviews());b('sFaq',()=>openInfo('faq'));b('sTerms',()=>openInfo('terms'));b('sPriv',()=>openInfo('privacy'));b('sDisc',()=>window.open(HL_DISCORD,'_blank'));b('sMail',()=>{location.href='mailto:'+HL_CONTACT});
