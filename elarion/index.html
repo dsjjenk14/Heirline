@@ -465,13 +465,13 @@ function ageUp(){
  if(ch(dp))Q.push(['die']);
  // random events
  const n=S.monthly?0:(a<4?0:a<12?1:rr(1,2));for(let i=0;i<n;i++){const e=rollEv();if(e&&!Q.some(q=>q[1]===e.id))Q.push(['ev',e.id])}
- if(!S.log[0]||S.log[0].y!==S.y)L(pick(quietYear(a)));
+ if(!S.log[0]||S.log[0].y!==S.y){S.flags.qy=S.flags.qy||[];let pool=quietYear(a).filter(t=>!S.flags.qy.includes(t));if(!pool.length)pool=[`Nothing big happens this year, and I don't mind.`];const t=pick(pool);S.flags.qy.push(t);if(S.flags.qy.length>40)S.flags.qy.shift();L(t)}
  save();render();runQ();
 }
 function quietYear(a){const B=BLS[S.bl];
  if(a<4)return[`I learn to walk by holding on to everybody's knees.`,`I say a word nobody can understand, and everybody claims it was their name.`,`I fall asleep in a different lap every night.`];
- if(a<12)return[`I spend the year running up and down the steps with the other kids on the cliff.`,`I lose a tooth in a piece of bread and get two coppers for it.`,`I learn every shortcut between our house and the market.`];
- if(a<21)return[`I spend most of the year at ${B.train}, and most of the rest of it asleep.`,`I get taller over the summer, and none of my clothes fit.`];
+ if(a<12)return[`I spend the year running up and down the steps with the other kids on the cliff.`,`I lose a tooth in a piece of bread and get two coppers for it.`,`I learn every shortcut between our house and the market.`,`I lose my first tablet down a stairwell and have to earn the next one.`,`I learn to count drones from the window before I learn to count coppers.`,`I break my arm jumping off the front steps, and it heals crooked enough to brag about.`,`I find a stray cat on the steps and feed it until it decides it lives with us.`,`I win a race at school and talk about it for the rest of the year.`,`I learn the names of everybody on our row, including the ones nobody talks to.`,`I spend the summer catching rainwater off the roof in a bucket.`,`I get in trouble for drawing on the wall and then get in more trouble for drawing it again.`,`I learn to sleep through the nine o'clock bell.`];
+ if(a<21)return[`I spend most of the year at ${B.train}, and most of the rest of it asleep.`,`I get taller over the summer, and none of my clothes fit.`,`I get my own tablet and stop coming out of my room.`,`I spend the year arguing with everybody at home about nothing.`,`I learn to cook one thing well and make it every night until everybody begs me to stop.`,`I start staying out past the bell and getting home by the back steps.`,`I find out I'm good at something I never tried before.`,`My best friend moves to another cliff, and it feels like the other side of the world.`,`I fall hard for somebody who doesn't know my name yet.`,`I get my first scar at ${B.train} and show it to everybody.`];
  if(a<65)return[`It's a quiet year, which in Elarion counts as a good one.`,`Work, home, sleep, and back again.`,`The year goes by faster than the last one did.`];
  return[`I sit by the window most afternoons and watch the drones go by.`,`My knees tell me when it's going to rain now.`]}
 function milestones(a){const m=ME(),B=BLS[S.bl],k=S.bl;
@@ -1556,10 +1556,10 @@ function roomTap(r){if(ROOMS[r]){const R=ROOMS[r],lv=S.rooms[r];openM(`<div clas
  openM(`<div class="in"><h3>Build a room</h3><div class="ch">${Object.entries(ROOMS).filter(([k,x])=>(!x.bl||x.bl===S.bl)&&!S.rooms[k]).map(([k,x])=>`<button ${S.c<x.cost?'disabled':''} onclick="closeM();buildRoom('${k}')">${x.n} · ${x.cost} coppers<small>${x.d}</small></button>`).join('')}<button onclick="closeM()">Close</button></div></div>`)}
 function doorTap(){const sig=S.signal;openM(`<div class="in"><h3>The Light Over the Door</h3><p>${inHollow()?'There\'s no light over the door in the Hollow, just a lamp somebody leaves burning for whoever is still out.':sig>=70?'The light over our door is red. The whole row can see it. A raid is close, and every drone that passes slows down over our roof.':sig>=45?'The light over our door has gone amber. The drones are paying attention.':'The light over our door is plain white, the way it should be.'}</p><button class="btn" onclick="closeM()">Close</button></div>`)}
 function famStrip(){const fam=homeFam();const m=ME();
- return `<div class="fstrip">${[m,...fam].map(p=>`<button class="fp" onclick="${p.id===m.id?'':`openPerson('${p.id}')`}">${face(p,58)}<b>${esc(p.id===m.id?'Me':p.first)}</b><small>${p.id===m.id?esc(m.job||''):esc(rel(p))}</small><small class="dn">${p.id===m.id?'':esc(doing(p,pick(['kitchen','living','bedroom'])))}</small></button>`).join('')}${fam.length?'':'<p class="muted" style="font-size:13px;padding:8px">Nobody else lives here right now.</p>'}</div>`}
+ return `<div class="fstrip">${[m,...fam].map(p=>`<button class="fp" onclick="${p.id===m.id?'':`openPerson('${p.id}')`}">${face(p,58)}<b>${esc(p.id===m.id?'Me':p.first)}</b><small>${p.id===m.id?'Age '+m.age:esc(rel(p))}</small><small class="dn">${p.id===m.id?'':esc(doing(p,pick(['kitchen','living','bedroom'])))}</small></button>`).join('')}${fam.length?'':'<p class="muted" style="font-size:13px;padding:8px">Nobody else lives here right now.</p>'}</div>`}
 function tHouse(){const m=ME(),b=BLD[S.bl]||BLD.Obsidian;
- const where=S.flags&&S.flags.royal&&!inHollow()?'The palace on the highest cliff':S.home!=null&&HOMES[S.bl]?HOMES[S.bl][S.home][0]:(BLS[S.bl].house||'').split(' with ')[0].split(' where ')[0].split(' on the east')[0];
- return `<div class="sec"><div class="sech"><h2>At Home</h2><span class="muted" style="font-size:11px;text-align:right;max-width:55%">${esc(where.charAt(0).toUpperCase()+where.slice(1))}</span></div>
+ const where=S.flags&&S.flags.royal&&!inHollow()?'The palace on the highest cliff':S.home!=null&&HOMES[S.bl]?HOMES[S.bl][S.home][0]:(BLS[S.bl].house||'').split(' with ')[0].split(' where ')[0].split(', ')[0];
+ return `<div class="sec"><div class="sech"><h2>At Home</h2></div><p class="muted" style="font-size:12px;margin:-4px 0 10px">${esc(where.charAt(0).toUpperCase()+where.slice(1)).replace(/[,.;\s]+$/,'')}.</p>
  ${famStrip()}
  ${inHollow()?'':`<button class="veyl" onclick="doorTap()"><span class="vl" style="background:${S.signal>=70?'#ff2a3a':S.signal>=45?'#ffb84a':'#f6f1dd'}"></span><span><b>${S.signal>=70?'Red light over the door':S.signal>=45?'Amber light over the door':'White light over the door'}</b><small>${S.signal>=70?'A raid is close.':S.signal>=45?'The drones are paying attention.':'The Veyl isn\'t looking at us.'}</small></span><span class="st">${starStr()}</span></button>`}
  ${S.monthly?`<div class="sech"><h2>${MONTHS[S.m]}</h2><div class="dots">${[0,1,2].map(i=>`<i class="${i<S.act?'f':''}"></i>`).join('')}</div></div>
@@ -1567,50 +1567,50 @@ function tHouse(){const m=ME(),b=BLD[S.bl]||BLD.Obsidian;
  <div class="acts">${inHollow()?`<button class="act" ${S.act<=0?'disabled':''} onclick="doH('work')"><b>Work</b><small>The valley</small></button><button class="act" ${S.act<=0?'disabled':''} onclick="doH('still')"><b>"Still here" at dusk</b><small>For the ones who went up</small></button>`:`<button class="act" ${S.act<=0||S.held?'disabled':''} onclick="workShift()"><b>Work a shift</b><small>${({Obsidian:'Read the metal',Velo:'Time the jump',Nyra:'Match the hands',Concord:'Win the debate'})[S.bl]||'Work'}</small></button><button class="act" onclick="TAB='city';render()"><b>Go out</b><small>The seven cliffs</small></button>`}
  <button class="act" ${S.act<=0||S.held?'disabled':''} onclick="doM('family')"><b>Family time</b><small>Everyone at home</small></button><button class="act" ${S.act<=0||S.held?'disabled':''} onclick="doM('rest')"><b>Rest</b><small>Health up</small></button></div>
  <div style="height:8px"></div><button class="btn ghost" onclick="liveYear()">Live a year on routine</button>`:`<div class="card" style="font-size:13px">I'm ${m.age}. ${m.age<12?'Too young to go far on my own.':'In training at '+BLS[S.bl].train+'.'} Tap <b>AGE</b> to live the next year, or go to the City to see what I can do this year.</div>`}
- <div style="height:8px"></div><button class="btn ghost" onclick="TAB='home';render()">${S.home==null?'Move out':'Move house'}</button></div>`}
+ ${m.age>=18?`<div style="height:8px"></div><button class="btn ghost" onclick="TAB='home';render()">${S.home==null?'Find a place of my own':'Move house'}</button>`:''}</div>`}
 
 HOMES.Hollow=[['A room in a shared house',0,1,'Three families, one big kitchen and somebody always singing.'],['A stone house by the bean rows',500,2,'Two rooms, a garden and the dye fields out back.'],['A house at the orchard edge',1400,3,'Peach trees outside every window.'],['The old house by the river',2800,4,'The oldest house in the valley, built the sixth winter.']];
 /* ---------- city map ---------- */
 const PLACES={
- palace:{n:'The Palace',cliff:'top',x:190,y:70,art:'coronation',d:'The highest point of the highest cliff, where everyone in the city can look up and see you.'},
- archive:{n:'The Archive',cliff:'Nyra',x:92,y:212,art:'paris-vane-keeper-of-the-archive',d:'A thousand windows, eleven floors and a hundred thousand ledgers. Keepers at glass tablets on every floor.'},
- wall:{n:'The Listening Wall',cliff:'Nyra',x:70,y:266,art:'web-of-names',d:'Whisper at one end and someone sixty feet away hears every word.'},
- foundry:{n:'The Foundries',cliff:'Obsidian',x:290,y:212,art:'into-the-furnace',d:'Six great foundries along the ridge with their doors open to the night.'},
- cinder:{n:'Cinder Row',cliff:'Obsidian',x:306,y:266,art:'cinder-row',d:'The wall of bricks, one for every worker who died at the pour, and old men playing dominoes.'},
- spindle:{n:'The Spindle',cliff:'Velo',x:84,y:398,art:'skyline-sweep',d:'The black iron tower where every cable in the city is anchored.'},
- docks:{n:'The Cable Docks',cliff:'Velo',x:64,y:448,art:'back-alley-route',d:'Crates and runners and things nobody wants written down.'},
- hall:{n:'The Hall of Accord',cliff:'Concord',x:294,y:398,art:'quorum',d:'The copper dome, the Vote Stones and ninety white steps.'},
- ledger:{n:'The Ledger',cliff:'Concord',x:300,y:448,art:'tessa-wilde-the-bartender',d:'Tessa Wilde\'s bar on Crimson Walk. Your drink is poured before you sit down.'},
- market:{n:'The Market',cliff:'market',x:130,y:548,art:'market-day',d:'Fried dough, hot metal, somebody\'s perfume, and the candy cart at the bottom of the long stairs.'},
- clinic:{n:'Maya Langley\'s Clinic',cliff:'market',x:250,y:548,art:'maya-langley-the-medic',d:'The medic who listens for a long time before she says anything.'},
- cafe:{n:'Under the Old Café',cliff:'market',x:190,y:600,art:'the-pot',d:'The card room under the old café, smoke and orange peel, and Wendell Ames taking bets.'},
- ring:{n:'The Ring',cliff:'ring',x:190,y:690,art:'under-the-bridge',d:'Under the Long White Bridge, where the Monthly Challenge is fought.'},
- bottom:{n:'The Bottom Tier',cliff:'bottom',x:120,y:790,art:'the-hollow',d:'Narrow streets, the Order depot and a club with a back room.'},
- gate:{n:'The Old Road Gate',cliff:'bottom',x:270,y:812,art:'the-old-road-gate',d:'The gate at the bottom of the cliffs, where the long roads begin.'}};
+ palace:{n:'The Palace',cliff:'top',x:190,y:74,art:'coronation',d:'The highest point of the highest cliff, where everyone in the city can look up and see you.'},
+ archive:{n:'The Archive',cliff:'Nyra',x:97,y:202,art:'paris-vane-keeper-of-the-archive',d:'A thousand windows, eleven floors and a hundred thousand ledgers. Keepers at glass tablets on every floor.'},
+ wall:{n:'The Listening Wall',cliff:'Nyra',x:97,y:258,art:'web-of-names',d:'Whisper at one end and someone sixty feet away hears every word.'},
+ foundry:{n:'The Foundries',cliff:'Obsidian',x:283,y:202,art:'into-the-furnace',d:'Six great foundries along the ridge with their doors open to the night.'},
+ cinder:{n:'Cinder Row',cliff:'Obsidian',x:283,y:258,art:'cinder-row',d:'The wall of bricks, one for every worker who died at the pour, and old men playing dominoes.'},
+ spindle:{n:'The Spindle',cliff:'Velo',x:97,y:392,art:'skyline-sweep',d:'The black iron tower where every cable in the city is anchored.'},
+ docks:{n:'The Cable Docks',cliff:'Velo',x:97,y:448,art:'back-alley-route',d:'Crates and runners and things nobody wants written down.'},
+ hall:{n:'The Hall of Accord',cliff:'Concord',x:283,y:392,art:'quorum',d:'The copper dome, the Vote Stones and ninety white steps.'},
+ ledger:{n:'The Ledger',cliff:'Concord',x:283,y:448,art:'tessa-wilde-the-bartender',d:'Tessa Wilde\'s bar on Crimson Walk. Your drink is poured before you sit down.'},
+ market:{n:'The Market',cliff:'market',x:110,y:588,art:'market-day',d:'Fried dough, hot metal, somebody\'s perfume, and the candy cart at the bottom of the long stairs.'},
+ clinic:{n:'Maya Langley\'s Clinic',cliff:'market',x:270,y:588,art:'maya-langley-the-medic',d:'The medic who listens for a long time before she says anything.'},
+ cafe:{n:'Under the Old Café',cliff:'market',x:190,y:632,art:'the-pot',d:'The card room under the old café, smoke and orange peel, and Wendell Ames taking bets.'},
+ ring:{n:'The Ring',cliff:'ring',x:190,y:752,art:'under-the-bridge',d:'Under the Long White Bridge, where the Monthly Challenge is fought.'},
+ bottom:{n:'The Bottom Tier',cliff:'bottom',x:110,y:858,art:'the-hollow',d:'Narrow streets, the Order depot and a club with a back room.'},
+ gate:{n:'The Old Road Gate',cliff:'bottom',x:270,y:858,art:'the-old-road-gate',d:'The gate at the bottom of the cliffs, where the long roads begin.'}};
 const CONTACT_AT={wendell:'cafe',noor:'archive',andre:'docks',zara:'docks',darnell:'bottom',rufus:'cinder',dex:'docks',dela:'wall',odette:'ledger'};
 const PETTY_AT={pick:'market',crate:'bottom',skim:'work',game:'cafe',chits:'market',hop:'ring'};
 function citySVG(){const my=S.bl,st=inHollow()?0:stars();
- const cliff=(x,y,w,h,col,label,mine)=>`<path d="M${x} ${y+h} L${x+8} ${y} L${x+w-8} ${y} L${x+w} ${y+h} Z" fill="${shade(col,-.72)}" stroke="${col}" stroke-opacity="${mine?.95:.35}" stroke-width="${mine?2.5:1}"/><text x="${x+w/2}" y="${y+15}" font-size="10" font-family="Cinzel" font-weight="700" fill="${col}" text-anchor="middle" opacity=".9">${label}${mine?' · HOME':''}</text>`;
+ const cliff=(x,y,w,h,col,label,mine)=>`<path d="M${x} ${y+h} L${x+8} ${y} L${x+w-8} ${y} L${x+w} ${y+h} Z" fill="${shade(col,-.72)}" stroke="${col}" stroke-opacity="${mine?.95:.35}" stroke-width="${mine?2.5:1}"/><text x="${x+w/2}" y="${y+17}" font-size="10.5" font-family="Cinzel" font-weight="700" fill="${col}" text-anchor="middle" opacity=".9">${label}${mine?' · HOME':''}</text>`;
  const pin=(id)=>{const p=PLACES[id];const hasC=Object.entries(CONTACT_AT).some(([c,pl])=>pl===id&&CONTACTS.find(x=>x.id===c&&(!x.only||x.only===S.bl)&&x.lock()&&(S.mis[c]||0)<x.ms.length));
   return `<g onclick="openPlace('${id}')" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="15" fill="#0b0a08" stroke="#e2b85c" stroke-width="1.6"/><circle cx="${p.x}" cy="${p.y}" r="5" fill="#e2b85c"/>${hasC?`<circle cx="${p.x+11}" cy="${p.y-11}" r="4" fill="#e0464f"/>`:''}<text x="${p.x}" y="${p.y+27}" font-size="9.5" font-family="Montserrat" font-weight="700" fill="#efe6d2" text-anchor="middle">${p.n}</text></g>`};
- const falls=[40,150,232,344].map(x=>`<path d="M${x} 120 V880" stroke="#9fc6d6" stroke-opacity=".12" stroke-width="6"/>`).join('');
- const drones=Array.from({length:st},(_,i)=>`<g><ellipse rx="9" ry="3" fill="#2b2b33"/><circle cy="2" r="1.6" fill="#ff3b3b"/><animateTransform attributeName="transform" type="translate" values="-20 ${150+i*120};400 ${180+i*120}" dur="${7+i}s" begin="${i}s" repeatCount="indefinite"/></g>`).join('');
- return `<svg viewBox="0 0 380 880" class="citymap" role="img" aria-label="The seven cliffs of Elarion">
+ const falls=[40,150,232,344].map(x=>`<path d="M${x} 110 V930" stroke="#9fc6d6" stroke-opacity=".10" stroke-width="6"/>`).join('');
+ const drones=Array.from({length:st},(_,i)=>`<g><ellipse rx="9" ry="3" fill="#2b2b33"/><circle cy="2" r="1.6" fill="#ff3b3b"/><animateTransform attributeName="transform" type="translate" values="-20 ${130+i*150};400 ${160+i*150}" dur="${7+i}s" begin="${i}s" repeatCount="indefinite"/></g>`).join('');
+ return `<svg viewBox="0 0 380 940" class="citymap" role="img" aria-label="The seven cliffs of Elarion">
  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14101f"/><stop offset=".6" stop-color="#0d0c10"/><stop offset="1" stop-color="#1a1c18"/></linearGradient></defs>
- <rect width="380" height="880" fill="url(#sky)"/>${falls}
- <g stroke="#e2b85c" stroke-opacity=".25" stroke-width="1" fill="none"><path d="M110 200 Q190 150 270 200"/><path d="M90 390 Q190 330 290 390"/><path d="M90 200 L84 378"/><path d="M290 200 L294 378"/></g>
- ${cliff(130,40,120,60,'#e2b85c','THE HIGHEST CLIFF',false)}
- ${cliff(20,165,150,120,BLS.Nyra.c,'NYRA TERRACES',my==='Nyra')}${cliff(210,165,150,120,BLS.Obsidian.c,'OBSIDIAN RIDGE',my==='Obsidian')}
- ${cliff(20,350,150,120,BLS.Velo.c,'VELO CLIFF',my==='Velo')}${cliff(210,350,150,120,BLS.Concord.c,'CRIMSON WALK',my==='Concord')}
- ${cliff(60,520,260,110,'#b9a47a','THE MARKET TIERS',false)}
- <path d="M30 690 Q190 630 350 690" stroke="#f2efe6" stroke-width="5" fill="none" opacity=".75"/><text x="190" y="650" font-size="9" fill="#cfc6b2" text-anchor="middle">THE LONG WHITE BRIDGE</text>
- ${cliff(30,760,320,90,'#8d8778','THE BOTTOM TIER',false)}
+ <rect width="380" height="940" fill="url(#sky)"/>${falls}
+ <g stroke="#e2b85c" stroke-opacity=".22" stroke-width="1" fill="none"><path d="M180 225 Q190 205 200 225"/><path d="M180 415 Q190 395 200 415"/><path d="M97 300 V340"/><path d="M283 300 V340"/><path d="M190 110 V150"/><path d="M97 490 L120 530"/><path d="M283 490 L260 530"/><path d="M190 670 V700"/><path d="M190 775 V800"/></g>
+ ${cliff(120,26,140,84,'#e2b85c','THE HIGHEST CLIFF',false)}
+ ${cliff(14,150,166,150,BLS.Nyra.c,'NYRA TERRACES',my==='Nyra')}${cliff(200,150,166,150,BLS.Obsidian.c,'OBSIDIAN RIDGE',my==='Obsidian')}
+ ${cliff(14,340,166,150,BLS.Velo.c,'VELO CLIFF',my==='Velo')}${cliff(200,340,166,150,BLS.Concord.c,'CRIMSON WALK',my==='Concord')}
+ ${cliff(30,530,320,140,'#b9a47a','THE MARKET TIERS',false)}
+ <path d="M24 740 Q190 680 356 740" stroke="#f2efe6" stroke-width="5" fill="none" opacity=".75"/><text x="190" y="702" font-size="9" font-family="Montserrat" font-weight="700" letter-spacing="1" fill="#cfc6b2" text-anchor="middle">THE LONG WHITE BRIDGE</text>
+ ${cliff(30,800,320,112,'#8d8778','THE BOTTOM TIER',false)}
  ${Object.keys(PLACES).filter(id=>id!=='palace'||(S.flags&&S.flags.royal)).map(pin).join('')}
- ${S.flags&&S.flags.hollowFound?`<text x="270" y="868" font-size="9" fill="#8fbf6a" text-anchor="middle">the long roads go on from here</text>`:''}
+ ${S.flags&&S.flags.hollowFound?`<text x="270" y="930" font-size="9" fill="#8fbf6a" text-anchor="middle">the long roads go on from here</text>`:''}
  ${drones}</svg>`}
 function tCity(){if(inHollow())return `<div class="sec"><div class="card"><b>The city is up the long roads</b><p class="muted" style="font-size:13px">Nine days of walking through gray stone and dead towns. Down here there's the valley, the orchards, the round school and the river.</p></div>${tDoHollow().replace('<div class="sec">','<div>')}</div>`;
- const m=ME();return `<div class="sec">${!S.monthly?`<div class="card" style="font-size:13px">I'm ${m.age}. Most of the city is for later. ${m.age>=5?'Here\'s what I can do this year:':''}</div>${m.age>=5?tActs().replace('<div class="sec">','<div>'):''}`:`<div class="sech"><h2>${MONTHS[S.m]} ${S.y}</h2><div class="dots">${[0,1,2].map(i=>`<i class="${i<S.act?'f':''}"></i>`).join('')}</div></div>`}
- <div class="mapwrap">${citySVG()}</div><p class="muted" style="font-size:11.5px;text-align:center">Tap a place. Going there is free. Doing something there uses an action. Red dots mean somebody has a job for you, if you want it.</p></div>`}
+ const m=ME();return `<div class="sec"><div class="mapwrap">${citySVG()}</div><p class="muted" style="font-size:11.5px;text-align:center;margin:6px 0 14px">Tap a place to go there. A red dot means somebody there has a job for you.</p>${!S.monthly?`<div class="card" style="font-size:13px">I'm ${m.age}. Most of the city is for later. ${m.age>=5?'Here\'s what I can do this year:':''}</div>${m.age>=5?tActs().replace('<div class="sec">','<div>'):''}`:`<div class="sech"><h2>${MONTHS[S.m]} ${S.y}</h2><div class="dots">${[0,1,2].map(i=>`<i class="${i<S.act?'f':''}"></i>`).join('')}</div></div>`}
+ </div>`}
 function openPlace(id){const p=PLACES[id],m=ME(),adult=S.monthly,dis=(S.act<=0||S.held||!adult)?'disabled':'';
  const A=[];const add=(t,s,f,on)=>A.push(`<button ${on===false?'disabled':dis} onclick="${f}">${t}${s?`<small>${s}</small>`:''}</button>`);
  const mine=p.cliff===S.bl;
