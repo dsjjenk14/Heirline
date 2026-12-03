@@ -1517,5 +1517,173 @@ EV.forEach(e=>{if(e.id.startsWith('h-')||HOLLOW_OK.includes(e.id))return;const q
 render();
 </script>
 
+<script>
+'use strict';
+document.head.insertAdjacentHTML('beforeend','<style>.jobc{display:block;width:100%;text-align:left;background:linear-gradient(90deg,#1e1910,#14120e);border:1px solid #5a4726;border-radius:6px;padding:10px 12px;margin-bottom:8px;cursor:pointer;color:inherit}.jobc b{font-size:14px}.jobc small{display:block;font-size:11.5px;color:var(--muted)}.pb{height:4px;background:#2a241a;border-radius:2px;margin-top:6px;overflow:hidden}.pb div{height:100%;background:var(--gold)}.housewrap svg,.mapwrap svg{width:100%;height:auto;display:block}.housewrap{background:radial-gradient(ellipse at 50% 0%,#1d1a24,#0b0a08 70%);border:1px solid var(--line);border-radius:10px;padding:8px}.mapwrap{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:6px 0 8px}.mg .ch button{min-height:52px}</style>');
+/* ================= v7: the redesign. Home (house), City (map), minigames ================= */
+const BLD={Obsidian:{wall:'#3a3632',roof:'#2a2420',glow:'#ff8a3c',trim:'#d67c42',name:'Stone row house'},Velo:{wall:'#1f3a3a',roof:'#16292a',glow:'#7ff0e4',trim:'#28cdbe',name:'Cable house on iron arms'},Nyra:{wall:'#e9e4f2',roof:'#bdb4d3',glow:'#c9b6ff',trim:'#9669eb',name:'Screened terrace house'},Concord:{wall:'#6b1622',roof:'#3e0c13',glow:'#ffd38a',trim:'#d62c46',name:'Red house on Crimson Walk'},Hollow:{wall:'#8a7a62',roof:'#4f6b3a',glow:'#ffe2a0',trim:'#8fbf6a',name:'Stone house by the bean rows'}};
+const doing=(p,room)=>{const a=p.age;if(a<4)return pick(['asleep in a basket','chewing on a spoon','crying about nothing']);if(a<12)return pick(['doing schoolwork','drawing on the wall','hiding under the table']);if(a>=65)return pick([BLS[S.bl].elder.toLowerCase(),'napping in the good chair','telling an old story']);
+ if(room==='kitchen')return pick(['at the stove','eating standing up','arguing about the rent']);if(room==='workshop'||room==='forge')return pick(['fixing something','hammering','swearing at a hinge']);return pick(['reading','asleep','folding laundry','on the tablet'])};
+function houseRooms(){const base=['kitchen','living','bedroom'];const built=Object.keys(S.rooms||{}).filter(k=>!base.includes(k));const r=[...base,...built];if(homeFam().length>3)r.splice(3,0,'bedroom2');return r.slice(0,9)}
+const RN={kitchen:'Kitchen',living:'Front room',bedroom:'Bedroom',bedroom2:'Kids\' room'};
+function houseSVG(){const m=ME(),b=BLD[S.bl]||BLD.Obsidian,rooms=houseRooms(),fam=[m,...homeFam()];
+ const cols=3,rw=104,rh=86,x0=22,floors=Math.ceil(rooms.length/cols),top=96,H=top+floors*rh+70;
+ const seed=srand(hstr(S.y+'-'+S.m+'-'+S.me));const place={};fam.forEach(p=>{const i=Math.floor(seed()*rooms.length);(place[rooms[i]]=place[rooms[i]]||[]).push(p)});
+ const sig=S.signal,lightC=inHollow()?'#ffe2a0':sig>=70?'#ff2a3a':sig>=45?'#ffb84a':'#f6f1dd';const st=inHollow()?0:stars();
+ const roof=S.bl==='Concord'?`<path d="M${x0-6} ${top} L${x0+cols*rw/2} ${top-70} L${x0+cols*rw+6} ${top} Z" fill="${b.roof}"/><rect x="${x0+cols*rw/2-30}" y="${top-34}" width="60" height="14" rx="2" fill="#c9a24a"/><text x="${x0+cols*rw/2}" y="${top-24}" font-size="8" text-anchor="middle" fill="#2a1a08" font-family="Cinzel">${esc(S.P[S.me].last.toUpperCase())}</text>`
+  :S.bl==='Nyra'?`<path d="M${x0-6} ${top} L${x0+20} ${top-40} L${x0+cols*rw-20} ${top-40} L${x0+cols*rw+6} ${top} Z" fill="${b.roof}"/>${Array.from({length:14},(_,i)=>`<rect x="${x0+12+i*22}" y="${top-34}" width="3" height="30" fill="#8d7fae" opacity=".6"/>`).join('')}`
+  :S.bl==='Velo'?`<path d="M${x0-6} ${top} Q${x0+cols*rw/2} ${top-60} ${x0+cols*rw+6} ${top} Z" fill="${b.roof}"/>`
+  :S.bl==='Hollow'?`<path d="M${x0-8} ${top} L${x0+cols*rw/2} ${top-56} L${x0+cols*rw+8} ${top} Z" fill="${b.roof}"/><path d="M${x0+20} ${top-12} q20 -18 40 0" stroke="#9fd07a" fill="none" stroke-width="3"/>`
+  :`<path d="M${x0-6} ${top} L${x0+cols*rw/2} ${top-46} L${x0+cols*rw+6} ${top} Z" fill="${b.roof}"/><rect x="${x0+cols*rw-60}" y="${top-60}" width="16" height="34" fill="#4a423a"/><circle cx="${x0+cols*rw-52}" cy="${top-68}" r="6" fill="#6b625a" opacity=".6"><animate attributeName="cy" values="${top-64};${top-90}" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".6;0" dur="3s" repeatCount="indefinite"/></circle>`;
+ const under=S.bl==='Velo'?`<path d="M${x0+30} ${top+floors*rh} l-24 60 M${x0+cols*rw-30} ${top+floors*rh} l24 60 M${x0+cols*rw/2} ${top+floors*rh} v60" stroke="#55656a" stroke-width="5"/><text x="${x0+cols*rw/2}" y="${top+floors*rh+56}" font-size="9" fill="#6f8f8a" text-anchor="middle">sixty feet over nothing</text>`:'';
+ let rs='';rooms.forEach((r,i)=>{const cx=x0+(i%cols)*rw,cy=top+Math.floor(i/cols)*rh;const lv=S.rooms&&S.rooms[r]?S.rooms[r]:0;const nm=RN[r]||(ROOMS[r]?ROOMS[r].n:r);
+  const ppl=(place[r]||[]).slice(0,3);
+  rs+=`<g onclick="roomTap('${r}')" style="cursor:pointer"><rect x="${cx+3}" y="${cy+3}" width="${rw-6}" height="${rh-6}" rx="4" fill="${shade(b.wall,S.bl==='Nyra'?-.06:.08)}" stroke="${b.trim}" stroke-opacity=".5"/><rect x="${cx+3}" y="${cy+rh-14}" width="${rw-6}" height="11" fill="${shade(b.wall,-.25)}"/>
+  <rect x="${cx+rw-24}" y="${cy+12}" width="14" height="18" rx="2" fill="${b.glow}" opacity=".55"/>
+  <text x="${cx+9}" y="${cy+17}" font-size="9" font-family="Montserrat" font-weight="700" fill="${S.bl==='Nyra'?'#4a4060':'#e8dcc0'}">${nm.toUpperCase()}${lv?' '+lv:''}</text>
+  ${ppl.map((p,j)=>`<g transform="translate(${cx+8+j*30},${cy+28})" onclick="event.stopPropagation();openPerson('${p.id}')">${portrait(p,28)}</g>`).join('')}
+  ${ppl.length?`<text x="${cx+9}" y="${cy+rh-17}" font-size="7.5" fill="${S.bl==='Nyra'?'#5a5070':'#cfc3a5'}">${esc((ppl[0].id===m.id?'me':ppl[0].first)+', '+doing(ppl[0],r)).slice(0,24)}</text>`:''}</g>`});
+ const doorX=x0+cols*rw/2;
+ const drones=Array.from({length:st},(_,i)=>`<g><g><ellipse cx="0" cy="0" rx="9" ry="3" fill="#2b2b33"/><circle cx="0" cy="2" r="1.6" fill="#ff3b3b"/><path d="M-4 3 L-12 34 L12 34 L4 3 Z" fill="#fff" opacity=".07"/><animateTransform attributeName="transform" type="translate" values="-40 ${18+i*14};${x0+cols*rw+60} ${18+i*14}" dur="${6+i*1.7}s" begin="${i*1.1}s" repeatCount="indefinite"/></g></g>`).join('');
+ return `<svg viewBox="0 0 356 ${H+ (under?60:0)}" class="house" role="img" aria-label="Your house">
+ <defs><radialGradient id="dl"><stop offset="0" stop-color="${lightC}" stop-opacity=".9"/><stop offset="1" stop-color="${lightC}" stop-opacity="0"/></radialGradient></defs>
+ ${roof}<rect x="${x0}" y="${top}" width="${cols*rw}" height="${floors*rh}" fill="${b.wall}"/>${rs}${under}
+ <g onclick="doorTap()" style="cursor:pointer"><rect x="${doorX-14}" y="${top+floors*rh-2}" width="28" height="16" fill="#1a1410" stroke="${b.trim}"/><circle cx="${doorX}" cy="${top+floors*rh-10}" r="${sig>=70&&!inHollow()?22:14}" fill="url(#dl)">${sig>=70&&!inHollow()?'<animate attributeName="opacity" values="1;.4;1" dur="1.2s" repeatCount="indefinite"/>':''}</circle><circle cx="${doorX}" cy="${top+floors*rh-10}" r="3.5" fill="${lightC}"/></g>
+ ${drones}</svg>`}
+function roomTap(r){if(ROOMS[r]){const R=ROOMS[r],lv=S.rooms[r];openM(`<div class="in"><h3>${R.n} · level ${lv}</h3><p>${R.d}</p><div class="ch">${lv<3?`<button ${S.c<R.cost*(lv+1)?'disabled':''} onclick="closeM();buildRoom('${r}')">Upgrade<small>${R.cost*(lv+1)} coppers</small></button>`:''}<button onclick="closeM()">Close</button></div></div>`);return}
+ if(S.home==null){openM(`<div class="in"><h3>${RN[r]||r}</h3><p>This is the family house. Once I have a place of my own, I can build rooms.</p><div class="ch">${ME().age>=18?`<button onclick="closeM();TAB='home';render()">Find a place of my own</button>`:''}<button onclick="closeM()">Close</button></div></div>`);return}
+ openM(`<div class="in"><h3>Build a room</h3><div class="ch">${Object.entries(ROOMS).filter(([k,x])=>(!x.bl||x.bl===S.bl)&&!S.rooms[k]).map(([k,x])=>`<button ${S.c<x.cost?'disabled':''} onclick="closeM();buildRoom('${k}')">${x.n} · ${x.cost} coppers<small>${x.d}</small></button>`).join('')}<button onclick="closeM()">Close</button></div></div>`)}
+function doorTap(){const sig=S.signal;openM(`<div class="in"><h3>The Light Over the Door</h3><p>${inHollow()?'There\'s no light over the door in the Hollow, just a lamp somebody leaves burning for whoever is still out.':sig>=70?'The light over our door is red. The whole row can see it. A raid is close, and every drone that passes slows down over our roof.':sig>=45?'The light over our door has gone amber. The drones are paying attention.':'The light over our door is plain white, the way it should be.'}</p><button class="btn" onclick="closeM()">Close</button></div>`)}
+function tHouse(){const m=ME(),b=BLD[S.bl]||BLD.Obsidian;
+ const where=S.flags&&S.flags.royal&&!inHollow()?'The palace on the highest cliff':S.home!=null&&HOMES[S.bl]?HOMES[S.bl][S.home][0]:(BLS[S.bl].house||'').split(' with ')[0];
+ return `<div class="sec"><div class="sech"><h2>${esc(where.charAt(0).toUpperCase()+where.slice(1))}</h2><span class="muted" style="font-size:11px">${inHollow()?'':starStr()}</span></div>
+ <div class="housewrap">${houseSVG()}</div>
+ <p class="muted" style="font-size:11.5px;text-align:center;margin:4px 0 10px">Tap a person to talk. Tap a room to build. Tap the door light to check the Veyl.</p>
+ ${S.monthly?`<div class="sech"><h2>${MONTHS[S.m]}</h2><div class="dots">${[0,1,2].map(i=>`<i class="${i<S.act?'f':''}"></i>`).join('')}</div></div>
+ <button class="jobc" onclick="TAB='work';render()"><div><b>${esc(m.job||'No job')}</b><small>${m.job&&m.job!=='Retired'?Math.round(jobPay()/12)+' coppers a month · tap for work and promotions':'Tap to find work'}</small></div><div class="pb"><div style="width:${S.perf}%"></div></div></button>
+ <div class="acts">${inHollow()?`<button class="act" ${S.act<=0?'disabled':''} onclick="doH('work')"><b>Work</b><small>The valley</small></button><button class="act" ${S.act<=0?'disabled':''} onclick="doH('still')"><b>"Still here" at dusk</b><small>For the ones who went up</small></button>`:`<button class="act" ${S.act<=0||S.held?'disabled':''} onclick="workShift()"><b>Work a shift</b><small>${({Obsidian:'Read the metal',Velo:'Time the jump',Nyra:'Match the hands',Concord:'Win the debate'})[S.bl]||'Work'}</small></button><button class="act" onclick="TAB='city';render()"><b>Go out</b><small>The seven cliffs</small></button>`}
+ <button class="act" ${S.act<=0||S.held?'disabled':''} onclick="doM('family')"><b>Family time</b><small>Everyone at home</small></button><button class="act" ${S.act<=0||S.held?'disabled':''} onclick="doM('rest')"><b>Rest</b><small>Health up</small></button></div>
+ <div style="height:8px"></div><button class="btn ghost" onclick="liveYear()">Live a year on routine</button>`:`<div class="card" style="font-size:13px">I'm ${m.age}. ${m.age<12?'Too young to go far on my own.':'In training at '+BLS[S.bl].train+'.'} Tap <b>AGE</b> to live the next year, or go to the City to see what I can do this year.</div>`}
+ <div style="height:8px"></div><button class="btn ghost" onclick="TAB='home';render()">${S.home==null?'Move out':'Move house'}</button></div>`}
+
+HOMES.Hollow=[['A room in a shared house',0,1,'Three families, one big kitchen and somebody always singing.'],['A stone house by the bean rows',500,2,'Two rooms, a garden and the dye fields out back.'],['A house at the orchard edge',1400,3,'Peach trees outside every window.'],['The old house by the river',2800,4,'The oldest house in the valley, built the sixth winter.']];
+/* ---------- city map ---------- */
+const PLACES={
+ palace:{n:'The Palace',cliff:'top',x:190,y:70,art:'coronation',d:'The highest point of the highest cliff, where everyone in the city can look up and see you.'},
+ archive:{n:'The Archive',cliff:'Nyra',x:92,y:212,art:'paris-vane-keeper-of-the-archive',d:'A thousand windows, eleven floors and a hundred thousand ledgers. Keepers at glass tablets on every floor.'},
+ wall:{n:'The Listening Wall',cliff:'Nyra',x:70,y:266,art:'web-of-names',d:'Whisper at one end and someone sixty feet away hears every word.'},
+ foundry:{n:'The Foundries',cliff:'Obsidian',x:290,y:212,art:'into-the-furnace',d:'Six great foundries along the ridge with their doors open to the night.'},
+ cinder:{n:'Cinder Row',cliff:'Obsidian',x:306,y:266,art:'cinder-row',d:'The wall of bricks, one for every worker who died at the pour, and old men playing dominoes.'},
+ spindle:{n:'The Spindle',cliff:'Velo',x:84,y:398,art:'skyline-sweep',d:'The black iron tower where every cable in the city is anchored.'},
+ docks:{n:'The Cable Docks',cliff:'Velo',x:64,y:448,art:'back-alley-route',d:'Crates and runners and things nobody wants written down.'},
+ hall:{n:'The Hall of Accord',cliff:'Concord',x:294,y:398,art:'quorum',d:'The copper dome, the Vote Stones and ninety white steps.'},
+ ledger:{n:'The Ledger',cliff:'Concord',x:300,y:448,art:'tessa-wilde-the-bartender',d:'Tessa Wilde\'s bar on Crimson Walk. Your drink is poured before you sit down.'},
+ market:{n:'The Market',cliff:'market',x:130,y:548,art:'market-day',d:'Fried dough, hot metal, somebody\'s perfume, and the candy cart at the bottom of the long stairs.'},
+ clinic:{n:'Maya Langley\'s Clinic',cliff:'market',x:250,y:548,art:'maya-langley-the-medic',d:'The medic who listens for a long time before she says anything.'},
+ cafe:{n:'Under the Old Café',cliff:'market',x:190,y:600,art:'the-pot',d:'The card room under the old café, smoke and orange peel, and Wendell Ames taking bets.'},
+ ring:{n:'The Ring',cliff:'ring',x:190,y:690,art:'under-the-bridge',d:'Under the Long White Bridge, where the Monthly Challenge is fought.'},
+ bottom:{n:'The Bottom Tier',cliff:'bottom',x:120,y:790,art:'the-hollow',d:'Narrow streets, the Order depot and a club with a back room.'},
+ gate:{n:'The Old Road Gate',cliff:'bottom',x:270,y:812,art:'the-old-road-gate',d:'The gate at the bottom of the cliffs, where the long roads begin.'}};
+const CONTACT_AT={wendell:'cafe',noor:'archive',andre:'docks',zara:'docks',darnell:'bottom',rufus:'cinder',dex:'docks',dela:'wall',odette:'ledger'};
+const PETTY_AT={pick:'market',crate:'bottom',skim:'work',game:'cafe',chits:'market',hop:'ring'};
+function citySVG(){const my=S.bl,st=inHollow()?0:stars();
+ const cliff=(x,y,w,h,col,label,mine)=>`<path d="M${x} ${y+h} L${x+8} ${y} L${x+w-8} ${y} L${x+w} ${y+h} Z" fill="${shade(col,-.72)}" stroke="${col}" stroke-opacity="${mine?.95:.35}" stroke-width="${mine?2.5:1}"/><text x="${x+w/2}" y="${y+15}" font-size="10" font-family="Cinzel" font-weight="700" fill="${col}" text-anchor="middle" opacity=".9">${label}${mine?' · HOME':''}</text>`;
+ const pin=(id)=>{const p=PLACES[id];const hasC=Object.entries(CONTACT_AT).some(([c,pl])=>pl===id&&CONTACTS.find(x=>x.id===c&&(!x.only||x.only===S.bl)&&x.lock()&&(S.mis[c]||0)<x.ms.length));
+  return `<g onclick="openPlace('${id}')" style="cursor:pointer"><circle cx="${p.x}" cy="${p.y}" r="15" fill="#0b0a08" stroke="#e2b85c" stroke-width="1.6"/><circle cx="${p.x}" cy="${p.y}" r="5" fill="#e2b85c"/>${hasC?`<circle cx="${p.x+11}" cy="${p.y-11}" r="4" fill="#e0464f"/>`:''}<text x="${p.x}" y="${p.y+27}" font-size="9.5" font-family="Montserrat" font-weight="700" fill="#efe6d2" text-anchor="middle">${p.n}</text></g>`};
+ const falls=[40,150,232,344].map(x=>`<path d="M${x} 120 V880" stroke="#9fc6d6" stroke-opacity=".12" stroke-width="6"/>`).join('');
+ const drones=Array.from({length:st},(_,i)=>`<g><ellipse rx="9" ry="3" fill="#2b2b33"/><circle cy="2" r="1.6" fill="#ff3b3b"/><animateTransform attributeName="transform" type="translate" values="-20 ${150+i*120};400 ${180+i*120}" dur="${7+i}s" begin="${i}s" repeatCount="indefinite"/></g>`).join('');
+ return `<svg viewBox="0 0 380 880" class="citymap" role="img" aria-label="The seven cliffs of Elarion">
+ <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14101f"/><stop offset=".6" stop-color="#0d0c10"/><stop offset="1" stop-color="#1a1c18"/></linearGradient></defs>
+ <rect width="380" height="880" fill="url(#sky)"/>${falls}
+ <g stroke="#e2b85c" stroke-opacity=".25" stroke-width="1" fill="none"><path d="M110 200 Q190 150 270 200"/><path d="M90 390 Q190 330 290 390"/><path d="M90 200 L84 378"/><path d="M290 200 L294 378"/></g>
+ ${cliff(130,40,120,60,'#e2b85c','THE HIGHEST CLIFF',false)}
+ ${cliff(20,165,150,120,BLS.Nyra.c,'NYRA TERRACES',my==='Nyra')}${cliff(210,165,150,120,BLS.Obsidian.c,'OBSIDIAN RIDGE',my==='Obsidian')}
+ ${cliff(20,350,150,120,BLS.Velo.c,'VELO CLIFF',my==='Velo')}${cliff(210,350,150,120,BLS.Concord.c,'CRIMSON WALK',my==='Concord')}
+ ${cliff(60,520,260,110,'#b9a47a','THE MARKET TIERS',false)}
+ <path d="M30 690 Q190 630 350 690" stroke="#f2efe6" stroke-width="5" fill="none" opacity=".75"/><text x="190" y="650" font-size="9" fill="#cfc6b2" text-anchor="middle">THE LONG WHITE BRIDGE</text>
+ ${cliff(30,760,320,90,'#8d8778','THE BOTTOM TIER',false)}
+ ${Object.keys(PLACES).filter(id=>id!=='palace'||(S.flags&&S.flags.royal)).map(pin).join('')}
+ ${S.flags&&S.flags.hollowFound?`<text x="270" y="868" font-size="9" fill="#8fbf6a" text-anchor="middle">the long roads go on from here</text>`:''}
+ ${drones}</svg>`}
+function tCity(){if(inHollow())return `<div class="sec"><div class="card"><b>The city is up the long roads</b><p class="muted" style="font-size:13px">Nine days of walking through gray stone and dead towns. Down here there's the valley, the orchards, the round school and the river.</p></div>${tDoHollow().replace('<div class="sec">','<div>')}</div>`;
+ const m=ME();return `<div class="sec">${!S.monthly?`<div class="card" style="font-size:13px">I'm ${m.age}. Most of the city is for later. ${m.age>=5?'Here\'s what I can do this year:':''}</div>${m.age>=5?tActs().replace('<div class="sec">','<div>'):''}`:`<div class="sech"><h2>${MONTHS[S.m]} ${S.y}</h2><div class="dots">${[0,1,2].map(i=>`<i class="${i<S.act?'f':''}"></i>`).join('')}</div></div>`}
+ <div class="mapwrap">${citySVG()}</div><p class="muted" style="font-size:11.5px;text-align:center">Tap a place. Going there is free. Doing something there uses an action. Red dots mean somebody has a job for you, if you want it.</p></div>`}
+function openPlace(id){const p=PLACES[id],m=ME(),adult=S.monthly,dis=(S.act<=0||S.held||!adult)?'disabled':'';
+ const A=[];const add=(t,s,f,on)=>A.push(`<button ${on===false?'disabled':dis} onclick="${f}">${t}${s?`<small>${s}</small>`:''}</button>`);
+ const mine=p.cliff===S.bl;
+ if(id==='foundry'||id==='spindle'||id==='archive'||id==='hall'){const bl={foundry:'Obsidian',spindle:'Velo',archive:'Nyra',hall:'Concord'}[id];
+  if(bl===S.bl)add('Work a shift',({Obsidian:'Read the molten metal',Velo:'Time the cable jump',Nyra:'Match the handwriting',Concord:'Win the debate'})[bl],"closeM();workShift()");
+  else add('Look around','Other Bloodlines watch you closely here',"closeM();doFree('walk')");
+  if(bl===S.bl)add(({Obsidian:'Sit with the old-timers',Velo:'Run the dawn route',Nyra:'Listen',Concord:'Host a dinner'})[bl],'',"closeM();doM('special')");}
+ if(id==='cinder')add('Touch the wall and play dominoes','Presence',"closeM();doM('special')",S.bl==='Obsidian');
+ if(id==='wall')add('Whisper into the stone','',"closeM();doFree('lantern')",true);
+ if(id==='ledger'){add('A night at the Ledger','Meet someone new. Free once a month',"closeM();doFree('ledger')",!S.usedM['xledger']);add('Help Tessa close up','Uses an action',"closeM();tessaClose()")}
+ if(id==='market'){add('Yvette Lacroix\'s shop','A fitting. 30 coppers',"closeM();doFree('fit')",!S.usedM['xfit']);add(`Help the ${BLS[S.bl].head||'Bloodline'} family`,'Presence',"closeM();doM('help')")}
+ if(id==='clinic')add('See Maya Langley','25 coppers. Free once a month',"closeM();doFree('medic')",!S.usedM['xmedic']);
+ if(id==='cafe')add('A hand of cards','Bet 20. Memory helps',"closeM();doFree('cards')",!S.usedM['xcards']);
+ if(id==='ring'){add('Monthly Challenge','30 coppers. Best of three',"closeM();startDuel()",adult&&!S.challenged);add('Walk the Long White Bridge','Free once a month',"closeM();doFree('walk')",!S.usedM['xwalk'])}
+ if(id==='bottom')add('Go Off the Grid','Lower Signal, small risk',"closeM();doM('grid')");
+ if(id==='gate')A.push(`<button onclick="closeM();gateTap()">Look at the gate<small>${S.flags.hollowFound?'You know where the long roads go':'Where does it go?'}</small></button>`);
+ if(id==='palace')add('Dinner at the palace','Presence and Signal',"closeM();palaceDinner()");
+ const cs=Object.entries(CONTACT_AT).filter(([c,pl])=>pl===id).map(([c])=>CONTACTS.find(x=>x.id===c)).filter(c=>c&&(!c.only||c.only===S.bl));
+ const pts=Object.entries(PETTY_AT).filter(([k,pl])=>pl===id).map(([k])=>PETTY.find(x=>x.id===k)).filter(x=>x&&(!x.q||x.q()));
+ const side=adult&&(cs.length||pts.length)?`<h3 style="font-size:13px;margin:14px 0 6px;color:var(--muted)">Side door <span style="font:400 11px Montserrat">· optional, raises Signal</span></h3><div class="ch">${cs.map(c=>{const lk=!c.lock(),stp=S.mis[c.id]||0;return `<button ${lk?'disabled':''} onclick="closeM();openContact('${c.id}')">${c.name}, ${c.role.toLowerCase()}<small>${lk?'Locked: '+c.lockTx:stp>=c.ms.length?'Nothing more right now':'Job: '+c.ms[stp].t}</small></button>`}).join('')}${pts.map(x=>`<button ${dis} onclick="closeM();petty('${x.id}')">${x.t}<small>${SK[x.sk]}</small></button>`).join('')}</div>`:'';
+ const here=NPCS.filter(n=>n.bl===(BLS[p.cliff]?p.cliff:pick(['Unsworn',S.bl]))).slice(0);const who=pick(here);
+ openM(`<img class="art" src="${IMG(p.art)}" alt=""><div class="in"><h3>${p.n}</h3><p style="font-size:14px">${p.d}</p>${!adult?'<p class="muted" style="font-size:12px">I can look around, but most of this is for when I\'m grown.</p>':''}<div class="ch">${A.join('')}</div>${side}<div style="height:10px"></div><button class="btn ghost" onclick="closeM()">Leave</button></div>`)}
+function tessaClose(){if(S.act<=0)return;S.act--;const t=`I help Tessa Wilde stack chairs and wipe down the long bar at the Ledger, and while we work she tells me, quietly, which councilor drinks here on Fridays with somebody who isn't his wife.`;const out=fx({happy:4,res:resName()?1:0});L(t);save();render();showR(t,out)}
+function palaceDinner(){if(S.act<=0)return;S.act--;const t=`Dinner at the palace is eleven courses and four Order officials at the far end of the table who never eat anything and never stop watching.`;const out=fx({pres:5,signal:4,happy:2});L(t);save();render();showR(t,out)}
+function gateTap(){openM(`<img class="art" src="${IMG('the-old-road-gate')}" alt=""><div class="in"><h3>The Old Road Gate</h3><p>${S.flags.hollowFound?'I know what\'s at the end of the long roads now. Nine days of gray stone and dead towns, and then green. I could go back any time. I could also never come back up.':'The gate is iron and old and locked, and on the other side the long roads run down into nothing. People who get walked through it don\'t come back. Everybody says so.'}</p><div class="ch">${S.flags.hollowFound&&S.monthly?`<button onclick="closeM();walkDown()">Walk down to the Hollow for good<small>Leave the city</small></button>`:''}<button onclick="closeM()">Walk away</button></div></div>`)}
+function walkDown(){openM(`<div class="in"><h3>Leave the City?</h3><p>Walking down means leaving my Bloodline, my job and maybe my family. There's no Signal down there, and no Veyl.</p><div class="ch"><button onclick="closeM();S.signal=0;Q.unshift(['exile']);runQ()">Go<small>The gate, then the long roads</small></button><button onclick="closeM()">Stay</button></div></div>`)}
+
+/* ---------- minigames ---------- */
+let MG=null;const steady=()=>{try{return localStorage.getItem('hl-el-steady')==='1'}catch(e){return false}};
+function workShift(){const m=ME();if(S.act<=0||S.held)return toast('No actions left this month');if(!m.job||m.job==='Retired')return toast('No job. Check Work.');
+ const k=S.bl;if(!BLS[k]||!BLS[k].jobs.find(j=>j[0]===m.job))return doM('work');
+ S.act--;MG={k,score:0,round:0,max:k==='Nyra'?4:3,t:null};({Obsidian:mgMetal,Velo:mgJump,Nyra:mgHands,Concord:mgDebate})[k]()}
+function mgFrame(title,hint,body){openM(`<div class="in mg"><h3>${title}</h3><p class="muted" style="font-size:12.5px">${hint}</p>${body}<label style="display:flex;gap:8px;align-items:center;margin-top:12px;font:400 12px Montserrat;color:var(--muted);letter-spacing:0;text-transform:none"><input type="checkbox" ${steady()?'checked':''} onchange="try{localStorage.setItem('hl-el-steady',this.checked?'1':'0')}catch(e){}" style="width:auto">Steady hands (slower)</label></div>`)}
+function mgEnd(){clearInterval(MG.t);cancelAnimationFrame(MG.raf);const s=MG.score,mx=MG.max,m=ME(),k=MG.k;
+ const d={perf:Math.round(4*s-2),c:5*s};if(s===mx)d[BLS[k].skill]=1;const t=s===mx?pick([`A perfect shift. Somebody important notices.`,`Not one mistake all day, and the whole floor saw it.`]):s>=mx/2?`A solid shift. Nobody complains, which counts as praise here.`:`A rough shift. Tomorrow will be better.`;
+ S.worked=1;const out=fx(d);L(`<b class="evt">Work.</b> ${t}`);MG=null;save();render();openM(`<div class="in"><h3>${s} of ${mx}</h3><p>${t}</p><div>${chips(out)}</div><div style="height:12px"></div><button class="btn solid" onclick="closeM()">Done</button></div>`)}
+const METAL=[['Cherry red','#8e1515'],['Bright red','#d3301b'],['Orange','#ee7a1a'],['Yellow','#f2c12a'],['Straw','#efe09a'],['White','#fbf8ee']];
+function mgMetal(){MG.target=1+rnd(4);MG.i=0;const sp=steady()?650:380;
+ mgFrame('Read the Metal',`Pour when the steel turns <b style="color:${METAL[MG.target][1]}">${METAL[MG.target][0]}</b>. Round ${MG.round+1} of ${MG.max}.`,`<div id="mgSw" style="height:140px;border-radius:10px;margin:10px 0;box-shadow:0 0 40px rgba(255,120,40,.4) inset;transition:background .12s"></div><div id="mgLbl" class="muted" style="text-align:center;font-size:12px;margin-bottom:10px">&nbsp;</div><button class="btn solid" onclick="mgMetalTap()">Pour</button>`);
+ const tick=()=>{MG.i=(MG.i+1)%METAL.length;const e=$('#mgSw');if(e)e.style.background=METAL[MG.i][1]};tick();MG.t=setInterval(tick,sp)}
+function mgMetalTap(){clearInterval(MG.t);const ok=MG.i===MG.target;if(ok)MG.score++;const l=$('#mgLbl');if(l)l.textContent=ok?'Perfect pour.':'That was '+METAL[MG.i][0].toLowerCase()+'.';MG.round++;setTimeout(()=>{if(MG.round>=MG.max)mgEnd();else mgMetal()},700)}
+function mgJump(){const w=steady()?.28:.18;MG.z0=.15+Math.random()*(.7-w);MG.z1=MG.z0+w;MG.t0=performance.now();const sp=steady()?1700:1100;
+ mgFrame('Time the Jump',`Let go when the marker is in the teal zone. Jump ${MG.round+1} of ${MG.max}.`,`<div style="position:relative;height:56px;background:#14201f;border-radius:28px;margin:14px 0;overflow:hidden"><div style="position:absolute;top:0;bottom:0;left:${MG.z0*100}%;width:${w*100}%;background:rgba(40,205,190,.35);border-left:2px solid #28cdbe;border-right:2px solid #28cdbe"></div><div id="mgMk" style="position:absolute;top:8px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#f4d98f;box-shadow:0 0 14px #f4d98f"></div></div><div id="mgLbl" class="muted" style="text-align:center;font-size:12px;margin-bottom:10px">&nbsp;</div><button class="btn solid" onclick="mgJumpTap()">Jump</button>`);
+ const loop=t=>{if(!MG||MG.k!=='Velo')return;MG.pos=(Math.sin((t-MG.t0)/sp*Math.PI*2-Math.PI/2)+1)/2;const e=$('#mgMk');if(e)e.style.left=(MG.pos*100)+'%';MG.raf=requestAnimationFrame(loop)};MG.raf=requestAnimationFrame(loop)}
+function mgJumpTap(){cancelAnimationFrame(MG.raf);const ok=MG.pos>=MG.z0&&MG.pos<=MG.z1;if(ok)MG.score++;const l=$('#mgLbl');if(l)l.textContent=ok?'Clean landing.':'The safety line catches you.';MG.round++;setTimeout(()=>{if(MG.round>=MG.max)mgEnd();else mgJump()},700)}
+const HANDS=[['Founders\' hand','font-family:Cinzel,serif;letter-spacing:.12em'],['Clerk\'s hand','font-family:Montserrat;font-style:italic;font-weight:300'],['Ledger hand','font-family:ui-monospace,Menlo,monospace'],['Keeper\'s script','font-family:Georgia,serif;font-style:italic;font-weight:700']];
+const WORDS=['Whitmore','deed','spring','ledger','oilcloth','cedar','Vane','harbor','twelve','witness','copper','ninety'];
+function mgHands(){const h=rnd(4),w=pick(WORDS);const opts=[h,...[0,1,2,3].filter(x=>x!==h).sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);MG.ans=h;
+ mgFrame('Match the Hand',`Which word was copied in the same hand? Page ${MG.round+1} of ${MG.max}.`,`<div style="background:#efe8d6;color:#2a2418;border-radius:6px;padding:22px;text-align:center;font-size:28px;margin:10px 0;${HANDS[h][1]}">${w}</div><div class="ch">${opts.map(o=>`<button style="font-size:20px;${HANDS[o][1]}" onclick="mgHandsTap(${o})">${pick(WORDS.filter(x=>x!==w))}</button>`).join('')}</div><div id="mgLbl" class="muted" style="text-align:center;font-size:12px;margin-top:8px">&nbsp;</div>`)}
+function mgHandsTap(o){const ok=o===MG.ans;if(ok)MG.score++;const l=$('#mgLbl');if(l)l.textContent=ok?HANDS[o][0]+'. Right.':'That was '+HANDS[o][0].toLowerCase()+'.';MG.round++;setTimeout(()=>{if(MG.round>=MG.max)mgEnd();else mgHands()},650)}
+const DEBATE=[['The water fee should double, because the Hall needs the money.',['The Hall spent less than half last year\'s fee, and here\'s the ledger.','You only say that because your family owns a well.','Water is wet, and so is your argument.']],
+ ['Runners should pay a toll on every Concord bridge.',['Runners carry the Hall\'s own messages across those bridges every day, and the toll would double the cost of the Hall\'s mail.','Runners are rude anyway.','Bridges are old.']],
+ ['The archive should be closed to anyone outside Nyra.',['Concord law from 2041 says every family may read its own birth record, and the archive holds them all.','Keepers are strange people.','Nobody reads anymore.']],
+ ['The foundries should run through Foundation Day.',['The Graves contract with the Hall names Foundation Day as a rest day, clause nine.','Foundries are too loud.','Holidays are for children.']],
+ ['A fine is a fine, and it must be paid.',['The fine names the wrong landing. Ours is the fourth tier, and the notice says the third.','Your shoes are ugly.','Money is a construct.']],
+ ['The Hollow is only a story for children.',['Then the census would have no families missing, and the census has eleven.','Stories are boring.','I like children.']]];
+function mgDebate(){const d=pick(DEBATE);const opts=d[1].map((t,i)=>({t,i})).sort(()=>Math.random()-.5);
+ mgFrame('Win the Debate',`Pick the answer that wins the room. Round ${MG.round+1} of ${MG.max}.`,`<div class="card" style="font-size:15px;border-left:3px solid var(--bl)">"${d[0]}"</div><div class="ch">${opts.map(o=>`<button onclick="mgDebateTap(${o.i})">${esc(o.t)}</button>`).join('')}</div><div id="mgLbl" class="muted" style="text-align:center;font-size:12px;margin-top:8px">&nbsp;</div>`);
+ MG.timer=setTimeout(()=>{if(MG&&MG.k==='Concord')mgDebateTap(-1)},steady()?14000:9000)}
+function mgDebateTap(i){clearTimeout(MG.timer);const ok=i===0;if(ok)MG.score++;const l=$('#mgLbl');if(l)l.textContent=ok?'The room goes quiet. You win the point.':i<0?'Too slow. The other side talks over you.':'Somebody laughs, and it isn\'t with you.';MG.round++;setTimeout(()=>{if(MG.round>=MG.max)mgEnd();else mgDebate()},800)}
+
+/* ---------- navigation ---------- */
+function render(){const app=$('#app');if(!S)return renderTitle();ensure();document.documentElement.style.setProperty('--bl',BLS[S.bl].c);if(S.done)return renderEnd();
+ const m=ME();if(!S.monthly&&m.age>=21&&!Q.length&&!modalOn()&&m.job){S.monthly=true;S.m=0;S.act=3}if(S.monthly&&m.age<21)S.monthly=false;
+ if(['acts','do','today'].includes(TAB))TAB='city';if(!TAB||TAB==='life0')TAB='house';
+ const job=m.age<4?'Baby':m.age<12?'In school':m.age<21?'Training at '+BLS[S.bl].train:m.job||'Unemployed';
+ const body={house:tHouse,city:tCity,people:tPeople,life:tLife,work:tWork,home:tHome,streets:()=>tStreets()}[TAB]||tHouse;
+ const T=(k,n,ic)=>`<button class="${TAB===k?'on':''}" onclick="TAB='${k}';render();scrollTo(0,0)"><svg viewBox="0 0 24 24">${ic}</svg>${n}</button>`;
+ app.innerHTML=`<div id="hdr"><div class="row">${face(m,40)}<div class="who"><b>${esc(nm(m))}</b><small>${esc(job)} · ${inHollow()?'The Hollow':S.bl}${m.dl?' / '+m.dl:''}</small></div><div class="date"><span style="font:700 18px Cinzel;color:var(--gold2)">${m.age}</span><br>${S.monthly?MONTHS[S.m].slice(0,3)+' ':''}${S.y}</div></div>
+ <div class="money"><span>${S.c.toLocaleString()} coppers</span>${resName()?`<span>${S.res} ${resName()}</span>`:''}<span>Legacy ${S.legacy||0}</span></div></div>
+ <div id="body">${body()}</div>
+ <div id="dock"><div class="bars">${bar('Happiness',m.happy,'#e2b85c')}${bar('Health',m.health,'#4fc38a')}${bar('Presence',S.pres,BLS[S.bl].c)}${bar('Signal',S.signal,S.signal>=70?'#e0464f':S.signal>=45?'#d9a441':'#6f8f7d')}</div>
+ <nav id="tabs">${T('house','Home','<path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-5h4v5"/>')}${T('city','City','<path d="M4 20V9l4-3 4 3v11M12 20V5l4-2 4 2v15M2 20h20"/>')}${S.monthly?`<button class="ageup" onclick="endMonth()"><b>›</b><span>${S.held?'WAIT':'NEXT'}</span><span style="font-size:7px">${MONTHS[S.m].slice(0,3).toUpperCase()}</span></button>`:`<button class="ageup" onclick="ageUp()"><b>+</b><span>AGE</span></button>`}${T('people','People','<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c.3-2.6 1.6-4.5 4-4.5 2 0 3 1.5 3 4.5"/>')}${T('life','Story','<path d="M4 4h7a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-5a3 3 0 00-3 3"/>')}</nav></div>`}
+TAB='house';
+render();
+</script>
+
 </body>
 </html>
