@@ -701,7 +701,7 @@ const ACTS=()=>{const m=ME(),a=m.age,B=BLS[S.bl],k=S.bl;return[
  {g:'Mind & Body',min:5,id:'train',t:'Train',d:'Pick a skill to work on.',f:openTrain,lim:2},
  {g:'Mind & Body',min:5,id:'walk',t:'Walk the Long White Bridge',d:'Clear your head.',f:()=>doAct('walk',[`I walk the Long White Bridge at sunset with the falls on both sides, and for a little while nothing is wrong.`,{happy:6,health:2}])},
  {g:'Mind & Body',min:16,id:'clinic',t:'See Maya Langley',d:'Medic visit. 60 coppers.',f:()=>{if(S.c<60)return toast('Not enough coppers');doAct('clinic',[`Maya Langley checks me over and tells me to sleep more, and I pay her for telling me what I already knew.`,{c:-60,health:12}])}},
- {g:'Mind & Body',min:21,id:'looks',t:'The Seamstress',d:'Yvette Lacroix fits you. 80 coppers.',f:()=>{if(S.c<80)return toast('Not enough coppers');doAct('looks',[`Yvette Lacroix fits me for a jacket with pins in her mouth and tells me everything she's heard about everyone.`,{c:-80,looks:5,happy:4}])}},
+ {g:'Mind & Body',min:21,id:'looks',t:'The Seamstress',d:'Outfits from Yvette Lacroix.',f:()=>openShop(),f0:()=>{if(S.c<80)return toast('Not enough coppers');doAct('looks',[`Yvette Lacroix fits me for a jacket with pins in her mouth and tells me everything she's heard about everyone.`,{c:-80,looks:5,happy:4}])}},
  {g:'Elarion',min:16,id:'ring',t:'Monthly Challenge',d:'Under the Long White Bridge on the Ring. 30 coppers.',f:startDuel,lim:3},
  {g:'Elarion',min:18,id:'cards',t:'Card Room',d:'Play for coppers. Raises Signal.',f:openCards},
  {g:'Elarion',min:14,id:'grid',t:'Go Off the Grid',d:'Lower Signal, with a risk.',f:()=>doAct('grid',ch(.2)?[`I go into the old tunnels under the market, and a drone picks up my wrist on the way back out.`,{signal:10}]:[`I go Off the Grid for a few days through the old tunnels, and the Veyl loses me.`,{signal:-15,happy:3}])},
@@ -1688,5 +1688,149 @@ TAB='house';
 render();
 </script>
 
+<style id="modern">
+:root{--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.075);--edge:rgba(255,255,255,.09);--r:16px}
+html,body{background:#08080a}
+body{background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--bl) 22%,transparent),transparent 60%),#08080a;background-attachment:fixed}
+h2,h3,.sech h2{font-family:Montserrat,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.01em!important;text-transform:none!important}
+.sech h2{font-size:19px!important;color:#fff!important}
+#mbox h3{font-size:21px!important;color:#fff!important}
+.card,.act,.prow,.fp,.veyl,.jobc,.blinfo,.blc,.st,input,select,.chip{border-radius:var(--r)!important}
+.card,.prow,.fp,.veyl,.jobc,.blinfo{background:var(--glass)!important;border:1px solid var(--edge)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.act{background-color:var(--glass)!important;border:1px solid var(--edge)!important;position:relative;overflow:hidden;min-height:96px!important;display:flex!important;flex-direction:column;justify-content:flex-end;padding:12px!important}
+.act.hasimg{background-size:cover!important;background-position:center 30%!important}
+.act.hasimg::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,10,.05) 0%,rgba(8,8,10,.55) 45%,rgba(8,8,10,.94) 100%)}
+.act>*{position:relative}
+.act b{font-size:14px!important;font-weight:700}
+.act small{color:rgba(255,255,255,.7)!important}
+.act:not(:disabled):active,.prow:active,.fp:active,.veyl:active,.jobc:active,.btn:active,#mbox .ch button:active{transform:scale(.97)}
+.act,.prow,.fp,.veyl,.jobc,.btn,#mbox .ch button{transition:transform .12s ease,background .2s}
+.btn{border-radius:14px!important;letter-spacing:.06em!important;text-transform:none!important;font-size:15px!important;font-weight:700!important;padding:15px 16px!important}
+.btn.solid{background:linear-gradient(135deg,#ffe29a,#e0a93e)!important;box-shadow:0 8px 24px rgba(224,169,62,.25)}
+.btn.ghost,.ghost{background:var(--glass)!important;border:1px solid var(--edge)!important;color:#e9e4d8!important}
+#hdr{background:rgba(10,10,12,.72)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--edge)!important}
+#hdr .who b{font:800 16px Montserrat!important;letter-spacing:0!important}
+#hdr .date span{font-family:Montserrat!important;font-weight:800!important;font-size:22px!important;color:#fff!important}
+#dock{background:rgba(12,12,14,.78)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--edge)!important;border-radius:22px 22px 0 0}
+.bars .bar,.bars [class*=bar] div:first-child{border-radius:99px}
+#dock #tabs button{letter-spacing:.04em!important;text-transform:none!important;font-size:11px!important;font-weight:600!important}
+#dock #tabs button.on{color:#fff!important}
+#dock .ageup{box-shadow:0 0 0 6px rgba(12,12,14,.9),0 10px 30px color-mix(in srgb,var(--bl) 45%,transparent)!important}
+#modal{background:rgba(0,0,0,.6)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#mbox{background:#121216!important;border-top:0!important;border-radius:24px 24px 0 0!important;animation:up .28s cubic-bezier(.2,.9,.3,1)}
+#mbox .art{height:240px!important;border:0!important;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+#mbox .ch button{background:var(--glass2)!important;border:1px solid var(--edge)!important;border-radius:14px!important;padding:14px 16px!important}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec{animation:fin .25s ease}
+.hero{position:relative;height:190px;border-radius:20px;overflow:hidden;margin:2px 0 14px;background-size:cover;background-position:center 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(8,8,10,.92))}
+.hero div{position:absolute;left:16px;right:16px;bottom:14px;z-index:1}
+.hero b{display:block;font:800 22px Montserrat;color:#fff}
+.hero small{display:block;font-size:12.5px;color:rgba(255,255,255,.78);margin-top:2px}
+.hero .tag{position:absolute;top:12px;left:12px;z-index:1;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);border:1px solid var(--edge);border-radius:99px;padding:4px 10px;font:700 10.5px Montserrat;letter-spacing:.08em;color:var(--bl)}
+.yr{position:relative;padding-left:18px!important;border-left:2px solid rgba(255,255,255,.08)!important;margin-left:6px}
+.yr::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--bl);box-shadow:0 0 10px var(--bl)}
+.yr em{font-style:normal;font:700 11px Montserrat;letter-spacing:.06em;color:var(--bl)}
+.yr img{width:100%;height:150px;object-fit:cover;border-radius:14px;margin:6px 0 4px;display:block}
+.fp{width:104px!important;padding:12px 6px!important}
+.mapwrap{border-radius:20px!important;overflow:hidden}
+.blc img{height:150px!important}
+.blc b{font-family:Montserrat!important;font-weight:800!important;letter-spacing:.02em!important}
+</style>
+<script>
+(function(){
+const HERO={Obsidian:['the-first-pour','Obsidian Ridge'],Velo:['skybridge','Velo Cliff'],Nyra:['sixty-years-of-ink','Nyra Terraces'],Concord:['the-swearing','Crimson Walk'],Hollow:['the-hollow','The Hollow']};
+const ACTIMG={'Work a shift':null,'Go out':'block-party','Family time':'fish-soup-on-the-stove','Rest':'coming-home','Train':'heavy-lifting','Walk the Long White Bridge':'skybridge','See Maya Langley':'maya-langley-the-medic','The Seamstress':'the-fitting','Monthly Challenge':'under-the-bridge','Card Room':'side-bet','Go Off the Grid':'go-dark','Go out at the Ledger':'champagne-on-the-marble','Run the dawn route':'full-sprint','Sell a name to the Order':'web-of-names','Forge papers':'forged-papers','Work':'the-cedar','"Still here" at dusk':'still-here','Study':'the-margin','Read at the archive':'sixty-years-of-ink','Date':'white-roses','Gym':'heavy-lifting','Doctor':'maya-langley-the-medic','Party':'block-party','Hobby':'the-fitting'};
+const WORK={Obsidian:'molten-floor',Velo:'full-sprint',Nyra:'the-margin',Concord:'motion-carried',Hollow:'the-cedar'};
+function deco(){if(!S)return;const k=inHollow()?'Hollow':S.bl;
+ document.querySelectorAll('.act').forEach(b=>{const t=(b.querySelector('b')||{}).textContent||'';let im=t==='Work a shift'?WORK[k]:ACTIMG[t];
+  if(!im&&/^Help the /.test(t))im='web-of-names';
+  if(im){b.classList.add('hasimg');b.style.backgroundImage=`url(${IMG(im)})`}});
+ if(TAB==='house'){const sec=document.querySelector('#app .sec');const h=sec&&sec.querySelector('.sech');if(h&&!sec.querySelector('.hero')){const sub=h.nextElementSibling;const where=sub&&sub.tagName==='P'?sub.textContent:'';const H=HERO[k];
+  const d=document.createElement('div');d.className='hero';d.style.backgroundImage=`url(${IMG(S.flags&&S.flags.royal&&!inHollow()?'coronation':H[0])})`;d.innerHTML=`<span class="tag">${H[1].toUpperCase()}</span><div><b>At Home</b><small></small></div>`;d.querySelector('small').textContent=where;h.replaceWith(d);if(sub&&sub.tagName==='P')sub.remove()}}
+ if(TAB==='life'){document.querySelectorAll('.yr').forEach((el,i)=>{const e=S.log[i];if(e&&e.img&&!el.querySelector('img')){const im=document.createElement('img');im.src=IMG(e.img);im.alt='';el.querySelector('em').after(im)}})}}
+const PORT={Obsidian:{grandma:'obsidian-grandma',grandpa:'obsidian-grandpa',mom:'obsidian-mom',teenboy:'obsidian-teen-boy',girl:'obsidian-girl'}};
+function slot(p){const a=p.age||0,f=p.pr==='she',m=p.pr==='he';if(a<4)return null;if(a<13)return f?'girl':m?'boy':null;if(a<22)return f?'teengirl':m?'teenboy':null;if(a<38)return f?'woman':m?'man':null;if(a<58)return f?'mom':m?'dad':null;return f?'grandma':m?'grandpa':null}
+window.photoOf=function(p){const set=PORT[p.bl];if(!set)return null;const k=slot(p);return k&&set[k]?set[k]:null};
+const _face=face;face=function(p,sz){sz=sz||52;const ph=!p.img&&photoOf(p);if(!ph)return _face(p,sz);const col=BLS[p.bl]?BLS[p.bl].c:'#cfc6b2';return `<img src="art/p/${ph}.jpg" class="fc" style="width:${sz}px;height:${sz}px;border-color:${col};object-fit:cover;border-radius:50%;${p.alive===false?'filter:grayscale(1) brightness(.75)':''}" alt="">`};
+const _r=render;render=function(){const x=_r.apply(this,arguments);try{deco()}catch(e){}return x};
+const _se=showEv;showEv=function(e,a){if(e&&e.img&&S)S._yimg=e.img;return _se.apply(this,arguments)};
+const _L=L;L=function(t){_L(t);try{const e=S.log[0];if(S._yimg&&!e.img)e.img=S._yimg;S._yimg=null}catch(x){}};
+})();
+</script>
+<script>
+/* ===== PHASE 2 ===== */
+(function(){
+/* --- 1. Your people come along on jobs --- */
+let BUD=null,LASTCHK=null;
+const _chk=chk;chk=function(sk,dc){const r=_chk(sk,dc-(BUD?2:0));LASTCHK=r;return r};
+window.companions=function(){return Object.values(S.P).filter(p=>p.alive&&p.id!==S.me&&!p.exiled&&(p.age||0)>=16&&(p.r||0)>=40).sort((a,b)=>(b.r||0)-(a.r||0)).slice(0,4)};
+const _runJob=runJob;
+runJob=function(id,i){if(S.act<=0)return _runJob(id,i);const cs=companions();if(!cs.length)return _runJob(id,i);
+ openM(`<div class="in"><h3>Bring Somebody?</h3><p style="font-size:14px">This goes easier with somebody watching my back. If it goes wrong, they're in it with me.</p><div class="ch">${cs.map(p=>`<button onclick="pickBud('${id}',${i},'${p.id}')"><span style="display:flex;gap:10px;align-items:center">${face(p,40)}<span>${esc(p.first)}<small>${esc(rel(p))} · closeness ${Math.round(p.r)}</small></span></span></button>`).join('')}<button onclick="pickBud('${id}',${i},'')">Go alone</button></div></div>`)};
+window.pickBud=function(id,i,pid){closeM();BUD=pid?P(pid):null;LASTCHK=null;const b=BUD;_runJob(id,i);BUD=null;
+ if(b&&LASTCHK!==null){if(LASTCHK){b.r=clamp(b.r+6,0,100);L(`${esc(b.first)} came with me and kept watch the whole time. We don't talk about it at dinner, but we both grin.`)}
+  else{b.r=clamp(b.r-6,0,100);if(ch(.3)){b.health=clamp((b.health||80)-12,0,100);L(`${esc(b.first)} came with me and got hurt getting us both out. They don't blame me out loud.`)}else L(`${esc(b.first)} came with me, and when it went wrong they had to run too. They're quiet with me for a while.`)}save();render()}};
+
+/* --- 2. Seasonal events --- */
+const SEASON={3:'gap',6:'found',11:'lantern'};
+function seasonEv(k,kid){const hf=S.flags&&S.flags.hollowFound;
+ if(k==='gap')return{img:'full-sprint',t:'The Gap Run',tx:kid?`It's the Gap Run. Velo runners jump the open gaps between cliffs on lines, and the whole city comes out to watch. The kids race on the low lines by the market.`:`It's spring, and that means the Gap Run. Runners jump the open gaps between the cliffs on safety lines while half of Elarion screams from the bridges. Anybody can enter.`,
+  ch:kid?[{t:'Race on the low lines',r:()=>chk('speed',6)?[`I win my heat on the low lines and get a ribbon I wear for a month.`,{happy:8,speed:1}]:[`I trip on the second gap and the line catches me. Everybody claps anyway.`,{happy:3}]},{t:'Watch from the bridge',r:()=>[`I sit on somebody's shoulders on the bridge and scream every time a runner lands.`,{happy:6}]}]
+  :[{t:'Run it',sub:'Play the jump',r:()=>{setTimeout(()=>{MG={k:'Velo',score:0,round:0,max:4,t:null,custom:gapEnd};mgJump()},60);return[null,{}]}},{t:'Watch with the family',r:()=>{Object.values(S.P).filter(p=>p.alive&&p.home).forEach(p=>p.r=clamp(p.r+3,0,100));return[`We pack bread and pears and watch from the bridge, and everybody picks a runner to root for.`,{happy:6}]}},{t:'Bet 30 on a runner',r:()=>{if(S.c<30)return[`I don't have the coppers to bet, so I just yell.`,{happy:2}];return ch(.45)?[`My runner lands every gap. I win ninety coppers.`,{c:60,signal:2}]:[`My runner misses the third gap. There goes thirty coppers.`,{c:-30}]}}]};
+ if(k==='found')return{img:'foundation-day',t:'Foundation Day',tx:kid?`It's Foundation Day. There are flags on every cliff, food on every corner, and the four Bloodlines march across the Long White Bridge.`:`Foundation Day. The four Bloodlines march across the Long White Bridge in their colors, the Order watches from the high cliff, and the whole city eats too much.`,
+  ch:kid?[{t:'March with my family',r:()=>[`I carry the smallest flag in the ${S.bl} line and don't drop it once.`,{happy:6,pres:1}]},{t:'Eat everything',r:()=>[`I eat honey candy until I'm sick and say it was worth it.`,{happy:7,health:-2}]}]
+  :[{t:'Carry the family colors',r:()=>[`I carry our colors across the bridge in the march, and people on the rails call our name.`,{pres:4,happy:3}]},{t:'Work the food stalls',r:()=>[`I sell fried bread off a cart all day and go home with burnt fingers and full pockets.`,{c:70,health:-2}]},{t:'Slip off with friends',r:()=>[`We skip the speeches and spend the night on a rooftop with stolen fireworks.`,{happy:8,signal:3}]}]};
+ return{img:'the-night-of-lanterns',t:'The Night of Lanterns',tx:kid?`It's the Night of Lanterns. Everybody lights a paper lantern for somebody they miss and lets it go off the cliffs.`:`The Night of Lanterns. The whole city goes quiet, every family lights a lantern for the ones who are gone, and the sky over the canyon fills with light.`,
+  ch:[{t:'Light one for the ones we lost',r:()=>{Object.values(S.P).filter(p=>p.alive&&p.home).forEach(p=>p.r=clamp(p.r+3,0,100));return[`We light ours together on the steps, and Grandma says every name out loud.`,{happy:5}]}},{t:'Write a name nobody says anymore',r:()=>[`I write a name from the archive on my lantern, somebody who was struck out, and let it go.`,{legacy:1,signal:2}]},...(hf?[{t:'Send one down the long roads',r:()=>[`I send my lantern south toward the Hollow and whisper "still here" when it's gone.`,{happy:6}]}]:[])]}}
+function gapEnd(s,mx){const d=s===mx?{c:150,pres:5,happy:6,speed:1}:s>=mx/2?{c:40,pres:2,happy:3}:{health:-6,happy:-2};const t=s===mx?`I land every gap in the Gap Run and win it. Strangers say my name on the bridge.`:s>=mx/2?`I finish the Gap Run in the middle of the pack, still on my feet.`:`I miss the gaps and spend the Gap Run hanging from a safety line.`;
+ const out=fx(d);L(`<b class="evt">The Gap Run.</b> ${t}`);save();render();openM(`<img class="art" src="${IMG('full-sprint')}" alt=""><div class="in"><h3>${s} of ${mx} gaps</h3><p>${t}</p><div>${chips(out)}</div><div style="height:12px"></div><button class="btn solid" onclick="closeM();runQ()">Continue</button></div>`)}
+const _mgEnd=mgEnd;mgEnd=function(){if(MG&&MG.custom){clearInterval(MG.t);cancelAnimationFrame(MG.raf);const f=MG.custom,s=MG.score,mx=MG.max;MG=null;return f(s,mx)}return _mgEnd()};
+const _em=endMonth;endMonth=function(q){const r=_em.apply(this,arguments);try{if(S&&!S.done&&!inHollow()&&SEASON[S.m]!=null){const key='sz'+S.y+'-'+S.m;if(!S.flags[key]){S.flags[key]=1;Q.push(['ms',seasonEv(SEASON[S.m],false)]);if(!modalOn())runQ()}}}catch(e){}return r};
+const _au=ageUp;ageUp=function(){const r=_au.apply(this,arguments);try{const a=ME().age;if(!S.monthly&&!inHollow()&&a>=5&&a<18&&ch(.35)){Q.push(['ms',seasonEv(pick(['gap','found','lantern']),true)]);if(!modalOn())runQ()}}catch(e){}return r};
+
+/* --- 3. A HEIRLINE hand in the card rooms --- */
+const DECK=['kingston-graves-the-foundry-heir','delilah-fox-the-rival-heir','paris-vane-keeper-of-the-archive','arielle-blake-first-speaker','ondine-graves-the-matriarch','imara-fox-the-runners-voice','jade-vane-the-grandmaster','loretta-haynes-the-speaker','darnell-fisk-the-kingpin','tessa-wilde-the-bartender','dex-calloway-the-fixer','zara-quill-signal-thief','cassius-reign-king-of-halcyon','odette-marchand-the-power-broker','rook-ellis-night-courier','nell-haywood-the-teacher'];
+let HAND=null;
+const PWR=[9,8,8,7,7,6,6,5,5,4,4,3,3,2,2,1];function card(id){const pw=PWR[DECK.indexOf(id)]||5;return{id,pw,n:id.split('-').slice(0,2).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ')}}
+window.playHand=function(bet,mode){if(S.c<bet)return toast('Not enough coppers');const d=DECK.slice().sort(()=>Math.random()-.5).map(card);HAND={bet,mode,me:d.slice(0,3),op:d.slice(3,6),round:0,w:0,l:0,log:''};S.c-=bet;drawHand()};
+function cardHTML(c,on){return `<button class="hc" ${on?`onclick="playCard('${c.id}')"`:'disabled'}><img src="${IMG(c.id)}" alt=""><span class="pw">${c.pw}</span><small>${esc(c.n)}</small></button>`}
+function drawHand(){const h=HAND,m=ME(),opn=h.op[h.round];const tell=m.sk.memory>=3?`<p class="muted" style="font-size:12.5px">I've watched Wendell long enough. His next card looks ${opn.pw>=6?'high':'low'}.</p>`:'';
+ openM(`<div class="in"><h3>HEIRLINE™ · Round ${h.round+1} of 3</h3><p style="font-size:14px">Wendell Ames lays a card face down. Highest power takes the round. Best of three wins the pot of ${h.bet*2} coppers.</p>${h.log}${tell}<div class="hand">${h.me.map(c=>cardHTML(c,true)).join('')}</div><p class="muted" style="font-size:12px;text-align:center;margin-top:8px">Rounds: ${h.w} won, ${h.l} lost</p></div>`)}
+window.playCard=function(id){const h=HAND;const c=h.me.find(x=>x.id===id),o=h.op[h.round];h.me=h.me.filter(x=>x.id!==id);
+ const res=c.pw>o.pw?'w':c.pw<o.pw?'l':(ME().sk.voice+rnd(6)>=5?'w':'l');if(res==='w')h.w++;else h.l++;
+ h.log=`<div class="duel"><div>${cardHTML(c,false)}<b>Me</b></div><span>${res==='w'?'beats':'loses to'}</span><div>${cardHTML(o,false)}<b>Wendell</b></div></div>`;h.round++;
+ if(h.w===2||h.l===2||h.round===3)return endHand();drawHand()};
+function endHand(){const h=HAND,won=h.w>h.l;const d=won?{c:h.bet*2,signal:2}:{signal:1};if(h.mode==='year')S.used.cards=(S.used.cards||0)+1;const out=fx(d);
+ const t=won?`I take two rounds off Wendell Ames in a hand of HEIRLINE and walk out ${h.bet} coppers ahead.`:`Wendell Ames takes the hand of HEIRLINE and my ${h.bet} coppers with it, and he's nice about it, which is worse.`;
+ L(`<b class="evt">HEIRLINE™.</b> ${t}`);HAND=null;save();render();openM(`<img class="art" src="${IMG('side-bet')}" alt=""><div class="in">${h.log}<h3>${won?'I win the hand':'Wendell wins the hand'}</h3><p>${t}</p><div>${chips(out)}</div><div style="height:12px"></div><button class="btn solid" onclick="closeM();runQ()">Continue</button></div>`)}
+openCards=function(){if(!canUse('cards',3))return toast('Wendell says come back next year');openM(`<div class="in"><h3>The Card Room</h3><p>Under the old café on the bottom tier, the room smells like smoke and orange peel, and Wendell Ames is dealing HEIRLINE™.</p><div class="ch">${[25,100,300].map(b=>`<button ${S.c<b?'disabled':''} onclick="closeM();playHand(${b},'year')">Sit down for ${b} coppers</button>`).join('')}<button onclick="closeM()">Not tonight</button></div></div>`)};
+const _doFree=doFree;doFree=function(k){if(k==='cards'){ensure();if(S.usedM.xcards)return toast('Once a month');if(S.c<20)return toast('Need 20 coppers');S.usedM.xcards=1;return playHand(20,'month')}return _doFree.apply(this,arguments)};
+
+/* --- 4. Outfits at Yvette Lacroix's shop --- */
+const GEAR={Obsidian:'Foundry leathers',Velo:'Runner silks',Nyra:'Archive robes',Concord:'Crimson suit',Hollow:'Valley linen'};
+window.OUTFITS=()=>[
+ {id:'work',n:GEAR[inHollow()?'Hollow':S.bl],cost:150,d:'Better at work. Performance up every month.',fx:{perf:2}},
+ {id:'gray',n:'Gray wool coat',cost:120,d:'Nobody looks twice. Signal down every month.',fx:{signal:-2}},
+ {id:'gold',n:'Gold-thread jacket',cost:400,d:'People remember my name. Presence up every month.',fx:{pres:1}},
+ {id:'evening',n:ME().pr==='he'?'Evening suit':'Evening dress',cost:600,d:'For the Ledger and the palace. Happiness and Presence up every month.',fx:{happy:1,pres:1}}];
+window.openShop=function(){const m=ME();if(m.age<14)return toast('Yvette says come back when you stop growing');const cur=S.outfit;
+ openM(`<img class="art" src="${IMG('yvette-lacroix-the-seamstress')}" alt=""><div class="in"><h3>Yvette Lacroix's Shop</h3><p style="font-size:14px">Yvette talks with pins in her mouth and never measures twice. ${cur?`I'm wearing the ${esc(OUTFITS().find(o=>o.id===cur)?.n||'last thing she made me')}.`:''}</p><div class="ch">${OUTFITS().map(o=>`<button ${cur===o.id||S.c<o.cost?'disabled':''} onclick="buyOutfit('${o.id}')">${esc(o.n)} · ${o.cost} coppers${cur===o.id?' · wearing':''}<small>${o.d}</small></button>`).join('')}<button onclick="closeM()">Just looking</button></div></div>`)};
+window.buyOutfit=function(id){const o=OUTFITS().find(x=>x.id===id);if(S.c<o.cost)return;S.c-=o.cost;S.outfit=id;L(`<b class="evt">Yvette Lacroix.</b> Yvette fits me for ${o.n.toLowerCase()} and sends me out the door looking like somebody.`);fx({happy:3});save();closeM();render();toast('Wearing the '+o.n)};
+const _em2=endMonth;endMonth=function(){const r=_em2.apply(this,arguments);try{if(S&&S.outfit){const o=OUTFITS().find(x=>x.id===S.outfit);if(o)fx(o.fx)}}catch(e){}return r};
+const _op=openPlace;openPlace=function(id){const r=_op.apply(this,arguments);if(id==='market'){const c=document.querySelector('#mbox .ch');if(c){const b=document.createElement('button');b.innerHTML=`Yvette Lacroix's shop<small>Outfits that change how the city treats me</small>`;b.onclick=()=>{closeM();openShop()};c.prepend(b)}}return r};
+})();
+</script>
+<style>
+.hand{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.hc{position:relative;padding:0;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:#111;cursor:pointer;text-align:center}
+.hc img{width:100%;height:120px;object-fit:cover;display:block}
+.hc .pw{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#ffe29a,#e0a93e);color:#1a1307;font:800 14px Montserrat;display:flex;align-items:center;justify-content:center}
+.hc small{display:block;font-size:10.5px;padding:6px 4px;color:#ddd}
+.hc:disabled{cursor:default}
+.duel{display:flex;align-items:center;gap:8px;justify-content:center;margin:8px 0}
+.duel>div{width:96px;text-align:center}.duel b{font-size:11px;color:var(--muted)}.duel span{font:800 12px Montserrat;color:var(--bl)}
+</style>
 </body>
 </html>
