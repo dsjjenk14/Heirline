@@ -1,0 +1,13 @@
+{
+	"appId": "com.heirlinegame.elarion",
+	"appName": "ELARION",
+	"webDir": "www",
+	"backgroundColor": "#0b0a08",
+	"android": {
+		"backgroundColor": "#0b0a08"
+	},
+	"ios": {
+		"backgroundColor": "#0b0a08",
+		"contentInset": "always"
+	}
+}
