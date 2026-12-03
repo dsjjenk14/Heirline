@@ -471,7 +471,10 @@ const AGENDAS=[
 {id:'clean',name:'Untouchable',pts:6,text:'Never get raided and never get Marked.',ok:p=>!p.g.raided&&!p.g.wasMarked},
 {id:'crown',name:'Crowned',pts:6,text:'Ascend an Heir and still have them on your board at the end.',ok:p=>p.board.some(h=>h.asc)}];
 
-function L(t){G.log.push(t);UI.log(t)}
+function fixYou(t){const V='plays|gains|loses|draws|discards|takes|pays|scores|wins|challenges|answers|ascends|steals|moves|gets|keeps|reveals|exiles|returns|names|picks|chooses|spends|sends|calls|declares|blocks|cancels|copies|looks|swaps|gives|trades|passes|drops|lands|Challenges|Ascends|Infiltrates|infiltrates|flips|bets|folds|raises|matches|catches|reaches|finishes|pushes|watches|guesses|misses|uses|sets|puts|holds|leads|starts|ends|recruits|buys|sells|hides|marks|burns|claims|joins|leaves|falls|survives|defends|attacks|rescues|saves|wakes|opens|closes|lies|tells|asks|bids|loses|chains|triggers|fires|counters|stops|ignores|skips|owes|earns|tops|ties';
+ return String(t).replace(new RegExp('\\bYou(:?) ('+V+')\\b','g'),(m,c,v)=>`You${c} ${/(ches|shes|sses|xes)$/.test(v)?v.slice(0,-2):v.slice(0,-1)}`).replace(/\bYou(:?) has\b/g,'You$1 have').replace(/\bYou(:?) is\b/g,'You$1 are').replace(/\bYou(:?) was\b/g,'You$1 were').replace(/\bYou(:?) does\b/g,'You$1 do').replace(/\bYou's\b/g,'Your').replace(/\bon You\b/g,'on you')}
+window.fixYou=fixYou;
+function L(t){t=fixYou(t);G.log.push(t);UI.log(t)}
 const rivals=p=>G.players.filter(q=>q!==p);const alive=()=>G.players.filter(q=>!q.out);const foes=p=>rivals(p).filter(q=>!q.out);
 const NO_DUO=['wiretap','alliance','unanimous','augustin-crane-the-strategist','laurent-hayes-the-broker','closed-vote','the-tribunal','judgment'];const duo=()=>G.players.length===2;const trialPool=()=>TRIALS.filter(t=>duo()?!NO_DUO.includes(t):G.players.length>2||t!=='judgment');
 const is=(h,k)=>h.c.id.startsWith(k)||(h.inh||[]).some(i=>i.startsWith(k));
