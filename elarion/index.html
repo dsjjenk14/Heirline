@@ -365,7 +365,7 @@ function newLife(blk,first,pr,last){
  const story=[];
  let shape=Math.random();
  if(shape<F.two){dad=mk({pr:'he',age:pAge+rnd(5),last,home:true,r:rr(55,90),noThey:1});marry(mom,dad);
-   if(ch(F.dl)){const ob=pick(Object.keys(BLS).filter(k=>k!==blk));(ch(.5)?mom:dad).bl=ob;}
+   if(ch(F.dl)){const ob=pick(BK4().filter(k=>k!==blk));(ch(.5)?mom:dad).bl=ob;}
  }else{ dad=mk({pr:'he',age:pAge+rnd(5),last:pick(B.sur),home:false,r:rr(20,60),noThey:1});
    const why=pick(blk==='Velo'?['split','split','died','exiled']:blk==='Nyra'?['hush','died','split']:blk==='Concord'?['red','died','split']:['died','died','split','exiled']);
    if(why==='died'){dad.alive=false;dad.died=2105-rnd(1)-0;dad.age=pAge+rnd(4);story.push(blk==='Obsidian'?`My dad died at the pour the spring before I was born, and his name is pressed into a brick on Cinder Row.`:`My dad died the year I was born, and my mom keeps his coat on the hook by the door.`)}
@@ -516,7 +516,7 @@ function relativesYear(){const m=ME();const B=BLS[S.bl];
   const r=rel(p);
   if(['Sister','Brother','Sibling','Half-Sister','Half-Brother','Half-Sibling','Cousin','Daughter','Son','Child'].includes(r)){
    const mAge=S.bl==='Velo'?19:S.bl==='Nyra'?27:23;
-   if(!p.spouse&&p.age>=mAge&&ch(S.bl==='Velo'?.25:.14)){const sbl=ch(.8)?p.bl:pick(Object.keys(BLS));const sp=mk({age:p.age+rr(-3,3),last:pick(BLS[sbl].sur),bl:sbl,r:rr(30,60)});if(sp.age>=21)sp.job=jobFor(sp);marry(p,sp);p.home=false;sp.home=false;
+   if(!p.spouse&&p.age>=mAge&&ch(S.bl==='Velo'?.25:.14)){const sbl=ch(.8)?p.bl:pick(BK4());const sp=mk({age:p.age+rr(-3,3),last:pick(BLS[sbl].sur),bl:sbl,r:rr(30,60)});if(sp.age>=21)sp.job=jobFor(sp);marry(p,sp);p.home=false;sp.home=false;
     if(r==='Daughter'||r==='Son'||r==='Child')Q.push(['kidwed',p.id]);else L(`My ${r.toLowerCase()} ${p.first} marries ${sp.first} ${sp.bl!==p.bl?'from '+sp.bl+' ':''}${pick(['on the bridge at sunset','in the hall with the whole cliff watching','in a small way that everybody complains about','after a fight that almost called it off'])}.`)}
    if(p.spouse&&P(p.spouse).alive&&p.age<42&&p.kids.length<(S.bl==='Nyra'?2:4)&&ch(.15)){const k=mk({age:0,last:p.last,bl:p.bl});link(p,k);link(P(p.spouse),k);if(r==='Daughter'||r==='Son'||r==='Child')L(`${p.first} has a baby named ${k.first}, and I'm a grandparent now, and I am not ready.`);else if(p.r>40)L(`My ${r.toLowerCase()} ${p.first} has a baby named ${k.first}.`)}
    if(p.home&&p.age>=24&&!p.spouse&&ch(.2)&&r!=='Daughter'&&r!=='Son'&&r!=='Child'){p.home=false;L(`${p.first} moves out into a place of ${PR[p.pr].p} own, and the house is quieter than I expected.`)}
@@ -628,7 +628,7 @@ const EV=[
  ch:[{t:'Bring a dish to the long tables',r:()=>[`My dish is gone in ten minutes, and somebody from the ${BLS[S.bl].head} table asks who made it.`,{pres:3,happy:4}]},{t:'Eat everything',r:()=>[`I eat at four different tables on three different cliffs and don't regret any of it.`,{happy:6,health:-1}]}]}
 ];
 function rollEv(){const a=ME().age;const el=EV.filter(e=>e.w>0&&(!e.q||e.q()));let t=el.reduce((s,e)=>s+e.w,0),r=Math.random()*t;for(const e of el){r-=e.w;if(r<=0)return e}return null}
-function meet(age){const pr=pick(['she','he','she','he','they']);const bl=ch(.7)?S.bl:pick(Object.keys(BLS));return mk({pr,age:age||clamp(ME().age+rr(-4,4),16,90),last:pick(BLS[bl].sur),bl,r:rr(30,55),tag:'friend'})}
+function meet(age){const pr=pick(['she','he','she','he','they']);const bl=ch(.7)?S.bl:pick(BK4());return mk({pr,age:age||clamp(ME().age+rr(-4,4),16,90),last:pick(BLS[bl].sur),bl,r:rr(30,55),tag:'friend'})}
 function meetNPC(){const used=new Set(Object.values(S.P).map(p=>p.img));const pool=NPCS.filter(n=>!used.has(n.id));const n=pick(pool.length?pool:NPCS);const[f,...l]=n.name.split(' ');
  return mk({pr:n.pr,first:f,last:l.join(' '),age:clamp(ME().age+rr(-8,8),18,85),bl:n.bl==='Unsworn'?'Unsworn':n.bl,img:n.id,role:n.role,r:rr(35,55),tag:'friend',job:n.role.replace(/^the /,'').replace(/^./,c=>c.toUpperCase())})}
 
@@ -783,7 +783,7 @@ const APPR={push:{n:'Push',sk:'grit',d:'Beats Talk'},slip:{n:'Slip',sk:'speed',d
 const BEATS={push:'talk',talk:'read',read:'slip',slip:'push'};
 let D=null;
 function startDuel(){if(!canUse('ring',3))return toast('Three Challenges a year');if(S.c<30)return toast('Entry is 30 coppers');useOnce('ring',3);S.c-=30;
- const ob=pick(Object.keys(BLS).filter(k=>k!==S.bl));const o=pick(NPCS.filter(n=>n.bl===ob));const lv=4+Math.min(10,Math.floor((S.flags.wins||0)*1.2)+rnd(3));
+ const ob=pick(BK4().filter(k=>k!==S.bl));const o=pick(NPCS.filter(n=>n.bl===ob));const lv=4+Math.min(10,Math.floor((S.flags.wins||0)*1.2)+rnd(3));
  const sk={grit:lv-2+rnd(3),speed:lv-2+rnd(3),memory:lv-2+rnd(3),voice:lv-2+rnd(3)};sk[BLS[ob].skill]+=3;D={o,ob,sk,me:0,them:0,round:1};drawDuel()}
 function drawDuel(msg){const m=ME();const fav=Object.keys(APPR).find(k=>APPR[k].sk===BLS[D.ob].skill);
  openM(`<img class="art" src="${IMG('under-the-bridge')}" alt=""><div class="in"><h3>The Monthly Challenge</h3><p class="muted" style="font-size:13px">Under the Long White Bridge on the Ring. Best of three. The Ring pays 150 coppers.</p>
@@ -879,7 +879,7 @@ function renderSetup(){const B=BLS[SETUP.bl];document.documentElement.style.setP
  <div class="blinfo">${B.blurb}<ul class="ways">${B.ways.map(w=>`<li>${w}</li>`).join('')}</ul><div class="muted" style="font-size:12px">Strength: <b style="color:var(--bl)">${SK[B.skill]}</b>. Your family is random every time: big or small, two parents or one, double-line or not.</div></div>
  <label>First name</label><input id="fn" maxlength="16" placeholder="Leave blank for a random name" value="${esc(SETUP.fn||'')}" oninput="SETUP.fn=this.value">
  <label>Family name</label><input id="ln" maxlength="16" placeholder="Leave blank for a ${SETUP.bl} family name" value="${esc(SETUP.ln||'')}" oninput="SETUP.ln=this.value">
- <label>Born</label><div class="chips">${['she','he','they'].map(p=>`<button class="chip ${SETUP.pr===p?'on':''}" onclick="SETUP.pr='${p}';renderSetup()">${p==='she'?'A girl':p==='he'?'A boy':'They/them'}</button>`).join('')}<button class="chip" onclick="SETUP.pr=pick(['she','he']);SETUP.bl=pick(Object.keys(BLS));renderSetup()">Surprise me</button></div>
+ <label>Born</label><div class="chips">${['she','he','they'].map(p=>`<button class="chip ${SETUP.pr===p?'on':''}" onclick="SETUP.pr='${p}';renderSetup()">${p==='she'?'A girl':p==='he'?'A boy':'They/them'}</button>`).join('')}<button class="chip" onclick="SETUP.pr=pick(['she','he']);SETUP.bl=pick(BK4());renderSetup()">Surprise me</button></div>
  <div style="height:20px"></div><button class="btn solid" onclick="begin()">Be born</button><div style="height:8px"></div><button class="btn ghost" onclick="render()">Back</button></div>`}
 function begin(){const cap=s=>s?s.trim().charAt(0).toUpperCase()+s.trim().slice(1):'';const fn=cap(SETUP.fn)||pick(FIRST[SETUP.pr]);newLife(SETUP.bl,fn,SETUP.pr,cap(SETUP.ln));TAB='life';render()}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('on')&&!S?._ev&&!D)closeM()});
@@ -949,7 +949,7 @@ function doFree(k){ensure();if(S.usedM['x'+k])return toast('Once a month');S.use
  const out=fx(d);L(t);save();render();showR(t,out)}
 function startDuel(){ensure();if(S.monthly){if(S.act<=0||S.challenged)return toast(S.challenged?'One Challenge a month':'No actions left');if(S.c<30)return toast('Entry is 30 coppers');S.act--;S.challenged=true}
  else{if(!canUse('ring',3))return toast('Three Challenges a year');if(S.c<30)return toast('Entry is 30 coppers');useOnce('ring',3)}S.c-=30;
- const ob=pick(Object.keys(BLS).filter(k=>k!==S.bl));const o=pick(NPCS.filter(n=>n.bl===ob));const lv=4+Math.min(10,Math.floor((S.flags.wins||0)*1.2)+rnd(3));
+ const ob=pick(BK4().filter(k=>k!==S.bl));const o=pick(NPCS.filter(n=>n.bl===ob));const lv=4+Math.min(10,Math.floor((S.flags.wins||0)*1.2)+rnd(3));
  const sk={grit:lv-2+rnd(3),speed:lv-2+rnd(3),memory:lv-2+rnd(3),voice:lv-2+rnd(3)};sk[BLS[ob].skill]+=3;D={o,ob,sk,me:0,them:0,round:1};drawDuel()}
 
 /* ---------- streets ---------- */
@@ -1063,7 +1063,7 @@ function render(){const app=$('#app');if(!S)return renderTitle();ensure();docume
  if(TAB==='acts'&&S.monthly)TAB='do';if(TAB==='do'&&!S.monthly)TAB='acts';
  const body={life:tLife,people:tPeople,acts:tActs,do:tDo,work:tWork,home:tHome}[TAB]||tLife;
  app.innerHTML=`<div id="hdr"><div class="row">${face(m,40)}<div class="who"><b>${esc(nm(m))}</b><small>${esc(job)} · ${S.bl}${m.dl?' / '+m.dl:''}</small></div><div class="date"><span style="font:700 18px Cinzel;color:var(--gold2)">${m.age}</span><br>${S.monthly?MONTHS[S.m].slice(0,3)+' ':''}${S.y}</div></div>
- <div class="money"><span>${S.c.toLocaleString()} coppers</span>${resName()?`<span>${S.res} ${resName()}</span>`:''}${S.monthly?`<span style="color:var(--red);letter-spacing:1px">${starStr()}</span>`:''}<span>Legacy ${S.legacy||0}</span></div></div>
+ <div class="money"><span>${S.c.toLocaleString()} coppers</span>${resName()?`<span>${S.res} ${resName()}</span>`:''}${S.monthly&&S.bl!=='Hollow'?`<span style="color:var(--red);letter-spacing:1px">${starStr()}</span>`:''}<span>Legacy ${S.legacy||0}</span></div></div>
  <div id="body">${body()}</div>
  <div id="dock"><div class="bars">${bar('Happiness',m.happy,'#e2b85c')}${bar('Health',m.health,'#4fc38a')}${bar('Presence',S.pres,BLS[S.bl].c)}${bar('Signal',S.signal,S.signal>=70?'#e0464f':S.signal>=45?'#d9a441':'#6f8f7d')}</div>
  <nav id="tabs">${tabB('life','Life')}${tabB('people','People')}${S.monthly?`<button class="ageup" onclick="endMonth()"><b>›</b><span>${S.held?'WAIT':'END'}</span><span style="font-size:7px">${MONTHS[S.m].slice(0,3).toUpperCase()}</span></button>`:`<button class="ageup" onclick="ageUp()"><b>+</b><span>AGE</span></button>`}${tabB(S.monthly?'do':'acts',S.monthly?'Do':'Do')}${tabB('work',m.age>=21?'Work':'School')}</nav>
@@ -1313,6 +1313,207 @@ function renderTitle(){const sv=load();
  <p class="lead">Elarion, 2105. Be born into one of the four Bloodlines, grow up, train, say a name at twenty-one, work the cliffs, take jobs on the bottom tier, keep the Veyl off your door, and carry your family from one generation to the next.</p>
  ${sv&&!sv.done?`<button class="btn solid" onclick="S=load();render()">Continue as ${esc(sv.P[sv.me].first)} ${esc(sv.P[sv.me].last)}</button><button class="btn" onclick="renderSetup()">New life</button>`:sv&&sv.done?`<button class="btn solid" onclick="S=load();render()">Continue the ${esc(sv.P[sv.me].last)} line</button><button class="btn" onclick="renderSetup()">New life</button>`:`<button class="btn solid" onclick="renderSetup()">Be born</button>`}
  <a class="btn ghost" style="text-align:center;text-decoration:none;margin-top:10px" href="https://heirline-game.com">Play the HEIRLINE™ card game</a>${cloudLine()}</div>`}
+render();
+</script>
+
+<script>
+'use strict';
+/* ================= v6: the Hollow ================= */
+const BK4=()=>['Obsidian','Velo','Nyra','Concord'];
+BLS.Hollow={c:'#8fbf6a',head:'',skill:'grit',art:'the-hollow',sur:['Okafor','Mensah','Haywood','Greer','Pruitt','Lyle','Ashby','Monroe','Reyes','Fields','Bellamy','Kincaid'],
+ short:'No Bloodlines. Orchards, the round school and the long roads.',
+ place:'the Hollow, a green valley at the end of the long roads',
+ house:'a small stone house at the edge of the bean rows, with the dye fields behind it and the river at the bottom of the hill',
+ blurb:'A long time ago, a woman named Ariana Sinclair walked out of the city with thirty-one families because she would not let anyone sort her children by blood. They found a green valley at the end of the long roads, with apple and peach orchards and dye fields of indigo and madder and marigold, and they called it the Hollow. There are no Bloodlines here and nobody is in charge. Every night at dusk, everyone says "Still here" for the ones who went up the long roads.',
+ ways:['There are no Bloodlines. Nobody sorts the children, and nobody is in charge.','Decisions get made together, slowly, at the round school, which is the slowest way anyone ever came up with to do anything.','People cry at the table, laugh in the road and say what they mean.','At sixteen you can go up the long roads to the city with papers and a name that isn\'t yours. Every night at dusk, the Hollow says "Still here" for everyone who went.'],
+ prof:{two:.8,sibs:[1,3],gpHome:.6,au:[1,3],pAge:[24,34],dl:0,split:.05},
+ jobs:[['Round School Student',0,0],['Orchard Hand',260,4],['Dye Field Worker',340,7],['Oven Baker',420,9],['Road Walker',520,11],['Round School Teacher',640,13],['Paper Writer',780,15],['Keeper of the Leaving',960,18]],
+ train:'the round school',train12:'There is no training hall in the Hollow, so at twelve I start at the round school with everyone else, learning letters from Nell Haywood and orchard work from whoever is in the orchard, and nobody asks what my blood is.',
+ elder:'Sits on the round school step and tells the old stories'};
+FUNERAL.Hollow=n=>`We bury ${n} under the trees with no stone, the Hollow way, and grief and bread arrive together, and at dusk the whole valley says "Still here."`;
+WED.Hollow=`in the orchard with the whole valley there, and nobody asks either of us what blood we are`;
+RIT.gain.Hollow=n=>`Nobody in the Hollow makes ${n} swear anything. Somebody hands ${n} a cedar token on a leather cord, and that's the whole welcome.`;
+RIT.lose.Hollow=n=>`The Hollow doesn't cut anyone loose. At dusk they add ${n}'s name to the people they say "Still here" for.`;
+
+const inHollow=()=>S&&S.bl==='Hollow';
+const hollowKnown=()=>S&&(S.bl==='Hollow'||S.flags.hollowFound);
+
+/* ---------- city players: the secret thread ---------- */
+EV.push(
+{id:'h-token',img:'the-cedar',t:'The Cedar Token',q:()=>!hollowKnown()&&!S.flags.hthread&&ME().age>=10,w:2,
+ tx:()=>{const e=homeFam().filter(p=>p.age>=55)[0];S._p=e?e.id:null;return e?`I'm looking for a sewing needle in ${callName(e)}'s drawer and find a little token carved from cedar, hanging on a worn leather cord, with a tree cut into one side that I've never seen on any Bloodline crest.`:`I find a little token carved from cedar in the gutter by the long stairs, on a worn leather cord, with a tree cut into one side that I've never seen on any Bloodline crest.`},
+ ch:[{t:'Ask about it',r:()=>{S.flags.hthread=1;const e=S._p&&P(S._p);return[e?`${callName(e)} takes it out of my hand very gently and says it's nothing, and puts it in a pocket instead of the drawer.`:`Nobody at the market has ever seen one, or that's what they say.`,{memory:1}]}},{t:'Keep it',r:()=>{S.flags.hthread=1;return[`I keep it under my pillow, and I don't know why it feels like a secret, but it does.`,{happy:2}]}}]},
+{id:'h-dusk',img:'the-night-of-lanterns',t:'At Dusk',q:()=>!hollowKnown()&&S.flags.hthread===1&&ME().age>=13,w:3,
+ tx:()=>`At dusk I see an old woman at the bridge rail looking down the gorge toward the long roads, and she says two words very quietly, like she says them every night: "Still here."`,
+ ch:[{t:'Ask her who she says it for',r:()=>{S.flags.hthread=2;return[`She looks at me for a long time and asks where I got the cedar token, and then she tells me there's somewhere at the end of the long roads, and that I should forget she said so.`,{memory:1}]}},{t:'Say it back',r:()=>{S.flags.hthread=2;return[`I say "Still here" back without knowing why, and she grabs my wrist, and then lets go and walks away fast.`,{happy:2}]}}]},
+{id:'h-roads',img:'the-old-road-gate',t:'The Long Roads',q:()=>!hollowKnown()&&S.flags.hthread===2&&ME().age>=17,w:4,
+ tx:()=>`Somebody leaves a map under my door, hand drawn on real paper, with the old road gate at the top and a long line going down through broken towns and dead stone to a valley drawn in green ink. At the bottom it says, in careful handwriting, "If you go, go quietly."`,
+ ch:[{t:'Go down the long roads',sub:'Three weeks there and back',r:()=>{findHollow();return[`I walk for nine days through gray stone and dead towns, and then I come over the last ridge at dusk, and the valley is so green it hurts my eyes, with orchards and dye fields and a round school, and everyone stops what they're doing and says "Still here." I stay a week. I come back up with a cedar token and a secret I can't tell anyone.`,{happy:12,legacy:40}]}},{t:'Burn the map',r:()=>{S.flags.hthread=9;return[`I burn it on the stove, and I dream about green for a month.`,{}]}}]}
+);
+function hollowUnlocked(){try{return localStorage.getItem('hl-elarion-hollow')==='1'}catch(e){return false}}
+function unlockHollow(){const was=hollowUnlocked();try{localStorage.setItem('hl-elarion-hollow','1')}catch(e){}if(!was)setTimeout(()=>toast('The Hollow is unlocked. You can now be born there.'),600)}
+function findHollow(){S.flags.hollowFound=true;S.flags.hthread=3;unlockHollow()}
+
+/* ---------- Hollow-born in the city: the secret ---------- */
+EV.push(
+{id:'h-recog',img:'read-the-room',t:'A Face from Home',q:()=>S.flags.hollowBorn&&!inHollow()&&ME().age>=16,w:2,
+ tx:()=>`An old keeper at the market looks at me for too long, and then says, very softly, the name I was born with in the Hollow.`,
+ ch:[{t:'Pretend not to hear',sub:'Voice',r:()=>chk('voice',10)?[`I keep walking like it's somebody else's name, and she lets me.`,{}]:[`I flinch, and she sees it, and now she knows.`,{signal:10}]},{t:'Say "Still here" under my breath',r:()=>[`She smiles with her whole face and buys me an orange, and I find out she came up the long roads forty years ago.`,{happy:8}]}]},
+{id:'h-census',img:'census',t:'The Papers',q:()=>S.flags.hollowBorn&&!inHollow()&&ME().age>=16,w:2,
+ tx:()=>`The census inspector reads my papers twice, slower the second time, and asks which hospital on which cliff I was born in.`,
+ ch:[{t:'Answer like it\'s true',sub:'Memory',r:()=>chk('memory',11)?[`I give the hospital, the floor and the name of the nurse, all of it from the papers, and he moves on.`,{}]:[`I get the floor wrong, and he writes something down.`,{signal:15}]},{t:'Spend a Secret or Favor',q:()=>S.res>0,r:()=>[`One quiet sentence to the right person, and my file is very clean again.`,{res:-1,signal:-5}]}]}
+);
+
+/* ---------- life in the Hollow ---------- */
+EV.push(
+{id:'h-dye',img:'the-hollow',t:'The Dye Fields',q:()=>inHollow()&&ME().age>=6,w:3,tx:()=>`It's harvest in the dye fields, indigo and madder and marigold, every color the city decided its people didn't need, and by dinner my hands are blue to the wrist.`,
+ ch:[{t:'Work until dark',r:()=>[`I work until dark and come home blue and orange and happy.`,{happy:5,grit:1}]},{t:'Start a dye fight',r:()=>[`It turns into a dye fight that half the valley joins, and nobody's clothes ever come clean.`,{happy:8}]}]},
+{id:'h-school',img:'nell-haywood-the-teacher',t:'The Round School',q:()=>inHollow()&&ME().age>=5&&ME().age<=18,w:3,tx:()=>`Nell Haywood teaches the whole valley's children in one round room, all ages at once, and today she asks a question nobody can answer, and looks at me.`,
+ ch:[{t:'Try anyway',sub:'Memory',r:()=>chk('memory',8)?[`I get it, and Nell writes my answer on the wall where it stays for years.`,{memory:1,grade:5}]:[`I get it wrong out loud, and Nell says wrong out loud is how you learn, and means it.`,{voice:1}]},{t:'Ask a better question',r:()=>[`I ask a better question, and Nell laughs and says that's the right answer.`,{voice:1,happy:3}]}]},
+{id:'h-lion',img:'the-hollow',t:'The Lion on the Door',q:()=>inHollow()&&ME().age>=6,w:1,tx:()=>`Somebody carved a lion into the cedar door of the round school years ago, all mane and teeth, and Nell has never painted over it, and today a little kid asks me who did it.`,
+ ch:[{t:'Tell the story',r:()=>[`I tell the story of the boy who carved it at fourteen, who went up the long roads, and the kid listens with his mouth open.`,{happy:4}]}]},
+{id:'h-bread',img:'fish-soup-on-the-stove',t:'Grief and Bread',q:()=>inHollow()&&ME().age>=8,w:2,tx:()=>`Somebody's grandfather dies in the night, and by morning there are warm rolls on every doorstep on the road, because in the Hollow, grief and bread always arrive together.`,
+ ch:[{t:'Bake for the family',r:()=>[`I bake all morning and carry two baskets over, and we sit with them until the bread is gone.`,{happy:4,grit:1}]},{t:'Sit with them',r:()=>[`I sit with them all afternoon and say almost nothing, which is what they needed.`,{happy:3}]}]},
+{id:'h-abel',img:'abel-mensah-the-road-walker',t:'Abel Comes Down',q:()=>inHollow()&&ME().age>=10,w:2,tx:()=>`Abel Mensah comes down the long roads at dusk with a family behind him, a mother and two kids, half-starved and filthy, who walked out of the city with nothing.`,
+ ch:[{t:'Give them my room',r:()=>[`I give them my room and sleep on the floor for a month, and the little one follows me everywhere.`,{happy:6,health:-2}]},{t:'Teach the kids the valley',r:()=>[`I show the kids the river and the orchards and the round school, and by the end of the week they've stopped flinching at loud noises.`,{happy:5}]}]},
+{id:'h-meeting',img:'quorum',t:'Deciding Together',q:()=>inHollow()&&ME().age>=14,w:2,tx:()=>`The Hollow meets at the round school to decide whether to send someone up the long roads this year, and everybody gets to talk, and it goes on until midnight, the way it always does.`,
+ ch:[{t:'Say what I think',sub:'Voice',r:()=>chk('voice',9)?[`I say what I think, and the room goes quiet, and then the decision goes my way.`,{voice:1,happy:4}]:[`I say what I think, and it gets lost in eleven other people saying what they think.`,{happy:1}]},{t:'Listen until the end',r:()=>[`I listen until the end, and I understand why the Hollow does it the slowest way anyone ever came up with.`,{memory:1}]}]},
+{id:'h-river',img:'the-cedar',t:'The River',q:()=>inHollow()&&ME().age>=4,w:2,tx:()=>`The river at the bottom of the valley is cold enough to stop your heart in spring, and every kid in the Hollow jumps in on the first warm day anyway.`,
+ ch:[{t:'Jump first',r:()=>[`I jump first and come up screaming, and everybody follows.`,{happy:7,grit:1}]},{t:'Push someone in',r:()=>[`I push my cousin in and get pushed in three seconds later.`,{happy:6}]}]},
+{id:'h-cards',img:'side-bet',t:'Cards on a Crate',q:()=>inHollow()&&ME().age>=8,w:2,tx:()=>`A boy sits on the step of the round school every evening dealing cards onto a crate from an old plastic deck worn soft at every corner, practicing against the person who isn't there yet.`,
+ ch:[{t:'Sit down and play',sub:'Memory',r:()=>chk('memory',9)?[`I beat him once in ten hands, and he looks at me like I just showed him something new.`,{memory:1,happy:4}]:[`He beats me ten times in a row and shows me how, slowly.`,{memory:1}]}]},
+{id:'h-still',img:'still-here',t:'Still Here',q:()=>inHollow()&&ME().age>=6&&Object.values(S.P).some(p=>p.alive&&!p.unborn&&isFamily(p)&&p.home===false),w:2,tx:()=>{const a=Object.values(S.P).filter(p=>p.alive&&!p.unborn&&isFamily(p)&&p.home===false);return `At dusk the whole valley stops and says "Still here" for everyone up the long roads, and tonight I say it for ${a.slice(0,2).map(p=>p.first).join(' and ')}.`},
+ ch:[{t:'Say it loud',r:()=>[`I say it loud enough to carry up the hill, and somebody across the bean rows says it back.`,{happy:5}]}]}
+);
+
+/* ---------- milestones: the Leaving at 16, Twenty-One in the Hollow ---------- */
+const _ms=milestones;
+milestones=function(a){if(inHollow()&&a===16&&!S.flags.left)Q.push(['leaving']);if(inHollow()&&a===21){Q.push(['h21']);return _ms(a===21?-1:a)}return _ms(a)};
+const _declare=declare;
+declare=function(){if(inHollow())return;return _declare()};
+function leavingEvent(){const m=ME();
+ showEv({img:'the-old-road-gate',t:'The Leaving',tx:`I'm sixteen, and in the Hollow that means I can go up the long roads to the city, with papers somebody wrote by lamplight and a name that isn't mine, and live inside a Bloodline for the rest of my life without ever telling anyone where I came from. Or I can stay.`,
+  ch:[...BK4().map(k=>({t:`Go up to ${k}`,sub:BLS[k].short,r:()=>{goUp(k);return[`I leave at dawn with a cedar token under my shirt and papers in my boot, and nine days later I walk into the ${k} cliffs as somebody new. At dusk, down in the valley, my family says "Still here" for me.`,{happy:-4,legacy:20}]}})),
+   {t:'Stay in the Hollow',r:()=>{S.flags.left='stay';return[`I stay, and nobody makes a speech about it, because in the Hollow staying is just living.`,{happy:6}]}}]})}
+function goUp(k){const m=ME();S.flags.left=k;S.flags.hollowBorn=true;S.flags.hollowFound=true;S.bl=k;m.bl=k;
+ Object.values(S.P).forEach(p=>{if(p.id!==m.id)p.home=false});S.home=0;S.rooms={};S.c+=60;S.signal=10}
+function h21(){const m=ME();
+ showEv({img:'the-cedar',t:'Twenty-One',tx:`In the city, at twenty-one, you stand up in a hall and say the name of your Bloodline. In the Hollow, at twenty-one, they plant a cedar with your name on a little board beside it, and everybody eats outside, and nobody asks you to say anything at all.`,
+  ch:[{t:'Plant the cedar and stay',r:()=>{m.job=BLS.Hollow.jobs[1][0];S.perf=50;S.yrsInJob=0;return[`We plant it at the edge of the orchard, and I start in the orchards on Monday.`,{happy:8}]}},
+   ...BK4().map(k=>({t:`Go up the long roads to ${k} now`,sub:'With papers and a name that isn\'t yours',r:()=>{goUp(k);m.job=BLS[k].jobs[1][0];S.perf=45;S.yrsInJob=0;return[`I go up late, at twenty-one, with good papers and a cedar token, and start work as ${article(m.job)} in ${k} like I was born there.`,{legacy:20}]}}))]})}
+
+/* ---------- exile now leads to the Hollow ---------- */
+function exileToHollow(){const m=ME();
+ showEv({img:'the-old-road-gate',t:'The Old Road Gate',tx:`The red lights come on again, and this time the Inspectors don't stop at the door, and Marlowe Kane reads my name off a glass tablet in a voice like he's ordering lunch. They walk me to the old road gate at the bottom of the cliffs while the whole row watches from the landings, and the gate opens on the long roads, and by morning the archive doesn't have my name in it anymore.`,
+  ch:[{t:'Walk the long roads',r:()=>['',{}]}]},()=>{
+  const known=S.flags.hollowFound;
+  const sp=m.spouse&&P(m.spouse)&&P(m.spouse).alive?P(m.spouse):null;
+  const kids=Object.values(S.P).filter(p=>p.alive&&p.parents.includes(m.id)&&p.age<18&&p.home);
+  const come=sp&&sp.r>55;
+  Object.values(S.P).forEach(p=>{if(p.id===m.id)return;if(p===sp&&come)return;if(kids.includes(p)&&(come||!sp))return;p.home=false});
+  [m,...(come?[sp]:[]),...kids.filter(()=>come||!sp)].forEach(p=>{p.bl='Hollow';p.dl=null});
+  S.bl='Hollow';m.exiled=false;unlockHollow();S.signal=0;S.held=0;S.racket=0;S.home=null;S.rooms={};S.flags.hollowFound=true;S.flags.left='stay';
+  m.job=BLS.Hollow.jobs[1][0];S.perf=50;S.yrsInJob=0;S.monthly=true;S.act=3;
+  const who=come?`${sp.first}${kids.length?' and the kids':''} came with me`:kids.length&&!sp?'the kids came with me':'I came alone';
+  showEv({img:'the-hollow',t:'The Hollow',tx:known?`I walk nine days through gray stone and dead towns, and I already know what's at the end, and when I come over the last ridge at dusk the whole valley stops and says "Still here," and this time they mean me.`:`I walk nine days through gray stone and dead towns with nothing, and I'm sure I'm going to die out here, and then I come over the last ridge at dusk and there's a valley so green it hurts my eyes, with orchards and dye fields and a round school and a river, and a hundred people stop what they're doing and say "Still here." Nobody in the city ever told me this place existed.`,
+   ch:[{t:'Walk down into the valley',r:()=>[`${who.charAt(0).toUpperCase()+who.slice(1)}. Somebody hands me a cedar token and a bowl of soup, and nobody asks what my blood is.`,{happy:15,legacy:30}]}]})})}
+const _runQ=runQ;
+runQ=function(){if(modalOn())return;if(Q.length&&Q[0][0]==='exile'){Q.shift();return exileToHollow()}if(Q.length&&Q[0][0]==='leaving'){Q.shift();return leavingEvent()}if(Q.length&&Q[0][0]==='h21'){Q.shift();return h21()}if(Q.length&&Q[0][0]==='rw'){Q.shift();return royalWedding()}return _runQ()};
+
+/* ---------- the Hollow month ---------- */
+const _endMonth=endMonth;
+endMonth=function(q){if(inHollow()){S.signal=0;S.held=0}return _endMonth(q)};
+const _ageUp=ageUp;
+ageUp=function(){const r=_ageUp();if(inHollow())S.signal=0;return r};
+function doH(k){ensure();if(S.act<=0)return toast('No actions left this month');const m=ME();let t,d;
+ if(k==='work'){if(!m.job)return toast('No work yet');d={c:4+m.sk.grit+rnd(5),perf:rr(5,10)};S.worked=1;t=pick([`I work the orchard rows from sunup and eat my lunch in the shade of a peach tree.`,`I spend the day in the dye fields and come home blue to the elbow.`,`I work the big ovens before dawn, and the whole road smells like bread by six.`])}
+ if(k==='teach'){d={happy:5,legacy:3,voice:ch(.4)?1:0};t=`I help Nell Haywood at the round school, and a little girl writes her whole name for the first time and makes me watch her do it four more times.`}
+ if(k==='still'){d={happy:6,legacy:2};t=`At dusk I stand with everyone and say "Still here" for the ones up the long roads, and the valley goes quiet for one breath, all at once.`}
+ if(k==='family'){return doM('family')}
+ if(k==='rest'){return doM('rest')}
+ if(k==='meeting'){d={voice:1,happy:2};t=`I go to the meeting at the round school and talk, and listen, and we decide nothing, and that's normal.`}
+ S.act--;const out=fx(d);L(t);save();render();showR(t,out)}
+function goUpLater(){openM(`<div class="in"><h3>Go Up the Long Roads</h3><p>With papers somebody writes by lamplight and a name that isn't mine, I can go up and live inside a Bloodline. ${S.flags.hollowBorn||S.raids.length?'Up there, somebody might remember my face.':''}</p><div class="ch">${BK4().map(k=>`<button onclick="closeM();goUp('${k}');ME().job=BLS['${k}'].jobs[1][0];S.perf=45;S.yrsInJob=0;L('I go up the long roads with good papers and a cedar token under my shirt, and nine days later I start work in ${k} like I was born there.');save();render()">${k}<small>${BLS[k].short}</small></button>`).join('')}<button onclick="closeM()">Stay</button></div></div>`)}
+function tDoHollow(){ensure();const m=ME(),dis=S.act<=0?'disabled':'';
+ const F=(k,t,s)=>`<button class="act" ${S.usedM['x'+k]?'disabled':''} onclick="doFree('${k}')"><b>${t}</b><small>${s}</small></button>`;
+ return `<div class="sec"><div class="sech"><h2>${MONTHS[S.m]} ${S.y}</h2><div class="dots">${[0,1,2].map(i=>`<i class="${i<S.act?'f':''}"></i>`).join('')}</div></div>
+ <div class="card" style="border-left:3px solid var(--bl);font-size:13px">The Veyl doesn't reach the Hollow. No drones, no Signal, no red lights. Just orchards, the round school and the river.</div>
+ <div class="acts">
+ <button class="act" ${dis} onclick="doH('work')"><b>Work</b><small>${esc(m.job||'Orchards, dye fields, ovens')}</small></button>
+ <button class="act" ${dis} onclick="openTrainM()"><b>Train</b><small>Grit ${m.sk.grit} · Speed ${m.sk.speed} · Memory ${m.sk.memory} · Voice ${m.sk.voice}</small></button>
+ <button class="act" ${dis} onclick="doH('family')"><b>Family time</b><small>Everyone at home</small></button>
+ <button class="act" ${dis} onclick="doH('teach')"><b>Help at the round school</b><small>Teach the little ones</small></button>
+ <button class="act" ${dis} onclick="doH('still')"><b>Say "Still here" at dusk</b><small>For the ones who went up</small></button>
+ <button class="act" ${dis} onclick="doH('meeting')"><b>Go to the meeting</b><small>Decide things together, slowly</small></button>
+ <button class="act" ${dis} onclick="doH('rest')"><b>Rest</b><small>Health up</small></button>
+ <button class="act" onclick="liveYear()"><b>Live a year</b><small>On routine</small></button>
+ </div>
+ <h2 class="h">Around the valley <span class="muted" style="font:400 11px Montserrat">free, once a month each</span></h2><div class="acts">${F('walk','Walk down to the river','Happiness')}${F('lantern','Light a lantern','For the ones who are gone')}</div>
+ ${m.age>=16?`<div style="height:12px"></div><button class="btn" onclick="goUpLater()">Go up the long roads to the city</button>`:''}</div>`}
+const _tDo=tDo;
+tDo=function(){return inHollow()?tDoHollow():_tDo()};
+const _tActs=tActs;
+tActs=function(){if(!inHollow())return _tActs();return `<div class="sec"><div class="card" style="font-size:13px">${esc(BLS.Hollow.blurb)}</div><div class="acts" style="margin-top:10px"><button class="act" onclick="doFree('walk')"><b>Run down to the river</b><small>Once a month</small></button><button class="act" onclick="openTrainM&&openTrainM()"><b>Practice something</b><small>Skills</small></button></div></div>`};
+/* doFree in the Hollow: the river walk */
+const _doFree=doFree;
+doFree=function(k){if(inHollow()&&k==='walk'){if(S.usedM['xwalk'])return toast('Once a month');S.usedM['xwalk']=1;const t=`I walk down to the river at the bottom of the valley and put my feet in the water, which is cold enough to stop my heart, and sit there until dusk.`;const out=fx({happy:6});L(t);save();render();return showR(t,out)}return _doFree(k)};
+/* kids' yearly activities can't call missing Bloodline items in the Hollow */
+const _trainM=trainM;
+trainM=function(s){if(S.act===undefined||S.act<=0){if(!S.monthly){S.act=1}}return _trainM(s)};
+
+/* ---------- setup: the Hollow is a starting choice ---------- */
+function renderSetup(){const B=BLS[SETUP.bl];document.documentElement.style.setProperty('--bl',B.c);
+ if(SETUP.bl==='Hollow'&&!hollowUnlocked())SETUP.bl='Obsidian';const all=hollowUnlocked()?[...BK4(),'Hollow']:BK4();
+ $('#app').innerHTML=`<div class="page"><h2 class="gold" style="font-size:20px">Where are you born?</h2>
+ <div class="blgrid">${all.map(k=>{const b=BLS[k];return `<button class="blc ${SETUP.bl===k?'on':''}" style="--bl:${b.c}${k==='Hollow'?';grid-column:1/-1':''}" onclick="SETUP.bl='${k}';renderSetup()"><img src="${IMG(b.art)}" alt=""${k==='Hollow'?' style="height:110px"':''}><b style="color:${b.c}">${k==='Hollow'?'The Hollow':k}</b><span>${b.short}</span></button>`}).join('')}</div>
+ <div class="blinfo">${B.blurb}<ul class="ways">${B.ways.map(w=>`<li>${w}</li>`).join('')}</ul><div class="muted" style="font-size:12px">${SETUP.bl==='Hollow'?'You found the Hollow in another life, so now you can be born here.':'Strength: <b style="color:var(--bl)">'+SK[B.skill]+'</b>. Your family is random every time.'}</div></div>
+ <label>First name</label><input id="fn" maxlength="16" placeholder="Leave blank for a random name" value="${esc(SETUP.fn||'')}" oninput="SETUP.fn=this.value">
+ <label>Family name</label><input id="ln" maxlength="16" placeholder="Leave blank for a random one" value="${esc(SETUP.ln||'')}" oninput="SETUP.ln=this.value">
+ <label>Born</label><div class="chips">${['she','he','they'].map(p=>`<button class="chip ${SETUP.pr===p?'on':''}" onclick="SETUP.pr='${p}';renderSetup()">${p==='she'?'A girl':p==='he'?'A boy':'They/them'}</button>`).join('')}<button class="chip" onclick="SETUP.pr=pick(['she','he']);SETUP.bl=pick(BK4());renderSetup()">Surprise me</button></div>
+ <div style="height:20px"></div><button class="btn solid" onclick="begin()">Be born</button><div style="height:8px"></div><button class="btn ghost" onclick="render()">Back</button></div>`}
+/* ---------- the big story moments: the King, Zuri, Tessa's bar ---------- */
+function royalSuitor(){const y=S.y,a=ME().age;if(y<=2112)return{id:'cassius-reign-king-of-halcyon',first:'Cassius',title:'the King',pr:'he',age:clamp(a+rr(2,6),24,40)};
+ return pick([{id:'nasir-reign-the-youngest',first:'Nasir',title:'the youngest Reign',pr:'he',age:clamp(a+rr(-2,3),19,45)},{id:'evie-reign-the-cable-racer',first:'Evie',title:'the King\'s daughter',pr:'she',age:clamp(a+rr(-2,3),19,45)},{id:'amara-reign-the-princess',first:'Amara',title:'the Princess',pr:'she',age:clamp(a+rr(-2,3),19,45)}])}
+const canCourt=()=>!S.flags.royal&&!ME().spouse&&!ME().partner&&ME().age>=18&&ME().age<=34&&!inHollow();
+EV.push(
+{id:'r-ball',img:'coronation',t:'The Palace Ball',q:()=>canCourt()&&!S.flags.court&&(S.pres>=30||ME().looks>=65),w:1.5,
+ tx:()=>{const r=royalSuitor();S.flags.suitor=r;return `An invitation comes up the stairs by hand, gold on black, and somehow I'm on the list for the palace ball on the highest cliff. Halfway through the night, ${r.first} Reign, ${r.title}, walks across the whole marble floor, past every Bloodline head in Elarion, and asks me to dance.`},
+ ch:[{t:'Dance',sub:'Voice',r:()=>{const r=S.flags.suitor;if(chk('voice',10)||ME().looks>=75){S.flags.court=1;return[`We dance twice, and talk the whole time, and when the music stops ${r.first} doesn't let go of my hand right away, and four hundred people notice.`,{pres:8,happy:8}]}return[`I step on ${r.first}'s foot twice and laugh, and ${r.first} laughs too, and then somebody more important cuts in.`,{pres:3,happy:3}]}},
+  {t:'Say I don\'t dance',r:()=>[`I say I don't dance, and ${S.flags.suitor.first} Reign looks at me like nobody has ever said no before.`,{pres:4}]}]},
+{id:'r-letters',img:'the-red-letter',t:'Letters from the Highest Cliff',q:()=>canCourt()&&S.flags.court===1,w:4,
+ tx:()=>`Letters start coming up the stairs by a palace runner, real paper, sealed in gold wax, and they're from ${(S.flags.suitor||(S.flags.suitor=royalSuitor())).first} Reign, and they're funny, and they're nothing like what the screens say about the Reign family.`,
+ ch:[{t:'Write back',r:()=>{S.flags.court=2;return[`I write back every week for a season, and my whole family pretends not to read over my shoulder.`,{happy:8}]}},{t:'Stop answering',r:()=>{S.flags.court=0;return[`I stop answering, because I know what the highest cliff does to people, and the letters stop too.`,{happy:-3}]}}]},
+{id:'r-choice',img:'the-swearing',t:'The Question',q:()=>canCourt()&&S.flags.court===2,w:6,
+ tx:()=>{const r=S.flags.suitor||(S.flags.suitor=royalSuitor());return `${r.first} Reign meets me alone on the Long White Bridge at midnight, with the falls on both sides and two Order guards pretending to look at the view, and asks me to marry into the Reign family.${S.y<=2107?' The match with Zuri Whitmore was supposed to be settled. In this life, it isn\'t.':''}`},
+ ch:[{t:'Say yes',r:()=>{Q.unshift(['rw']);return['',{}]}},{t:'Say no',r:()=>{S.flags.court=9;return[`I say no on the Long White Bridge, and ${S.flags.suitor.first} Reign nods once and walks back to the palace alone, and the story is all over the city by morning.`,{pres:12,happy:-4}]}}]},
+{id:'z-gold',img:'zuri-adebayo-the-first-heir',t:'Sold in Gold',q:()=>S.y>=2105&&S.y<=2107&&ME().age>=6&&!S.flags.royal&&!S.flags.zgold&&!inHollow(),w:5,
+ tx:()=>`At seven o'clock exactly, gold letters a foot high crawl along every bridge rail on all seven cliffs, and bloom out of the holo-tablet over our kitchen counter, and everybody in the house puts down their forks: ZURI WHITMORE, FIRST HEIR, WILL MARRY CASSIUS REIGN, KING OF ELARION.`,
+ ch:[{t:'Go out on the bridge to watch',r:()=>{S.flags.zgold=1;return[`The whole cliff is out on the bridges, reading it again and again, and up on the highest cliff a girl in a champagne dress is standing on a balcony, smiling like she practiced it.`,{happy:2}]}},{t:'Keep eating',r:()=>{S.flags.zgold=1;return[`I keep eating, and somebody at the table says "That poor girl," and nobody argues.`,{}]}}]},
+{id:'t-pour',img:'tessa-wilde-the-bartender',t:'The Ledger',q:()=>ME().age>=21&&!inHollow(),w:2,
+ tx:()=>`Behind the long, low bar of the Ledger on Crimson Walk, a red-haired woman pours drinks and smiles and listens, the way she does every night, and she has mine poured before I sit down.`,
+ ch:[{t:'Ask how she knew',r:()=>[`Tessa Wilde says she knows everybody's drink, and then tells me mine is going to change soon, and won't say why.`,{happy:4}]},{t:'Stay until close',r:()=>[`I stay until Tessa starts stacking chairs, and she lets me help, and while we stack she tells me which councilor drinks here on Fridays with somebody who isn't his wife.`,{res:S.bl==='Nyra'||S.bl==='Concord'?1:0,happy:3}]}]},
+{id:'t-home',img:'tessa-wilde-the-bartender',t:'Go Home',q:()=>ME().age>=21&&ME().happy<45&&!inHollow(),w:3,
+ tx:()=>`I've been at the Ledger too many nights in a row, and tonight Tessa takes the glass out of my hand before I finish it and says, "Go home. Come back when you're here for the company."`,
+ ch:[{t:'Go home',r:()=>[`I go home and sleep for eleven hours, and when I come back next week Tessa pours me tea and charges me for whiskey.`,{health:5,happy:4}]},{t:'Argue with her',r:()=>[`I argue, and Tessa just waits, red hair falling out of its clip, until I hear myself, and go home.`,{happy:2}]}]},
+{id:'t-cards',img:'the-pot',t:'Under the Old Café',q:()=>ME().age>=18&&S.y>=2097&&!inHollow(),w:1.5,
+ tx:()=>`There's a card room under the old café on the bottom tier of the market, and tonight a young man from nowhere is running Wendell's floor, dealing like he's practicing against somebody who isn't there yet, and he looks up when I come in.`,
+ ch:[{t:'Sit at his table',sub:'Memory',r:()=>chk('memory',12)?[`I win one hand off him in twenty, and he grins like I gave him something, and says his name is Memphis.`,{c:60,memory:1}]:[`He takes my coppers so politely I almost thank him, and says his name is Memphis, and to come back when I've practiced.`,{c:-30,memory:1}]},{t:'Just watch',r:()=>[`I watch him deal for an hour and learn more about cards than in my whole life before.`,{memory:1}]}]},
+{id:'a-speaker',img:'arielle-blake-first-speaker',t:'The First Speaker',q:()=>S.y>=2120&&ME().age>=10&&!S.flags.aspeak&&!inHollow(),w:4,
+ tx:()=>`The ninety white steps up to the Concord hall fill from the bottom up, every Bloodline crushed together, to watch Arielle Blake sworn in as First Speaker, and she says her own name like she's been waiting her whole life to say it out loud.`,
+ ch:[{t:'Push to the front',r:()=>{S.flags.aspeak=1;return[`I get close enough to see her hands shaking, and then they stop.`,{happy:5}]}},{t:'Watch from the top step',r:()=>{S.flags.aspeak=1;return[`From the top step the whole crowd looks like one thing, breathing.`,{happy:4}]}}]},
+{id:'e-gap',img:'evie-reign-the-cable-racer',t:'Evie on the High Line',q:()=>S.y>=2124&&ME().age>=8&&!S.flags.eviegap&&!inHollow(),w:4,
+ tx:()=>`At the Gap Run, the King's daughter Evie Reign lets go of the main cable at the first tower and swings onto the high line in one motion, without seeming to look, and eleven thousand people in teal scarves roar her name.`,
+ ch:[{t:'Roar with them',r:()=>{S.flags.eviegap=1;return[`I yell her name until my voice gives out, and I'm not even Velo.`,{happy:6}]}},{t:'Watch the royal box instead',r:()=>{S.flags.eviegap=1;return[`In the royal box, the Queen is gripping the rail so hard her knuckles are pale, and the King is laughing into his coffee.`,{memory:1}]}}]}
+);
+function royalWedding(){const m=ME(),r=S.flags.suitor;
+ const sp=mk({pr:r.pr,first:r.first,last:'Reign',age:r.age,bl:S.bl,img:r.id,r:90,home:true});marry(m,sp);m.partner=null;S.flags.royal=true;S.flags.court=3;
+ showEv({img:'coronation',t:'The Royal Wedding',tx:`The whole city turns gold again, and this time the letters on every bridge rail say my name. We marry on the highest cliff in front of every Bloodline head in Elarion, with my family in the front row trying very hard not to cry and failing, and the Onyx Order watching from the back of the hall the way it watches everything.`,
+  ch:[{t:'Walk down the aisle',r:()=>{S.home=3;return[`I marry ${r.first} Reign, and I move into the palace on the highest cliff, where everyone in the city can look up and see me.`,{pres:40,happy:15,c:2000,signal:10,legacy:150}]}}]})}
+const _endMonth2=endMonth;
+endMonth=function(q){if(S&&S.flags&&S.flags.royal&&!inHollow())S.c+=150;return _endMonth2(q)};
+
+const HOLLOW_OK=['candy','bully','teacher','crush','grades','sick','cake'];
+EV.forEach(e=>{if(e.id.startsWith('h-')||HOLLOW_OK.includes(e.id))return;const q=e.q;e.q=()=>!inHollow()&&(!q||q())});
 render();
 </script>
 
