@@ -1994,7 +1994,7 @@ function confetti(){const cols=['#ffe29a','#e0a93e',getComputedStyle(document.do
 window.confetti=confetti;
 const _ca=checkAmb;checkAmb=function(){const n=(S&&S.ambDone||[]).length;const r=_ca.apply(this,arguments);if(S&&(S.ambDone||[]).length>n)confetti();return r};
 /* painted faces: nearest painted portrait in the same Bloodline */
-const NEAR={girl:['boy'],boy:['girl'],teengirl:['woman','girl'],teenboy:['man','boy'],woman:['mom','teengirl'],man:['dad','teenboy'],mom:['woman','grandma'],dad:['man','grandpa'],grandma:['mom'],grandpa:['dad']};
+const NEAR={girl:[],boy:[],teengirl:['woman','girl'],teenboy:['man','boy'],woman:['mom','teengirl'],man:['dad','teenboy'],mom:['woman','grandma'],dad:['man','grandpa'],grandma:['mom'],grandpa:['dad']};
 const _po=photoOf;window.photoOf=function(p){const d=_po(p);if(d)return d;const set=PORT[p.bl];if(!set)return null;const a=p.age||0,f=p.pr==='she',m=p.pr==='he';if(a<4||(!f&&!m))return null;const k=a<13?(f?'girl':'boy'):a<22?(f?'teengirl':'teenboy'):a<38?(f?'woman':'man'):a<58?(f?'mom':'dad'):(f?'grandma':'grandpa');for(const n of NEAR[k]||[])if(set[n])return set[n];return null};
 /* painted town */
 const _cs=citySVG;citySVG=function(){return _cs.apply(this,arguments).replace('<rect width="380" height="940" fill="url(#sky)"/>','<image href="art/bg.jpg" x="-260" y="0" width="900" height="940" preserveAspectRatio="xMidYMid slice" opacity=".9"/><rect width="380" height="940" fill="#000" opacity=".35"/>').replace(/fill="(#[0-9a-f]{6})"( stroke="[^"]+" stroke-opacity="[^"]+" stroke-width="[^"]+"\/><text)/gi,'fill="$1" fill-opacity=".55"$2')};
