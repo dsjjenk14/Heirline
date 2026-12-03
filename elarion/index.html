@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ELARION: Seven Cliffs · A HEIRLINE™ Game</title>
+<meta name="theme-color" content="#0b0a08">
+<style>
+@font-face{font-family:'Montserrat';src:url(fonts/Montserrat.ttf) format('truetype');font-weight:100 900}
+@font-face{font-family:'Cinzel';src:url(fonts/Cinzel.ttf) format('truetype');font-weight:400 900}
+:root{--bg:#0b0a08;--panel:#14120e;--panel2:#1b1812;--line:#3a3021;--gold:#e2b85c;--gold2:#f4d98f;--txt:#ece4d2;--muted:#9d927c;--red:#e0464f;--green:#4fc38a;--bl:#e2b85c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 Montserrat,system-ui,sans-serif}
+button{font:inherit;color:inherit}
+.wrap{max-width:560px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:170px}
+h1,h2,h3{font-family:Cinzel,serif;font-weight:700;margin:0;letter-spacing:.06em}
+.gold{color:var(--gold)}
+.muted{color:var(--muted)}
+.btn{display:block;width:100%;padding:13px 16px;border:1px solid var(--gold);background:linear-gradient(180deg,#2a2214,#16120b);color:var(--gold2);font:700 13px Montserrat;letter-spacing:.16em;text-transform:uppercase;border-radius:4px;cursor:pointer}
+.btn.solid{background:linear-gradient(180deg,#f2d27e,#c99a3e);color:#1a1307;border-color:#f2d27e}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.sm{display:inline-block;width:auto;padding:8px 12px;font-size:11px}
+.ghost{background:none;border:1px solid var(--line);color:var(--muted)}
+/* title */
+#title{min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 22px 40px;background:linear-gradient(180deg,rgba(11,10,8,.2),rgba(11,10,8,.75) 45%,var(--bg) 78%),url(art/bg.jpg) center top/cover}
+#title .crest{width:96px;height:96px;margin:0 auto 10px;display:block;filter:drop-shadow(0 6px 20px #000)}
+#title h1{text-align:center;font-size:38px;letter-spacing:.18em;background:linear-gradient(180deg,#fff2c4,#e2bd63 50%,#9c6f22);-webkit-background-clip:text;background-clip:text;color:transparent}
+#title .sub{text-align:center;font:700 10px Montserrat;letter-spacing:.34em;color:var(--gold);margin:6px 0 4px}
+#title .lead{text-align:center;color:var(--muted);font-size:13px;margin:10px 8px 22px}
+#title .btn{margin-top:10px}
+/* setup */
+.page{padding:20px 18px}
+.blgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.blc{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);cursor:pointer;text-align:left;padding:0}
+.blc img{width:100%;height:120px;object-fit:cover;display:block}
+.blc b{display:block;font:700 15px Cinzel;padding:8px 10px 0;letter-spacing:.08em}
+.blc span{display:block;font-size:11px;color:var(--muted);padding:0 10px 10px}
+.blc.on{outline:2px solid var(--bl);border-color:transparent}
+.blinfo{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--bl);padding:12px 14px;border-radius:4px;font-size:14px;margin-bottom:16px}
+label{display:block;font:700 10px Montserrat;letter-spacing:.22em;color:var(--gold);margin:14px 0 6px;text-transform:uppercase}
+input,select{width:100%;padding:12px;background:#0f0d0a;border:1px solid var(--line);color:var(--txt);border-radius:4px;font:15px Montserrat}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:8px 12px;border:1px solid var(--line);border-radius:20px;background:var(--panel);font-size:13px;cursor:pointer}
+.chip.on{border-color:var(--bl);color:var(--bl)}
+/* header */
+#hdr{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#0b0a08 70%,rgba(11,10,8,.92));padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+#hdr .row{display:flex;align-items:center;gap:10px}
+#hdr .crest{width:34px;height:34px;border-radius:50%;border:2px solid var(--bl);display:flex;align-items:center;justify-content:center;font:700 13px Cinzel;color:var(--bl);flex:none}
+#hdr .who{flex:1;min-width:0}
+#hdr .who b{font:700 15px Cinzel;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hdr .who small{color:var(--muted);font-size:11px}
+#hdr .date{text-align:right;font:700 11px Montserrat;letter-spacing:.12em;color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:5px 4px;text-align:center}
+.st i{display:block;font-style:normal;font:700 8px Montserrat;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.st b{font:700 15px Montserrat}
+.st .bar{height:3px;background:#2a241a;margin-top:3px;border-radius:2px;overflow:hidden}
+.st .bar div{height:100%}
+.standing{margin-top:8px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between}
+.standing b{color:var(--bl);font-weight:700}
+/* tabs */
+#tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:grid;grid-template-columns:repeat(5,1fr);background:#0d0b08;border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+#tabs button{background:none;border:0;padding:12px 2px 14px;font:700 9px Montserrat;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;cursor:pointer}
+#tabs button.on{color:var(--gold)}
+#tabs svg{display:block;margin:0 auto 4px;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+.sec{padding:14px 16px}
+.sech{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.sech h2{font-size:15px;color:var(--gold)}
+.dots{display:flex;gap:5px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);display:block}
+.dots i.f{background:var(--gold)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.act{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:11px 10px;text-align:left;cursor:pointer;min-height:68px}
+.act b{display:block;font-size:13px;line-height:1.25}
+.act small{display:block;color:var(--muted);font-size:11px;margin-top:3px;line-height:1.3}
+.act:disabled{opacity:.38;cursor:default}
+.act.big{grid-column:1/-1;display:flex;gap:12px;align-items:center;border-color:#5a4726;background:linear-gradient(90deg,#1e1910,#14120e)}
+.act.big img{width:64px;height:54px;object-fit:cover;border-radius:4px;flex:none}
+.endrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.journal{margin-top:16px}
+.jn{border-left:2px solid var(--line);padding:4px 0 10px 12px;font-size:13.5px}
+.jn em{display:block;font-style:normal;font:700 9px Montserrat;letter-spacing:.16em;color:var(--gold);margin-bottom:2px}
+.d{display:inline-block;font:700 10px Montserrat;padding:1px 6px;border-radius:10px;margin:3px 4px 0 0;background:#211c13;border:1px solid var(--line)}
+.d.up{color:var(--green)}.d.dn{color:var(--red)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px;margin-bottom:8px}
+.pp{display:flex;gap:12px;align-items:center}
+.pp img,.pp .ini{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--line);flex:none}
+.pp .ini{display:flex;align-items:center;justify-content:center;font:700 18px Cinzel;background:#1d1912;color:var(--gold)}
+.pp .tx{flex:1;min-width:0}
+.pp .tx b{display:block;font-size:14px}
+.pp .tx small{color:var(--muted);font-size:11.5px;display:block}
+.aff{height:4px;background:#2a241a;border-radius:2px;margin-top:6px;overflow:hidden}
+.aff div{height:100%;background:var(--gold)}
+.ppb{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tag{display:inline-block;font:700 9px Montserrat;letter-spacing:.12em;padding:2px 6px;border-radius:3px;border:1px solid currentColor;margin-left:4px;vertical-align:middle;text-transform:uppercase}
+/* district */
+.plots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plot{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);min-height:150px;cursor:pointer;padding:0;text-align:left}
+.plot img{width:100%;height:96px;object-fit:cover;display:block}
+.plot .pi{padding:8px 10px}
+.plot .pi b{display:block;font-size:13px}
+.plot .pi small{color:var(--muted);font-size:11px}
+.plot.empty{display:flex;align-items:center;justify-content:center;border-style:dashed;color:var(--muted);font:700 11px Montserrat;letter-spacing:.16em}
+.lv{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.75);border:1px solid var(--gold);color:var(--gold);font:700 10px Montserrat;padding:2px 6px;border-radius:3px}
+.closed{position:absolute;inset:0 0 auto 0;height:96px;background:rgba(150,10,20,.5);display:flex;align-items:center;justify-content:center;font:700 11px Montserrat;letter-spacing:.2em}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:20;display:none;align-items:flex-end;justify-content:center}
+#modal.on{display:flex}
+#mbox{background:var(--panel2);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-top:2px solid var(--gold);border-radius:10px 10px 0 0}
+#mbox .art{width:100%;height:210px;object-fit:cover;display:block;border-bottom:1px solid var(--line)}
+#mbox .in{padding:16px 18px 22px}
+#mbox h3{color:var(--gold2);font-size:19px;margin-bottom:8px}
+#mbox p{margin:0 0 12px;font-size:15px}
+#mbox .ch{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+#mbox .ch button{text-align:left;padding:12px 14px;background:#211c13;border:1px solid #4d3d22;border-radius:6px;cursor:pointer;font-size:14px}
+#mbox .ch button small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+#mbox .ch button:disabled{opacity:.4}
+.duel{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 12px}
+.duel .side{flex:1;text-align:center}
+.duel .side img,.duel .side .ini{width:70px;height:70px;border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--bl);margin:0 auto 4px;display:block}
+.duel .side .ini{display:flex;align-items:center;justify-content:center;font:700 22px Cinzel;background:#1d1912}
+.duel .vs{font:700 13px Cinzel;color:var(--gold)}
+.score{font:700 22px Cinzel;color:var(--gold2)}
+.appr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.appr button{padding:12px 8px;background:#211c13;border:1px solid #4d3d22;border-radius:6px;cursor:pointer;text-align:center}
+.appr button b{display:block;font-size:14px}
+.appr button small{color:var(--muted);font-size:10.5px}
+.hint{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px}
+.tree .gen{font:700 10px Montserrat;letter-spacing:.2em;color:var(--gold);margin:14px 0 6px}
+.toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:#221c11;border:1px solid var(--gold);padding:8px 14px;border-radius:20px;font-size:12px;z-index:30;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+a{color:var(--gold)}
+
+/* v2 layout */
+#hdr .date{line-height:1.1}
+.money{display:flex;gap:14px;margin-top:8px;font:700 11px Montserrat;letter-spacing:.08em;color:var(--gold)}
+.money span:last-child{margin-left:auto;color:var(--muted)}
+.fc{border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--line);flex:none;display:block}
+.fc.ini{display:flex;align-items:center;justify-content:center;font-family:Cinzel,serif;font-weight:700;background:#1b1812}
+#dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;background:#0d0b08;border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:8px 14px 4px}
+.sb{display:flex;align-items:center;gap:6px;font-size:10px}
+.sb span{width:62px;color:var(--muted);font-weight:700;letter-spacing:.06em}
+.sb .bt{flex:1;height:6px;background:#2a241a;border-radius:3px;overflow:hidden}
+.sb .bt div{height:100%}
+.sb b{width:32px;text-align:right;font-size:10px}
+#dock #tabs{position:static;transform:none;display:grid;grid-template-columns:1fr 1fr 1.1fr 1fr 1fr;align-items:end;border:0}
+#dock #tabs button{padding:12px 2px 14px;font:700 10px Montserrat;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:none;border:0;cursor:pointer}
+#dock #tabs button.on{color:var(--gold)}
+#dock .ageup{margin-top:-22px;width:68px;height:68px;justify-self:center;border-radius:50%!important;background:linear-gradient(180deg,#f2d27e,#c99a3e)!important;color:#1a1307!important;border:3px solid #0d0b08!important;box-shadow:0 0 0 1px var(--gold),0 6px 18px rgba(0,0,0,.6);padding:0!important;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#dock .ageup b{font:700 26px Montserrat;line-height:1}
+#dock .ageup span{font:800 9px Montserrat;letter-spacing:.2em}
+.homeb{position:absolute;right:12px;top:-40px;background:#1b1812;border:1px solid var(--gold);color:var(--gold);font:700 10px Montserrat;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;border-radius:16px;cursor:pointer}
+.yr{border-left:2px solid var(--line);padding:2px 0 12px 12px}
+.yr em{display:block;font-style:normal;font:700 10px Montserrat;letter-spacing:.16em;color:var(--gold);margin-bottom:3px}
+.yr p{margin:0 0 6px;font-size:14px}
+.h{font-size:14px;color:var(--gold);margin:18px 0 8px}
+.prow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:9px 10px;margin-bottom:7px;cursor:pointer}
+.prow .tx{flex:1;min-width:0}.prow b{font-size:14px;display:block}.prow small{color:var(--muted);font-size:11.5px}
+.prow.dead{opacity:.55}
+.evt{color:var(--gold2);font-weight:700}
+.ext summary{font:700 14px Cinzel;color:var(--gold);margin:18px 0 8px;cursor:pointer}
+.ways{margin:8px 0 4px;padding-left:18px;font-size:13px}.ways li{margin-bottom:4px}
+.pp .tx small{display:block;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="modal"><div id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+/* ================= HELPERS ================= */
+const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ch=p=>Math.random()<p,rr=(a,b)=>a+rnd(b-a+1);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IMG=id=>'art/'+id+'.jpg';
+const SAVE='elarion-v2';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2000)}
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const SK={grit:'Grit',speed:'Speed',memory:'Memory',voice:'Voice'};
+const PR={she:{s:'she',o:'her',p:'her',S:'She'},he:{s:'he',o:'him',p:'his',S:'He'},they:{s:'they',o:'them',p:'their',S:'They'}};
+
+/* ================= WORLD DATA ================= */
+const FIRST={she:['Naomi','Simone','Imani','Camille','Zora','Ruby','Hazel','Alana','Corinne','Celeste','June','Phoebe','Vivian','Iris','Nadia','Harper','Maya','Ada','Lena','Josephine','Renee','Dahlia','Gwen','Noor','Aaliyah','Bernice','Della','Eloise','Faye','Gloria','Hattie','Inez','Joy','Kendra','Lorraine','Mabel','Nina','Odette','Pearl','Rosalind','Sasha','Tamara','Ursula','Vera','Winnie','Yvonne','Zuri','Amara','Brielle','Coretta','Danica','Etta','Fern','Georgia','Ione','Lila','Minerva','Opal','Regina','Stella','Talia','Viola'],
+ he:['Josiah','Elijah','Caleb','Miles','Isaiah','Gabriel','Malcolm','Desmond','Julian','Theo','Ezra','Roman','Darius','Langston','Silas','Wesley','Owen','Reid','Andre','Calvin','Jonah','Felix','Bennett','Ellis','Abram','Booker','Cedric','Dorian','Emmett','Frederick','Gideon','Harlan','Ivan','Jerome','Kofi','Lamar','Moses','Nathaniel','Otis','Percy','Quentin','Rufus','Solomon','Terrence','Ulysses','Vernon','Walker','Xavier','Amos','Bishop','Clement','Dexter','Elias','Forrest','Grady','Hollis','Isaac','Jasper','Lionel','Milo','Nolan','Reginald'],
+ they:['Avery','Jordan','River','Sage','Rowan','Quinn','Emery','Shiloh','Indigo','Marlowe','Ash','Remy']};
+const BLS={
+ Obsidian:{c:'#d67c42',head:'Graves',skill:'grit',art:'kingston-graves-the-foundry-heir',sur:['Tate','Kettle','Tolbert','Carver','Mabry','Pike','Gray','Stone','Rhodes','Nash','Toles','Ortiz','Reyes','Mercer'],
+  short:'The builders. Big houses, loud steps, everybody on the pour.',
+  place:'the Obsidian cliff on the east ridge',
+  house:'a stone row house on the east ridge where the foundry glow comes through the curtains all night',
+  blurb:'The builders came up the mountain first, carrying hammers and chisels and coils of steel cable, and they took the cliffs with the best stone. Obsidian families are big and loud and live three generations to a house, and everybody works the pour, and the old ones sit on the front steps at the nine o\'clock bell and call out the name of everyone who passes.',
+  ways:['Three generations under one roof is normal, and cousins live two doors down.','Kids sweep foundry floors at 12 and go on the pour at 14.','The whole family brings in money, and the whole family gets hurt at the pour sometimes.','When someone marries in, they pour their own copper brick for the foundry wall. When someone leaves, the foundry goes quiet for the Cooling.'],
+  prof:{two:.86,sibs:[1,4],gpHome:.7,au:[1,3],pAge:[21,31],dl:.25,split:.06},
+  jobs:[['Floor Sweeper',0,0],['Pour Hand',520,4],['Welder',760,7],['Rigger',980,9],['Crane Operator',1250,11],['Shift Lead',1650,13],['Foreman',2200,15],['Foundry Master',3100,18]],
+  train:'the foundries',train12:'I start at the foundry with a broom and a pair of borrowed boots, sweeping slag off the floor while the older kids work the pour and pretend not to see me.',
+  elder:'Sits on the front steps calling out names'},
+ Velo:{c:'#28cdbe',head:'Fox',skill:'speed',art:'imara-fox-the-runners-voice',sur:['Mercer','Rowe','Ellis','Coleman','Brooks','Shaw','Whitaker','Monroe','Lane','Holloway','Knight','Quill','Daniels','Okafor'],
+  short:'The runners. Marry young, argue loud, make up louder.',
+  place:'the Velo cliff over the gorge',
+  house:'a house that hangs off the rock on iron arms, with a front porch sixty feet over nothing',
+  blurb:'The runners moved food and medicine through places nobody else would go, and they were fast and quiet and did not trust anyone they could not outrun. Velo families marry young and argue loudly and make up even more loudly, and they will forgive you almost anything except being slow.',
+  ways:['People marry young here, sometimes before twenty, and families start early.','Arguments are loud, and making up is louder, and nobody holds a grudge past dinner.','Kids go on the cables at 12 and the gaps at 13, and every runner carries a line with their name woven into it.','When someone leaves, Velo cuts their line at the cliff edge and every runner turns their back.'],
+  prof:{two:.68,sibs:[0,3],gpHome:.2,au:[1,2],pAge:[18,24],dl:.35,split:.28},
+  jobs:[['Line Trainee',0,0],['Courier',500,4],['Relay Runner',720,7],['Night Courier',940,9],['Dispatcher',1200,11],['Route Maker',1600,13],['Line Captain',2150,15],['Spindle Master',3000,18]],
+  train:'the lines',train12:'I go on the cables for the first time with a harness that smells like somebody else\'s sweat, and I do not look down, and then I do.',
+  elder:'Still runs the dawn route, slower every year'},
+ Nyra:{c:'#9669eb',head:'Vane',skill:'memory',art:'paris-vane-keeper-of-the-archive',sur:['Grier','Moore','Reed','Sloane','Rue','Vale','Stone','Dupree','Fields','Price','Darrow','Knox','Tolliver','Halloran'],
+  short:'The keepers. Quiet houses, long memories, secrets.',
+  place:'the Nyra terraces on the north cliff',
+  house:'a narrow white house on the terraces with wooden screens over the windows, so you can see out and nobody can see in',
+  blurb:'The keepers hauled trunks of paper up the mountain, birth records and deeds and the names of the dead wrapped in oilcloth. Nyra houses are small and quiet on purpose, and nobody raises a voice after sundown, and they call that the Stillness, and every keeper carries at least one secret that could get them hanged.',
+  ways:['Houses are small and quiet. Parents are older, and most families have one or two kids.','Nobody raises a voice after sundown. They call it the Stillness.','Kids learn three languages, four styles of handwriting and how to hear a conversation once and keep it forever.','When someone leaves, the archive scrapes out their name for a month, and then nobody speaks to them again. They call it the Hush.'],
+  prof:{two:.8,sibs:[0,1],gpHome:.4,au:[0,2],pAge:[28,38],dl:.2,split:.04},
+  jobs:[['Archive Trainee',0,0],['Copy Clerk',480,4],['Keeper',700,7],['Ledger Keeper',930,9],['Archivist',1200,11],['Senior Keeper',1600,13],['Keeper of Records',2150,15],['Head Keeper',3000,18]],
+  train:'the archive',train12:'I start at the archive with a glass tablet and a silver stylus I am not allowed to take home, copying the same deed in four handwritings until my wrist aches.',
+  elder:'Reads to the children in a whisper'},
+ Concord:{c:'#d62c46',head:'Celestine',skill:'voice',art:'mother-celestine',sur:['Hale','Marsh','Blake','Haynes','Crane','Grant','Wells','Moreau','Langley','Okoli','Pettaway','Dorsey','Okonjo','Ashby'],
+  short:'The speakers. Red houses, brass plates, every seat has a reason.',
+  place:'the Concord cliff along Crimson Walk',
+  house:'a tall narrow red house on Crimson Walk with a brass plate on the door that somebody polishes every morning',
+  blurb:'The people who had been in charge before came last, with speeches instead of tools. Concord houses are tall and red with brass plates, and the oldest woman or man in the house runs it like a general, with a reason for every seat at every dinner, and children learn to argue before they learn to read.',
+  ways:['The oldest in the house is in charge, and everybody knows it.','Kids polish the brass family plate at 4, before they can read the name on it.','Favors are currency. You keep them and you call them in.','When someone joins, nobody speaks until they do, and their first words are carved on the door. When someone leaves, they argue their own way out, and the family drops stones in a copper bowl.'],
+  prof:{two:.85,sibs:[1,3],gpHome:.8,au:[2,3],pAge:[25,34],dl:.25,split:.08},
+  jobs:[['Hall Trainee',0,0],['Council Page',500,4],['Registry Clerk',720,7],['Advocate',1000,9],['Whip',1300,11],['Senior Advocate',1700,13],['Councilor',2300,15],['Speaker of the Hall',3200,18]],
+  train:'the halls',train12:'I start in the halls with a stack of old cases and a teacher who makes me argue the side I hate, every day, until I stop hating it.',
+  elder:'Runs the dinner seating like a general'}
+};
+const OTHERJOBS=[
+ ['Bartender at the Ledger',560,'voice',3,1],['Baker on the bottom tier',500,'grit',2,0],['Card Room Dealer',700,'memory',5,3],['Seamstress',540,'speed',3,0],['Valet on the high cliff',480,'speed',2,0],
+ ['Medic',1300,'memory',10,0],['Teacher',820,'voice',7,0],['Bookmaker',1100,'memory',8,8],['Smuggler',1500,'speed',9,15],['Order Inspector',1900,'voice',8,-25]];
+const NPCS=`ondine-graves-the-matriarch|Ondine Graves|the Matriarch|she|64|Obsidian
+kingston-graves-the-foundry-heir|Kingston Graves|the Foundry Heir|he|27|Obsidian
+nathaniel-graves-the-quiet-engineer|Nathaniel Graves|the Quiet Engineer|he|30|Obsidian
+joelle-graves-the-cousin|Joelle Graves|the Cousin|she|24|Obsidian
+amos-tate-the-welder|Amos Tate|the Welder|he|38|Obsidian
+malik-tate-the-foremans-son|Malik Tate|the Foreman's Son|he|23|Obsidian
+dina-kettle-the-forewoman|Dina Kettle|the Forewoman|she|45|Obsidian
+paloma-reyes-the-crane-operator|Paloma Reyes|the Crane Operator|she|29|Obsidian
+marisela-ortiz-the-riveter|Marisela Ortiz|the Riveter|she|26|Obsidian
+teodora-ruiz-the-bridge-engineer|Teodora Ruiz|the Bridge Engineer|she|33|Obsidian
+cornelius-tolbert-the-bricklayer|Cornelius Tolbert|the Bricklayer|he|52|Obsidian
+imogen-baptiste-the-apprentice|Imogen Baptiste|the Apprentice|she|20|Obsidian
+jalen-pryce-the-new-hire|Jalen Pryce|the New Hire|he|22|Obsidian
+booker-nash-the-union-boss|Booker Nash|the Union Boss|he|49|Obsidian
+imara-fox-the-runners-voice|Imara Fox|the Runner's Voice|she|41|Velo
+delilah-fox-the-rival-heir|Delilah Fox|the Rival Heir|she|25|Velo
+everett-fox-the-ex|Everett Fox|the Ex|he|28|Velo
+sela-mercer-the-rope-splicer|Sela Mercer|the Rope Splicer|she|34|Velo
+kai-mercer-the-relay-runner|Kai Mercer|the Relay Runner|he|22|Velo
+teo-rowe-the-runner|Teo Rowe|the Runner|he|24|Velo
+keisha-rowe-the-router|Keisha Rowe|the Router|she|31|Velo
+dante-ellis-the-cut-runner|Dante Ellis|the Cut Runner|he|29|Velo
+rook-ellis-night-courier|Rook Ellis|the Night Courier|he|26|Velo
+bree-coleman-the-courier|Bree Coleman|the Courier|she|23|Velo
+tia-brooks-the-dispatcher|Tia Brooks|the Dispatcher|she|37|Velo
+cal-whitaker-the-climber|Cal Whitaker|the Climber|he|27|Velo
+lyric-shaw-skyline-racer|Lyric Shaw|the Skyline Racer|she|22|Velo
+abena-mensah-the-cable-tuner|Abena Mensah|the Cable Tuner|she|30|Velo
+odessa-vane-the-whisper|Odessa Vane|the Whisper|she|58|Nyra
+jasper-vane-the-charmer|Jasper Vane|the Charmer|he|27|Nyra
+corwin-vane-the-archivist|Corwin Vane|the Archivist|he|32|Nyra
+paris-vane-keeper-of-the-archive|Paris Vane|Keeper of the Archive|she|44|Nyra
+jade-vane-the-grandmaster|Jade Vane|the Grandmaster|she|36|Nyra
+julien-vane-the-card-reader|Julien Vane|the Card Reader|he|29|Nyra
+noelle-grier-the-archivist|Noelle Grier|the Archivist|she|26|Nyra
+langston-moore-the-mapmaker|Langston Moore|the Mapmaker|he|31|Nyra
+tamsin-reed-the-analyst|Tamsin Reed|the Analyst|she|25|Nyra
+soren-vale-the-cartographer|Soren Vale|the Cartographer|he|34|Nyra
+philippa-sloane-the-keeper-of-names|Philippa Sloane|Keeper of Names|she|61|Nyra
+micah-stone-pattern-reader|Micah Stone|the Pattern Reader|he|23|Nyra
+celia-dupree-the-banker|Celia Dupree|the Banker|she|39|Nyra
+kaiden-rue-the-listener|Kaiden Rue|the Listener|he|24|Nyra
+mother-celestine|Mother Celestine|Head of Concord|she|70|Concord
+bianca-celestine-the-socialite|Bianca Celestine|the Socialite|she|25|Concord
+royce-hale-the-dealmaker|Royce Hale|the Dealmaker|he|35|Concord
+celeste-moreau-the-envoy|Celeste Moreau|the Envoy|she|30|Concord
+augustin-crane-the-strategist|Augustin Crane|the Strategist|he|47|Concord
+ophelia-grant-the-chair|Ophelia Grant|the Chair|she|52|Concord
+theo-marsh-the-treasurer|Theo Marsh|the Treasurer|he|33|Concord
+regina-wells-the-judge|Regina Wells|the Judge|she|55|Concord
+maya-langley-the-medic|Maya Langley|the Medic|she|32|Concord
+zion-pettaway-the-youth-delegate|Zion Pettaway|the Youth Delegate|he|21|Concord
+kiara-okoli-the-council-page|Kiara Okoli|the Council Page|she|22|Concord
+journee-blake-the-youth-delegate|Journee Blake|the Youth Delegate|she|21|Concord
+loretta-haynes-the-speaker|Loretta Haynes|the Speaker|she|48|Concord
+harold-dorsey-the-elder-statesman|Harold Dorsey|the Elder Statesman|he|66|Concord
+tessa-wilde-the-bartender|Tessa Wilde|the Bartender|she|31|Unsworn
+hollis-grant-the-baker|Hollis Grant|the Baker|he|44|Unsworn
+nell-haywood-the-teacher|Nell Haywood|the Teacher|she|35|Unsworn
+wendell-ames-the-bookmaker|Wendell Ames|the Bookmaker|he|50|Unsworn
+abel-mensah-the-road-walker|Abel Mensah|the Road Walker|he|40|Unsworn
+yvette-lacroix-the-seamstress|Yvette Lacroix|the Seamstress|she|29|Unsworn
+benny-alvarez-the-valet|Benny Alvarez|the Valet|he|26|Unsworn
+blythe-harrington-the-clerk|Blythe Harrington|the Clerk|she|28|Unsworn
+walter-harrington-the-retired-clerk|Walter Harrington|the Retired Clerk|he|67|Unsworn
+skye-bellamy-the-undecided|Skye Bellamy|the Undecided|she|20|Unsworn`.split('\n').map(r=>{const[id,name,role,pr,age,bl]=r.split('|');return{id,name,role,pr,age:+age,bl}});
+const TRAITS={loud:'Loud',stubborn:'Stubborn',funny:'Funny',quiet:'Quiet',proud:'Proud',gentle:'Gentle',nosy:'Nosy',restless:'Restless',sharp:'Sharp-tongued',soft:'Soft-hearted',ambitious:'Ambitious',lazy:'Lazy',loyal:'Loyal',jealous:'Jealous',brave:'Brave',anxious:'Anxious',charming:'Charming',cheap:'Cheap'};
+const TRAIT_LINE={loud:'talks over everybody and means well',stubborn:'has never once admitted being wrong',funny:'can make anybody laugh, even Inspectors',quiet:'notices everything and says almost nothing',proud:'irons a shirt to go to the market',gentle:'can calm a crying baby from across the room',nosy:'knows the whole row\'s business by noon',restless:'cannot sit through a full meal',sharp:'has a comeback for everything',soft:'cries at every wedding, even strangers\' weddings',ambitious:'already has a plan for the next ten years',lazy:'can nap anywhere, standing up if needed',loyal:'would walk the long roads for family',jealous:'keeps score of who got what',brave:'goes first when everybody else hangs back',anxious:'checks the door lock three times',charming:'gets free bread at every bakery',cheap:'reuses tea bags until the water stays clear'};
+const HOMES={
+ Obsidian:[['A room above the slag yard',0,1,'Small and loud and warm in winter from the foundry heat.'],['A row house on Cinder Row',1400,2,'Two floors, a front step for the old ones, and a wall you can hear the neighbors through.'],['A stone house on the ridge',3600,3,'Thick stone walls, a big kitchen and a view of all six foundries burning at night.'],['A foreman\'s house by the Graves foundry',8000,4,'Iron gates, a courtyard and a forge of your own in the back.']],
+ Velo:[['A cot in a runner bunkhouse',0,1,'Twelve runners, one washroom and somebody always coming in at four in the morning.'],['A pod on the iron arms',1300,2,'One room hanging over the gorge, and it sways a little when the wind picks up.'],['A cable house near the Spindle',3400,3,'Two levels on iron arms with a porch sixty feet over nothing.'],['A high house over the falls',7800,4,'Glass on three sides, the falls underneath you and the whole gorge for a view.']],
+ Nyra:[['A cell at the archive dormitory',0,1,'A bed, a desk and a window you are not supposed to open after sundown.'],['A narrow terrace house',1450,2,'White stone, wooden screens and a neighbor you have never heard speak.'],['A screened house on the upper terraces',3700,3,'Three quiet floors and a reading room with a skylight.'],['A keeper\'s house by the Listening Wall',8200,4,'An old family house with a private ledger room and a courtyard no one can see into.']],
+ Concord:[['A rented room off Crimson Walk',0,1,'A bed, a desk and a landlady who argues about everything.'],['A red house on a side street',1500,2,'Tall and narrow, with a small brass plate you polish yourself.'],['A red house on Crimson Walk',3900,3,'Four floors, a dining room that seats twelve and a brass plate people stop to read.'],['A great house by the Vote Stones',8500,4,'A dining hall, a library, and a door with your family\'s words carved under every name.']]};
+const ROOMS={kitchen:{n:'Kitchen',d:'Family dinners, happier house.',cost:300,fx:{happy:3}},nursery:{n:'Nursery',d:'Room for children.',cost:350,fx:{}},workshop:{n:'Workshop',d:'Train at home. Skills grow faster.',cost:450,fx:{}},garden:{n:'Rooftop Garden',d:'Health a little better every year.',cost:280,fx:{health:2}},cardroom:{n:'Card Room',d:'Hosts games. Coppers every year, and Signal.',cost:600,fx:{c:180,signal:6}},wiring:{n:'Quiet Wiring',d:'Rewired so the Veyl hears less.',cost:500,fx:{signal:-8}},
+ forge:{n:'Family Forge',bl:'Obsidian',d:'Coppers and Presence every year.',cost:700,fx:{c:120,pres:2}},post:{n:'Runner Post',bl:'Velo',d:'Coppers and lower Signal.',cost:700,fx:{c:100,signal:-4}},ledger:{n:'Ledger Room',bl:'Nyra',d:'Presence, lower Signal, and a Secret now and then.',cost:700,fx:{pres:2,signal:-3}},dining:{n:'Dining Room',bl:'Concord',d:'Presence and a Favor now and then.',cost:700,fx:{pres:3}}};
+
+/* ================= STATE ================= */
+let S=null;
+function save(){try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
+function load(){try{const r=localStorage.getItem(SAVE);return r?JSON.parse(r):null}catch(e){return null}}
+const P=id=>S.P[id];
+const ME=()=>S.P[S.me];
+function mk(o){const id='p'+(S.nid++);const pr=o.pr||pick(['she','he','she','he','they'].slice(0,o.noThey?4:5));
+ const p=Object.assign({id,pr,first:pick(FIRST[pr]),last:'',age:0,bl:S.bl,dl:null,alive:true,home:false,parents:[],spouse:null,partner:null,ex:[],kids:[],r:rr(45,75),health:rr(70,95),happy:rr(55,85),looks:rr(25,90),
+  sk:{grit:rnd(3),speed:rnd(3),memory:rnd(3),voice:rnd(3)},traits:[],job:null,jl:0,img:null,tag:null,hush:false,red:false,gone:null,words:null,ribbons:0,brick:false},o);
+ p.pr=pr;if(!o.first){const used=new Set(Object.values(S.P).filter(x=>x.id!==id&&x.last===p.last).map(x=>x.first));let tries=0;while(used.has(p.first)&&tries++<30)p.first=pick(FIRST[pr])}
+ if(!p.traits.length){const t=Object.keys(TRAITS);p.traits=[pick(t)];let t2=pick(t);while(t2===p.traits[0])t2=pick(t);p.traits.push(t2)}
+ S.P[id]=p;return p}
+const nm=p=>p.first+(p.last?' '+p.last:'');
+function link(par,kid){if(!kid.parents.includes(par.id))kid.parents.push(par.id);if(!par.kids.includes(kid.id))par.kids.push(kid.id)}
+function marry(a,b){a.spouse=b.id;b.spouse=a.id;a.partner=null;b.partner=null}
+function jobFor(p){const B=BLS[p.bl];if(!B)return pick(OTHERJOBS)[0];const lv=clamp(Math.floor((p.age-18)/6)+rnd(3),1,B.jobs.length-1);p.jl=lv;return B.jobs[lv][0]}
+
+/* ================= RELATIONS ================= */
+function sib(a,b){return a.id!==b.id&&a.parents.some(x=>b.parents.includes(x))}
+function rel(p){const m=ME();if(!m||p.id===m.id)return'You';
+ const L=(she,he,they)=>({she,he,they})[p.pr];
+ if(m.parents.includes(p.id))return L('Mom','Dad','Parent');
+ if(p.parents.includes(m.id))return L('Daughter','Son','Child');
+ if(m.spouse===p.id)return L('Wife','Husband','Spouse');
+ if(m.partner===p.id)return L('Girlfriend','Boyfriend','Partner');
+ if(sib(m,p)){const full=m.parents.length>1&&m.parents.every(x=>p.parents.includes(x));return (full||m.parents.length<2?'':'Half-')+L('Sister','Brother','Sibling')}
+ if(m.parents.some(x=>P(x)&&P(x).parents.includes(p.id)))return L('Grandma','Grandpa','Grandparent');
+ if(p.parents.some(x=>P(x)&&P(x).parents.includes(m.id)))return L('Granddaughter','Grandson','Grandchild');
+ if(m.parents.some(x=>P(x)&&sib(P(x),p)))return L('Aunt','Uncle','Relative');
+ if(p.parents.some(x=>P(x)&&m.parents.some(y=>P(y)&&sib(P(x),P(y)))))return'Cousin';
+ if(p.parents.some(x=>P(x)&&sib(m,P(x))))return L('Niece','Nephew','Relative');
+ if(m.parents.some(x=>P(x)&&P(x).spouse===p.id))return L('Stepmom','Stepdad','Stepparent');
+ if(m.spouse&&P(m.spouse)&&P(m.spouse).parents.includes(p.id))return L('Mother-in-law','Father-in-law','Parent-in-law');
+ if(m.spouse&&P(m.spouse)&&sib(P(m.spouse),p))return L('Sister-in-law','Brother-in-law','Sibling-in-law');
+ if(p.spouse&&P(p.spouse)&&m.parents.some(x=>P(x)&&sib(P(x),P(p.spouse))))return L('Aunt','Uncle','Relative');
+ if(m.ex.includes(p.id))return'Ex';
+ if(p.tag==='friend')return'Friend';if(p.tag==='rival')return'Rival';if(p.tag==='coworker')return'Coworker';
+ return'Acquaintance'}
+function isFamily(p){const r=rel(p);return!['Friend','Rival','Coworker','Acquaintance','Ex','Girlfriend','Boyfriend','Partner'].includes(r)}
+function callName(p){const r=rel(p);return['Mom','Dad','Grandma','Grandpa'].includes(r)?r:p.first}
+function stage(a){return a<4?'baby':a<12?'child':a<21?'training':a<65?'adult':'elder'}
+
+/* ================= NEW LIFE ================= */
+function newLife(blk,first,pr,last){
+ S={v:2,bl:blk,y:2105,nid:1,P:{},me:null,c:0,signal:20,pres:5,res:0,log:[],gen:1,heads:[],used:{},raids:[],home:null,rooms:{},grade:50,perf:50,yrsInJob:0,flags:{},done:false,born:2105,inherited:0};
+ const B=BLS[blk],F=B.prof;last=last||pick(B.sur);
+ // parents
+ const pAge=rr(F.pAge[0],F.pAge[1]);
+ const mom=mk({pr:'she',age:pAge+rnd(3),last,home:true,r:rr(60,90),noThey:1});
+ let dad=null;
+ const story=[];
+ let shape=Math.random();
+ if(shape<F.two){dad=mk({pr:'he',age:pAge+rnd(5),last,home:true,r:rr(55,90),noThey:1});marry(mom,dad);
+   if(ch(F.dl)){const ob=pick(Object.keys(BLS).filter(k=>k!==blk));(ch(.5)?mom:dad).bl=ob;}
+ }else{ dad=mk({pr:'he',age:pAge+rnd(5),last:pick(B.sur),home:false,r:rr(20,60),noThey:1});
+   const why=pick(blk==='Velo'?['split','split','died','exiled']:blk==='Nyra'?['hush','died','split']:blk==='Concord'?['red','died','split']:['died','died','split','exiled']);
+   if(why==='died'){dad.alive=false;dad.died=2105-rnd(1)-0;dad.age=pAge+rnd(4);story.push(blk==='Obsidian'?`My dad died at the pour the spring before I was born, and his name is pressed into a brick on Cinder Row.`:`My dad died the year I was born, and my mom keeps his coat on the hook by the door.`)}
+   if(why==='split'){mom.ex.push(dad.id);dad.ex.push(mom.id);story.push(blk==='Velo'?`My parents were married at nineteen and split up at twenty-two, loudly, and they still argue every time they see each other, and they still make up.`:`My parents split before I could walk, and my dad lives on the other side of the cliff.`)}
+   if(why==='exiled'){dad.exiled=true;dad.alive=false;story.push(`My dad was walked to the old road gate when I was a baby, and the archive does not have his name anymore, and nobody in my house says it.`)}
+   if(why==='hush'){dad.hush=true;dad.bl=pick(['Obsidian','Velo','Concord']);story.push(`My dad left Nyra for another Bloodline before I was born. He is under the Hush, so no keeper speaks to him, and my mom only will if somebody dies.`)}
+   if(why==='red'){dad.red=true;dad.bl=pick(['Obsidian','Velo','Nyra']);story.push(`My dad argued his own way out of Concord and lost us in the vote. The Red Letter is still in my grandmother's desk.`)}
+ }
+ // grandparents
+ const gps=[];
+ for(const par of [mom,dad]){if(!par)continue;
+  if(ch(.85)){const gm=mk({pr:'she',age:par.age+rr(19,30),last:par.last,noThey:1,home:false});link(gm,par);gps.push(gm);
+   if(ch(.75)){const gp=mk({pr:'he',age:gm.age+rr(-2,5),last:par.last,noThey:1});link(gp,par);marry(gm,gp);gps.push(gp)}}
+ }
+ gps.forEach(g=>{if(g.age>78||ch(Math.max(0,(g.age-60)*.03))){g.alive=false;g.died=2105-rnd(10)}g.bl=P(g.kids[0]).bl;});
+ // grandparents in house: mom's side by default
+ const momGps=gps.filter(g=>g.kids.includes(mom.id)&&g.alive);
+ if(ch(F.gpHome))momGps.forEach(g=>g.home=true);
+ // raised by grandparents sometimes
+ if(ch(.08)&&momGps.length){mom.alive=false;mom.died=2105;story.push(`My mom died when I was born, and I am raised by ${momGps.map(g=>g.pr==='she'?'Grandma':'Grandpa').join(' and ')} in the house she grew up in.`);momGps.forEach(g=>g.home=true);if(dad)dad.home=false}
+ // aunts uncles cousins
+ for(const par of [mom,dad]){if(!par||!par.parents.length)continue;const n=rr(F.au[0],F.au[1]);
+  for(let i=0;i<n;i++){const a=mk({age:par.age+rr(-8,8),last:par.last,bl:par.bl,home:blk==='Obsidian'&&ch(.15)});par.parents.forEach(g=>link(P(g),a));if(a.age>22&&ch(.7)){const sp=mk({age:a.age+rr(-3,3),last:pick(BLS[a.bl].sur),bl:a.bl});marry(a,sp);const k=rr(0,blk==='Nyra'?1:3);for(let j=0;j<k;j++){const c=mk({age:rr(0,Math.max(0,a.age-19)),last:a.last,bl:a.bl});link(a,c);link(sp,c)}}a.job=a.age>=21?jobFor(a):null}}
+ // siblings
+ const ns=rr(F.sibs[0],F.sibs[1]);
+ for(let i=0;i<ns;i++){const old=ch(.65);const s=mk({age:old?rr(1,Math.min(14,mom.age-17)):0,last,home:true,bl:blk,r:rr(45,85)});link(mom,s);if(dad&&dad.alive!==false&&mom.spouse===dad.id)link(dad,s);else if(dad)link(dad,s);if(!old){s.age=0;s.future=rr(1,5)+i}}
+ // me
+ const me=mk({first,pr,age:0,last,home:true,bl:blk,r:100,health:rr(80,100),happy:85});
+ link(mom,me);if(dad)link(dad,me);
+ if(dad&&dad.bl!==mom.bl&&BLS[dad.bl]&&BLS[mom.bl])me.dl=mom.bl===blk?dad.bl:mom.bl;
+ S.me=me.id;S.heads.push({id:me.id,name:nm(me),from:2105});
+ [mom,dad].forEach(p=>{if(p&&p.age>=21)p.job=jobFor(p)});
+ gps.forEach(g=>{if(g.alive)g.job=g.age>=65?'Retired':jobFor(g)});
+ Object.values(S.P).forEach(p=>{if(p.age>=21&&p.alive&&!p.job)p.job=jobFor(p)});
+ // unborn siblings handled later
+ Object.values(S.P).forEach(p=>{if(p.future){S.flags.future=S.flags.future||[];S.flags.future.push([p.id,p.future]);p.alive=false;p.unborn=true}});
+ const par=[mom,dad].filter(p=>p&&p.alive&&p.home);
+ const born=`I'm born in ${MONTHS[rnd(12)]} 2105 on ${B.place}, in ${B.house}.`;
+ const fam=par.length?`My ${par.map(p=>(p.pr==='she'?'mom':'dad')+' is '+p.first+', '+(p.job?article(p.job):'between jobs')+(p.bl!==blk?' who married in from '+p.bl:'')).join(', and my ')}.`:'';
+ const sibs=Object.values(S.P).filter(p=>p.alive&&p.id!==me.id&&sib(p,me));
+ const sl=sibs.length?`I have ${sibs.length===1?'one':sibs.length} older ${sibs.length===1?(sibs[0].pr==='she'?'sister':sibs[0].pr==='he'?'brother':'sibling'):'siblings'}, ${sibs.map(s=>s.first+' ('+s.age+')').join(', ')}.`:'I am the only child in the house, at least for now.';
+ const gh=Object.values(S.P).filter(p=>p.alive&&p.home&&rel(p).match(/Grand/));
+ const gl=gh.length?`${gh.map(g=>rel(g)+' '+g.first).join(' and ')} live${gh.length>1?'':'s'} with us.`:'';
+ const dlx=me.dl?`I'm double-line, ${blk} and ${me.dl}, so one day at twenty-one I'll have to say one name out loud.`:'';
+ S.log=[{age:0,y:2105,t:[born,fam,sl,gl,...story,dlx].filter(Boolean)}];
+ save();
+}
+function article(j){return(/^[AEIOU]/.test(j)?'an ':'a ')+j.toLowerCase()}
+
+/* ================= LOG + FX ================= */
+function L(t){let e=S.log[0];if(!e||e.age!==ME().age||e.y!==S.y){e={age:ME().age,y:S.y,t:[]};S.log.unshift(e)}e.t.push(t);if(S.log.length>140)S.log.length=140}
+const LBL={c:'Coppers',happy:'Happiness',health:'Health',pres:'Presence',signal:'Signal',res:'',grade:'Grades',perf:'Performance',looks:'Looks'};
+function fx(d){const m=ME(),out=[];for(const k in d){let v=Math.round(d[k]);if(!v)continue;
+ if(k==='happy'||k==='health'||k==='looks')m[k]=clamp(m[k]+v,0,100);
+ else if(k==='c')S.c=Math.max(0,S.c+v);
+ else if(k==='signal'||k==='pres'||k==='grade'||k==='perf')S[k]=clamp(S[k]+v,0,100);
+ else if(k==='res')S.res=clamp(S.res+v,0,12);
+ else if(SK[k])m.sk[k]=clamp(m.sk[k]+v,0,20);
+ out.push([k,v])}return out}
+function resName(){return S.bl==='Nyra'?'Secrets':S.bl==='Concord'?'Favors':null}
+function chips(arr){return arr.map(([k,v])=>{const good=k==='signal'?v<0:v>0;const n=k==='res'?resName():SK[k]||LBL[k];return `<span class="d ${good?'up':'dn'}">${n} ${v>0?'+':''}${v}</span>`}).join('')}
+function chk(sk,dc){return ME().sk[sk]+1+rnd(10)>=dc}
+
+/* ================= AGE UP ================= */
+let Q=[];
+function ageUp(){
+ if($('#modal').classList.contains('on')||S.done)return;
+ const m=ME();S.y++;
+ if(S.flags.makeup){Q.push(['makeup',S.flags.makeup]);S.flags.makeup=null}S.used={};
+ Object.values(S.P).forEach(p=>{if(p.alive)p.age++});
+ // unborn siblings
+ (S.flags.future||[]).forEach(f=>{f[1]--;if(f[1]===0){const s=P(f[0]);if(s&&s.parents.some(x=>P(x).alive)){s.alive=true;s.unborn=false;s.age=0;s.home=true;L(`${callName(P(s.parents[0]))} has a baby, and now I have a little ${s.pr==='she'?'sister':s.pr==='he'?'brother':'sibling'} named ${s.first}, and ${PR[s.pr].s} cries all night.`)}}});
+ S.flags.future=(S.flags.future||[]).filter(f=>f[1]>0);
+ const a=m.age,B=BLS[S.bl];
+ // stage milestones
+ milestones(a);
+ // money
+ yearMoney();
+ // training & career
+ if(a>=12&&a<=20){S.grade=clamp(S.grade+rr(-6,4),0,100);m.sk[B.skill]=clamp(m.sk[B.skill]+1,0,20)}
+ if(m.job&&a>=16){S.yrsInJob++;S.perf=clamp(S.perf+rr(-7,4),0,100);promo()}
+ // health / aging
+ if(a<=45)m.health=clamp(m.health+3,0,100);
+ if(a>45)m.health=clamp(m.health-rnd(Math.floor((a-40)/8)+1)+(ch(.3)?1:0),0,100);
+ m.happy=clamp(m.happy+(S.c<50&&a>=21?-4:0)+(m.spouse?2:0)+rr(-3,3),0,100);
+ // signal
+ S.signal=clamp(S.signal-7+roomFx('signal'),0,100);S.pres=clamp(S.pres+roomFx('pres')-(S.pres>40?2:0),0,100);
+ // relatives drift & life
+ relativesYear();
+ // raid
+ if(a>=16&&S.signal>=70&&ch((S.signal-55)/45)){S.raids.push(S.y);const recent=S.raids.filter(y=>y>=S.y-4).length;Q.push(S.signal>=90&&recent>=3?['exile']:['raid'])}
+ // Bloodline yearly
+ bloodYear(a);
+ // death
+ const dp=a<18?(m.health<8?.1:0.0002):a<70?(m.health<12?.15:0.0015):(a-66)*.022+(m.health<20?.15:0);
+ if(ch(dp))Q.push(['die']);
+ // random events
+ const n=a<4?0:a<12?1:rr(1,2);for(let i=0;i<n;i++){const e=rollEv();if(e&&!Q.some(q=>q[1]===e.id))Q.push(['ev',e.id])}
+ if(!S.log[0]||S.log[0].y!==S.y)L(pick(quietYear(a)));
+ save();render();runQ();
+}
+function quietYear(a){const B=BLS[S.bl];
+ if(a<4)return[`I learn to walk by holding on to everybody's knees.`,`I say a word nobody can understand, and everybody claims it was their name.`,`I fall asleep in a different lap every night.`];
+ if(a<12)return[`I spend the year running up and down the steps with the other kids on the cliff.`,`I lose a tooth in a piece of bread and get two coppers for it.`,`I learn every shortcut between our house and the market.`];
+ if(a<21)return[`I spend most of the year at ${B.train}, and most of the rest of it asleep.`,`I get taller over the summer, and none of my clothes fit.`];
+ if(a<65)return[`It's a quiet year, which in Elarion counts as a good one.`,`Work, home, sleep, and back again.`,`The year goes by faster than the last one did.`];
+ return[`I sit by the window most afternoons and watch the drones go by.`,`My knees tell me when it's going to rain now.`]}
+function milestones(a){const m=ME(),B=BLS[S.bl],k=S.bl;
+ if(a===1)Q.push(['ms',{img:'first-words',t:'First Words',tx:`I say my first word at the kitchen table in front of everybody.`,ch:['Mom','Dad','No','Copper','Light'].map(w=>({t:`"${w}"`,r:()=>[`My first word is "${w}," and ${w==='No'?'everybody says that sounds about right':w==='Copper'?'my family laughs for a week':w==='Light'?'somebody writes it down':'somebody cries a little'}.`,{happy:3}]}))}]);
+ if(a===4&&k==='Concord')Q.push(['ms',{img:'three-steps-up',t:'The Brass Plate',tx:`I polish the brass plate on our door for the first time with a soft cloth and a little vinegar, standing on a stool, before I can even read the name on it.`,ch:[{t:'Polish it until it shines',r:()=>[`I polish it until I can see my own face in it, and the oldest person in the house nods once, which is a lot from them.`,{happy:4,voice:1}]},{t:'Draw a face in the vinegar',r:()=>[`I draw a face in the vinegar, and I get the speech about the plate, all of it, twice.`,{happy:2}]}]}]);
+ if(a===5)L(k==='Nyra'?`I start school on the terraces, where the teacher whispers and expects us to hear every word.`:k==='Velo'?`I start school on the Velo cliff, in a classroom that sways when the wind is strong.`:k==='Obsidian'?`I start school on the ridge, and I come home with soot on my face even though the school is nowhere near the foundry.`:`I start school on the Concord cliff, and I win my first argument by lunch.`);
+ if(a===6)Q.push(['ms',{img:'two-hundred-and-forty-steps',t:'Two Hundred and Forty Steps',tx:`I climb all two hundred and forty steps to the top tier by myself for the first time.`,ch:[{t:'Run the whole way',r:()=>chk('speed',5)?[`I run the whole way and come home out of breath and proud and asking what there is to eat.`,{happy:6,speed:1}]:[`I make it to step one hundred and sixty and sit down, and I finish the rest the next week.`,{happy:2}]},{t:'Count every step out loud',r:()=>[`I count every step out loud, and a keeper on the stairs tells me I counted right.`,{happy:4,memory:1}]}]}]);
+ if(a===12)Q.push(['ms',{img:'the-oath',t:'Twelve',tx:`On my twelfth birthday my childhood is over, and that is just how it works here. I get a cake, a set of work clothes and a very serious handshake from somebody's uncle. ${B.train12}`,ch:Object.keys(SK).map(s=>({t:'Focus on '+SK[s],sub:s===B.skill?'Your Bloodline\'s strength':'',r:()=>[`I put everything I have into ${SK[s].toLowerCase()}, and my teachers notice.`,{[s]:3,grade:5}]}))}]);
+ if(a===13&&k==='Velo')Q.push(['ms',{img:'full-sprint',t:'The Gaps',tx:`At thirteen I go from the cables to the gaps, which means jumping between lines over open air with the falls roaring underneath, and they give me my own line, a length of glowing rope with my name woven into it in teal.`,ch:[{t:'Jump first',r:()=>chk('speed',8)?[`I jump first and land clean, and the older runners stop teasing me for almost a whole day.`,{speed:2,happy:6,grade:6}]:[`I jump first and miss the catch, and the safety line catches me, and I hang there while everybody cheers anyway.`,{happy:-2,grade:2}]},{t:'Watch and learn first',r:()=>[`I watch three runners go before me and copy the best one, and I land it on my second try.`,{memory:1,grade:3}]}]}]);
+ if(a===14&&k==='Obsidian')Q.push(['ms',{img:'the-first-pour',t:'On the Pour',tx:`At fourteen I put down the broom and go on the pour. The heat hits me in the face like a door, and an old worker shows me how to read the color of molten metal the way other people read faces.`,ch:[{t:'Ask to work the hot end',r:()=>chk('grit',8)?[`I work the hot end all summer and only burn myself twice, and the old worker starts calling me by my last name, which is a compliment.`,{grit:2,grade:6,health:-4}]:[`I burn my forearm the first week, and I go back the next day with it wrapped.`,{grit:1,health:-10,grade:3}]},{t:'Stay on the machines',r:()=>[`I learn the machines inside out, and I keep all my skin.`,{memory:1,grade:3}]}]}]);
+ if(a===14&&k==='Concord')Q.push(['ms',{img:'fine-print',t:'The Magistrate',tx:`A magistrate fines my cousin for a lamp out on our landing, and everybody in the house looks at me, because by fourteen a Concord kid is supposed to be able to talk a magistrate out of a fine.`,ch:[{t:'Argue it',r:()=>chk('voice',9)?[`I argue it in front of the magistrate's desk for twenty minutes, and the fine goes away, and the whole house hears about it by dinner.`,{voice:2,pres:3,grade:6}]:[`I argue it, and the magistrate doubles it, and my grandmother pays it without a word, which is worse than a word.`,{happy:-4,grade:1}]},{t:'Let an adult handle it',r:()=>[`My aunt handles it, and I take notes.`,{memory:1}]}]}]);
+ if(a===14&&k==='Nyra')Q.push(['ms',{img:'read-the-room',t:'Once and Forever',tx:`At fourteen the keepers test whether you can hear a conversation once and keep it forever. They sit two old men down three tables away and let them talk for an hour.`,ch:[{t:'Repeat it word for word',r:()=>chk('memory',9)?[`I repeat the whole hour back without a mistake, including the part where one of them coughed, and the head keeper writes my name in the margin of something.`,{memory:2,grade:7,pres:2}]:[`I get most of it and lose the middle, and they make me do it again next month.`,{grade:1}]},{t:'Write it in four hands',r:()=>[`I write it down in all four handwritings, and they let it count.`,{memory:1,grade:3}]}]}]);
+ if(a===16)L(`I'm sixteen, which means people start asking who I'm seeing, and I start lying about it.`);
+ if(a===21)Q.push(['declare']);
+ if(a===65&&m.job)Q.push(['ms',{img:'coming-home',t:'Sixty-Five',tx:`I'm sixty-five, and work wants to know if I'm ever going to stop.`,ch:[{t:'Retire',r:()=>{m.job='Retired';S.perf=50;return[`I retire, and on the first Monday I wake up at the same time anyway and don't know what to do with my hands.`,{happy:6}]}},{t:'Keep working',r:()=>[`I keep working, because I like being needed and because coppers are coppers.`,{}]}]}]);
+}
+function yearMoney(){const m=ME();let inc=0;
+ if(m.job&&m.job!=='Retired'){inc=jobPay();S.c+=inc}
+ if(m.job==='Retired')S.c+=200;
+ // living costs
+ let cost=0;if(S.home!=null){cost=180+HOMES[S.bl][S.home][2]*60}else if(m.age>=21)cost=120;
+ const kids=m.kids.map(P).filter(k=>k.alive&&k.age<21&&k.home).length;cost+=kids*90;
+ cost-=roomFx('c');
+ S.c=Math.max(0,S.c-cost);
+ if(S.c>3000)S.c-=Math.round((S.c-3000)*.06);
+ if(m.age>=21&&S.c===0)m.happy=clamp(m.happy-6,0,100);
+}
+function jobPay(){const m=ME();const B=BLS[S.bl];const bj=B.jobs.find(j=>j[0]===m.job);if(bj)return Math.round(bj[1]*(0.85+S.perf/300));const o=OTHERJOBS.find(j=>j[0]===m.job);return o?Math.round(o[1]*(0.85+S.perf/300)):0}
+function promo(){const m=ME(),B=BLS[S.bl];const i=B.jobs.findIndex(j=>j[0]===m.job);if(i<0||i>=B.jobs.length-1)return;const nx=B.jobs[i+1];
+ if(S.perf>=70&&S.yrsInJob>=2&&m.sk[B.skill]>=nx[2]&&ch(.6)){m.job=nx[0];S.yrsInJob=0;S.perf=55;S.pres=clamp(S.pres+3,0,100);L(`I'm promoted to ${nx[0]}, and I find out in front of everybody, and I try very hard not to smile.`)}}
+function roomFx(k){let v=0;for(const r in S.rooms){const f=ROOMS[r].fx[k];if(f)v+=f*S.rooms[r]}return v}
+
+/* ================= RELATIVES ================= */
+function relativesYear(){const m=ME();const B=BLS[S.bl];
+ Object.values(S.P).forEach(p=>{if(!p.alive||p.id===m.id)return;
+  p.r=clamp(p.r-(isFamily(p)?1:3)+rr(-1,1),0,100);
+  if(p.age>50)p.health=clamp(p.health-rnd(Math.floor((p.age-45)/8)+1),0,100);
+  const dp=p.age<18?.0005:p.age<68?.003:(p.age-64)*.02+(p.health<15?.12:0);
+  if(ch(dp)){p.alive=false;p.died=S.y;if(isFamily(p)&&p.r>0)Q.push(['loss',p.id]);return}
+  if(p.age===21&&p.parents.length&&!p.job)p.job=jobFor(p);
+  if(p.age>=65&&p.job&&p.job!=='Retired'&&ch(.3))p.job='Retired';
+  // siblings and cousins grow up
+  const r=rel(p);
+  if(['Sister','Brother','Sibling','Half-Sister','Half-Brother','Half-Sibling','Cousin','Daughter','Son','Child'].includes(r)){
+   const mAge=S.bl==='Velo'?19:S.bl==='Nyra'?27:23;
+   if(!p.spouse&&p.age>=mAge&&ch(S.bl==='Velo'?.25:.14)){const sbl=ch(.8)?p.bl:pick(Object.keys(BLS));const sp=mk({age:p.age+rr(-3,3),last:pick(BLS[sbl].sur),bl:sbl,r:rr(30,60)});if(sp.age>=21)sp.job=jobFor(sp);marry(p,sp);p.home=false;sp.home=false;
+    if(r==='Daughter'||r==='Son'||r==='Child')Q.push(['kidwed',p.id]);else L(`My ${r.toLowerCase()} ${p.first} marries ${sp.first} ${sp.bl!==p.bl?'from '+sp.bl+' ':''}${pick(['on the bridge at sunset','in the hall with the whole cliff watching','in a small way that everybody complains about','after a fight that almost called it off'])}.`)}
+   if(p.spouse&&P(p.spouse).alive&&p.age<42&&p.kids.length<(S.bl==='Nyra'?2:4)&&ch(.15)){const k=mk({age:0,last:p.last,bl:p.bl});link(p,k);link(P(p.spouse),k);if(r==='Daughter'||r==='Son'||r==='Child')L(`${p.first} has a baby named ${k.first}, and I'm a grandparent now, and I am not ready.`);else if(p.r>40)L(`My ${r.toLowerCase()} ${p.first} has a baby named ${k.first}.`)}
+   if(p.home&&p.age>=24&&!p.spouse&&ch(.2)&&r!=='Daughter'&&r!=='Son'&&r!=='Child'){p.home=false;L(`${p.first} moves out into a place of ${PR[p.pr].p} own, and the house is quieter than I expected.`)}
+  }
+  // velo arguments
+  if(S.bl==='Velo'&&p.home&&p.age>=8&&m.age>=8&&ch(.12)&&!Q.some(q=>q[0]==='argue'))Q.push(['argue',p.id]);
+  // obsidian pour injuries
+  if(S.bl==='Obsidian'&&p.bl==='Obsidian'&&p.age>=14&&p.age<65&&p.home&&ch(.04))Q.push(['burn',p.id]);
+ });
+}
+
+/* ================= BLOODLINE YEAR ================= */
+function bloodYear(a){const m=ME(),k=S.bl;
+ if(k==='Obsidian'){const w=Object.values(S.P).filter(p=>p.alive&&p.home&&p.id!==m.id&&p.age>=14&&p.age<65&&p.bl==='Obsidian');if(w.length&&m.age>=21){S.c+=w.length*40;}
+  const el=Object.values(S.P).filter(p=>p.alive&&p.home&&p.age>=65);if(el.length)S.pres=clamp(S.pres+el.length,0,100);
+  if(a>=14&&ch(.5))Q.push(['ev','handpour'])}
+ if(k==='Velo'&&a>=15&&a<=25)Q.push(['gaprun']);
+ if(k==='Nyra'){if(S.res>=5)S.signal=clamp(S.signal+2,0,100);if(a>=12&&ch(.35))Q.push(['ev','namenight']);if(S.rooms.ledger&&ch(.4))S.res=clamp(S.res+1,0,12)}
+ if(k==='Concord'){if(a>=21&&ch(.35))Q.push(['ev','vote']);if(S.rooms.dining&&ch(.4))S.res=clamp(S.res+1,0,12)}
+ if(S.y%1===0&&a>=8&&ch(.4))Q.push(['ev','foundation'])}
+
+/* ================= EVENTS ================= */
+const adult=()=>ME().age>=21,teen=()=>ME().age>=12&&ME().age<21,kid=()=>ME().age>=5&&ME().age<12;
+const homeFam=()=>Object.values(S.P).filter(p=>p.alive&&p.home&&p.id!==S.me);
+const EV=[
+{id:'drone',img:'drone-sweep',t:'Drone Sweep',q:adult,w:3,tx:()=>`The drones come over the cliff a little after ten, low enough that the windows hum, and their white lights slide across the roofs one house at a time. The card game at my kitchen table has three hands left in it and thirty coppers in the pot.`,
+ ch:[{t:'Kill the lights and send everyone home',r:()=>[`Everyone grumbles and grabs their coats, and the lights pass over a dark house and keep going.`,{signal:-6,happy:-2}]},{t:'Finish the hand',r:()=>[`I take the pot with a pair of queens, and the drone hangs over my roof for one long minute before it moves on.`,{c:30,signal:9}]}]},
+{id:'market',img:'market-day',t:'Market Day',q:()=>ME().age>=8,w:3,tx:()=>`Market day fills the bottom tier from the long stairs to the candy cart, and the whole place smells like fried dough and hot metal and somebody's perfume, and the vendors are shouting prices over each other before the sun is all the way up.`,
+ ch:[{t:'Spend a little',r:()=>[`I come home with honey candy and a scarf I didn't need, and I don't regret either one.`,{c:-15,happy:6}]},{t:'Haggle for everything',r:()=>chk('voice',8)?[`I haggle a vendor down so far that she laughs and gives me an orange for free.`,{voice:1,happy:4}]:[`I haggle so badly that the vendor raises the price while I'm talking.`,{happy:-1}]},{t:'Just walk and look',r:()=>[`I walk the whole market twice and buy nothing and have a good time anyway.`,{happy:3}]}]},
+{id:'curfew',img:'curfew',t:'Curfew',q:()=>ME().age>=14,w:3,tx:()=>`The Order moves curfew up an hour with a notice that lights up every tablet in the city at the same second, and I'm on the wrong cliff when it goes off.`,
+ ch:[{t:'Run home the back way',sub:'Speed',r:()=>chk('speed',10)?[`I take the service stairs and the rope bridge behind the bakery and I'm through my own door with four minutes to spare, breathing hard and laughing.`,{speed:1}]:[`An Inspector's light catches me on the second landing, and I stand still while he scans my wrist and types my name into the Veyl like he's bored.`,{signal:12}]},{t:'Sleep at a friend\'s',r:()=>[`I sleep on a friend's floor, and somebody at home waits up anyway.`,{happy:-2}]}]},
+{id:'census',img:'census',t:'Census',q:adult,w:2,tx:()=>`Two census inspectors stand in my doorway with glass tablets and ask for every name in the house, and they're polite the way people are polite when they already know the answers. My cousin has been sleeping in the back room for two weeks, and my cousin is not on any list.`,
+ ch:[{t:'Give them every name',r:()=>[`I say every name, my cousin's too, and my cousin is gone by morning.`,{signal:-6,happy:-4}]},{t:'Leave the cousin off',r:()=>ch(.55)?[`They don't notice, and my cousin makes breakfast for everybody the next day.`,{signal:-2,happy:4}]:[`One of them taps the tablet twice and looks at me for a long time and writes something down.`,{signal:15}]}]},
+{id:'party',img:'block-party',t:'Block Party',q:()=>ME().age>=6,w:3,tx:()=>`Somebody on our row drags speakers out onto the landing, and the Reyes family brings a pot of rice that could feed the whole cliff, and by dark there are kids running between everybody's legs and music bouncing off the stone.`,
+ ch:[{t:'Dance until the music stops',r:()=>[`I dance until my feet hurt, and an old man I've never met teaches me a step from before the long roads.`,{happy:7,health:2}]},{t:'Find someone to talk to',r:()=>{const n=meet();return[`I end up on the steps talking with ${n.first} ${n.last} until the speakers die.`,{happy:4}]}},{t:'Stay in',r:()=>[`I hear it through the walls until two in the morning, and it's nice from there too.`,{}]}]},
+{id:'heat',img:'heat-wave',t:'Heat Wave',q:()=>ME().age>=10,w:2,tx:()=>`The heat sits on the cliffs for nine days straight, and the water ration drops to two jugs a house, and the old man next door hasn't opened his door since Tuesday.`,
+ ch:[{t:'Bring him one of our jugs',r:()=>[`He opens the door in his undershirt and takes the jug with both hands, and the next week there's a jar of peppers on our step.`,{pres:4,health:-3,happy:4}]},{t:'Keep it for the family',r:()=>[`We get through the week, and I don't look at his door when I pass it.`,{happy:-2}]}]},
+{id:'blackout',img:'rolling-blackout',t:'Rolling Blackout',q:()=>ME().age>=5,w:2,tx:()=>`The power goes out on half the city at once, block by block, like somebody walking down a hallway flipping switches.`,
+ ch:[{t:'Light candles and tell stories',r:()=>{const o=homeFam().filter(p=>p.age>40)[0];return[o?`${callName(o)} tells the one about the night the first rope bridge went up and tells it wrong, and everybody corrects ${PR[o.pr].o} at the same time.`:`We tell ghost stories until the little ones won't go to bed.`,{happy:5}]}},{t:'Check on the neighbors',r:()=>[`I knock on six doors with a lume, and everybody is fine, and everybody remembers that I knocked.`,{pres:3}]}]},
+{id:'hollow',img:'the-hollow',t:'Someone from the Hollow',q:adult,w:2,tx:()=>`A woman from the Hollow shows up at my door with a bag over her shoulder and a letter from somebody I used to know, and she says she can do anything, and she's looking at the floor while she says it.`,
+ ch:[{t:'Give her work for a while',r:()=>[`She works harder than anyone I've ever paid, and she leaves a thank-you note on the back of her old letter.`,{c:-80,pres:3,happy:5}]},{t:'Give her a meal and a name to try',r:()=>[`She eats two plates and writes down the name I give her and goes back out into the rain.`,{c:-5,pres:1}]},{t:'Tell her I can\'t help',r:()=>[`She nods like she expected it and thanks me anyway.`,{happy:-3}]}]},
+{id:'audit',img:'citywide-audit',t:'Citywide Audit',q:adult,w:2,tx:()=>`The Order announces a citywide audit, and an inspector in a gray coat sits at my kitchen table going through my ledgers on a holographic screen, flicking through months with two fingers.`,
+ ch:[{t:'Slip a clerk something',r:()=>[`The audit is done before lunch, and the clerk doesn't look at me on the way out.`,{c:-90,signal:-10}]},{t:'Let him look',r:()=>S.rooms.cardroom?[`He finds the card room money and doesn't say anything about it, which is worse.`,{signal:10}]:[`He finds nothing and seems almost disappointed, and he leaves his coffee cup on my table.`,{signal:-5}]},{t:'Spend a Secret',sub:'Nyra',q:()=>S.bl==='Nyra'&&S.res>0,r:()=>[`I mention a name and a date to him very quietly, and he closes the screen and remembers another appointment.`,{res:-1,signal:-12}]},{t:'Call in a Favor',sub:'Concord',q:()=>S.bl==='Concord'&&S.res>0,r:()=>[`A councilor I helped once sends a message to his office, and my file is suddenly finished.`,{res:-1,signal:-12}]}]},
+{id:'offer',img:'the-offer',t:'The Offer',q:adult,w:1,tx:()=>`A man from the Order sits across from me in a café near the Ring with a contract open on his tablet, and the number at the bottom is more than I made last year.`,
+ ch:[{t:'Sign it',r:()=>[`I sign, and the coppers are in my account before I finish my coffee, and my neighbors start lowering their voices when I walk by.`,{c:900,signal:-15,pres:-10}]},{t:'Say no',r:()=>[`I say no, and he writes something down, and the story is all over my row by dinner.`,{pres:7,signal:8}]}]},
+{id:'lanterns',img:'the-night-of-lanterns',t:'The Night of Lanterns',q:()=>ME().age>=6,w:2,tx:()=>`On the Night of Lanterns every house on the cliff hangs a light for the people who aren't here anymore, and from the long bridge the whole city looks like it's floating.`,
+ ch:[{t:'Hang one for the family',r:()=>[`We hang it on the hook my family has always used, and it stays lit all night.`,{happy:5}]},{t:'Say the names out loud',r:()=>{const d=Object.values(S.P).filter(p=>!p.alive&&!p.unborn&&isFamily(p));return[d.length?`I say ${d.slice(0,3).map(p=>p.first).join(' and ')} out loud, and my voice carries farther than I meant it to, and the Veyl hears everything.`:`I say every name I know, and the Veyl hears everything.`,{happy:7,signal:3}]}}]},
+{id:'parade',img:'order-parade',t:'Order Parade',q:()=>ME().age>=10,w:2,tx:()=>`The Order parade comes down the Ring with black banners and Inspectors walking in step, and everybody is out on the landings, because staying inside gets noticed.`,
+ ch:[{t:'Stand in front and clap',r:()=>[`I clap until my hands sting, and the Inspectors see me, and so does everybody else.`,{signal:-9,pres:-4}]},{t:'Watch from the back',r:()=>[`I watch from behind two tall men and nobody looks at me twice.`,{signal:-2}]},{t:'Stay inside',r:()=>[`I stay at the kitchen table with the curtains open so it doesn't look like hiding, and it still looks like hiding.`,{signal:7,pres:3}]}]},
+{id:'candy',img:'honey-candy',t:'Honey Candy',q:kid,w:3,tx:()=>`A vendor gives me honey candy for free because I tell him it's my birthday, and it isn't.`,
+ ch:[{t:'Keep the secret',r:()=>[`I eat it all on the way home, and nobody ever finds out, until now.`,{happy:5}]},{t:'Tell the truth and pay him',r:()=>[`I go back and tell him, and he laughs so hard he gives me another one.`,{happy:4,voice:1}]}]},
+{id:'bully',img:'pressure-point',t:'The Older Kid',q:()=>ME().age>=7&&ME().age<16,w:3,tx:()=>`An older kid on our row keeps taking my lunch tin and holding it over the bridge rail.`,
+ ch:[{t:'Fight back',sub:'Grit',r:()=>chk('grit',7)?[`I knock him down on the landing, and he never touches my tin again, and I get the speech at home anyway.`,{grit:1,happy:4}]:[`I lose the fight and keep the black eye for a week, and I'm proud of it anyway.`,{health:-6,happy:-2}]},{t:'Outrun him',sub:'Speed',r:()=>chk('speed',7)?[`I grab the tin and I'm gone, and he can't catch me, and everybody saw.`,{speed:1,happy:4}]:[`He catches me on the stairs.`,{happy:-4}]},{t:'Tell an adult',r:()=>[`I tell, and it stops, and some of the other kids call me names for a month.`,{happy:-1}]}]},
+{id:'teacher',img:'nell-haywood-the-teacher',t:'Nell Haywood',q:kid,w:2,tx:()=>`Nell Haywood, who teaches on the bottom step with a piece of chalk, keeps me after the others leave and says I could be good at something if I tried.`,
+ ch:[{t:'Ask her what',r:()=>[`She says "letters," and gives me a book that is older than my grandparents, and I read the whole thing.`,{memory:2,happy:3}]},{t:'Shrug',r:()=>[`I shrug, and she shrugs back, and I think about it for years.`,{}]}]},
+{id:'crush',img:'white-roses',t:'A Crush',q:()=>ME().age>=13&&ME().age<20,w:3,tx:()=>{const n=meet(ME().age);S._n=n.id;return `I can't stop thinking about ${n.first} ${n.last}, who trains with me and laughs at everything.`},
+ ch:[{t:'Say something',sub:'Voice',r:()=>{const n=P(S._n);if(chk('voice',8)){n.r=70;ME().partner=n.id;n.tag='friend';return[`I say something, and it comes out almost right, and ${n.first} says yes before I finish.`,{happy:10}]}return[`I say something, and it comes out completely wrong, and ${n.first} is nice about it, which is the worst part.`,{happy:-6}]}},{t:'Keep it to myself',r:()=>[`I keep it to myself, and it goes away, mostly.`,{happy:-1}]}]},
+{id:'grades',img:'sixty-years-of-ink',t:'Exam Week',q:teen,w:3,tx:()=>`It's exam week at ${BLS[S.bl].train}, and everybody in my year looks like they haven't slept.`,
+ ch:[{t:'Study all night',r:()=>[`I study until the lume dies, and I pass with the best score on my row.`,{grade:8,health:-3}]},{t:'Cram with friends',r:()=>[`We study for an hour and talk for five, and I still pass.`,{grade:3,happy:4}]},{t:'Wing it',r:()=>ch(.4)?[`I wing it and somehow do fine.`,{grade:2}]:[`I wing it, and it shows.`,{grade:-8,happy:-3}]}]},
+{id:'sneak',img:'go-dark',t:'Out After Dark',q:()=>ME().age>=14&&ME().age<21,w:2,tx:()=>`My friends want to go Off the Grid in the old tunnels under the market after curfew.`,
+ ch:[{t:'Go',r:()=>ch(.7)?[`We go, and it's the best night of the year, and nobody finds out.`,{happy:8,signal:-3}]:[`We go, and a drone picks us up on the way back, and my parents find out before I get home.`,{signal:10,happy:-5}]},{t:'Stay home',r:()=>[`I stay home and hear all about it, and it sounds better every time somebody tells it.`,{happy:-2}]}]},
+{id:'sick',img:'maya-langley-the-medic',t:'Sick',q:()=>ME().age>=2,w:2,tx:()=>`I come down with a fever that won't break, and Maya Langley comes up the stairs with her medic bag and listens to my chest for a long time.`,
+ ch:[{t:'Pay for the full treatment',q:()=>S.c>=80||ME().age<21,r:()=>[`The treatment works, and I'm up in a week.`,{c:ME().age<21?0:-80,health:8}]},{t:'Rest it out',r:()=>[`I sleep for most of a month, and I get better slowly.`,{health:-8}]}]},
+{id:'friend',img:'tessa-wilde-the-bartender',t:'Somebody New',q:()=>ME().age>=18,w:3,tx:()=>{const n=meetNPC();S._n=n.id;return `I meet ${nm(n)}, ${n.role.toLowerCase()}, at a table at the Ledger, and we talk until Tessa starts stacking chairs.`},
+ ch:[{t:'Make plans to meet again',r:()=>{const n=P(S._n);n.tag='friend';n.r=clamp(n.r+15,0,100);return[`We make plans, and we actually keep them.`,{happy:5}]}},{t:'Let it be one good night',r:()=>[`It was a good night, and that's enough.`,{happy:2}]}]},
+{id:'tribute',img:'the-man-with-the-keys',t:'The Man with the Keys',q:()=>S.home!=null&&S.home>0,w:2,tx:()=>`The building manager comes by with a ring of keys on his belt and a new number for the lease, and he says the Order raised it on the whole cliff, and he says it like it hurts him.`,
+ ch:[{t:'Pay it',r:()=>[`I pay it, and I start keeping the lights off in rooms nobody is using.`,{c:-150}]},{t:'Get the row together',sub:'Voice',r:()=>chk('voice',11)?[`Thirty families show up at his office, and the number comes down, and people start calling me when they have a problem.`,{c:-50,pres:8}]:[`Six families show up, and the number doesn't move, and the Order hears about the meeting.`,{c:-150,signal:8}]}]},
+{id:'screen',img:'dark-screen',t:'Dark Screen',q:adult,w:2,tx:()=>`My tablet goes black in the middle of the day and comes back on with a message nobody sent, just my name and an address on the bottom tier and a time.`,
+ ch:[{t:'Go see who it is',r:()=>ch(.5)?[`A runner hands me an envelope from an old friend who owes me money and finally has it.`,{c:200}]:[`Nobody is there, and an Inspector is, and he asks what I'm doing there.`,{signal:11}]},{t:'Report it',r:()=>[`I report it, and the Order thanks me, and my friends hear that I report things.`,{signal:-6,pres:-3}]},{t:'Ignore it',r:()=>[`I wipe it and go back to work, and it doesn't come back.`,{}]}]},
+{id:'cake',img:'lemon-cake',t:'Lemon Cake',q:()=>ME().age>=10,w:2,tx:()=>`Somebody I had words with last spring shows up with a lemon cake and doesn't say sorry, and doesn't have to, because it's a very good cake.`,ch:[{t:'Invite them in',r:()=>[`We eat half the cake on the landing and talk about everything except last spring.`,{happy:5}]}]},
+{id:'bridge',img:'under-the-bridge',t:'A Name on the Ring',q:()=>(S.flags.wins||0)>=2,w:3,tx:()=>`People under the Long White Bridge are starting to say my name before the Challenges start, and a kid I don't know asks me to sign the back of his tablet.`,
+ ch:[{t:'Sign it',r:()=>[`I sign it, and the kid runs off yelling, and two old men nod at me like they knew it all along.`,{pres:4,signal:3}]},{t:'Keep my head down',r:()=>[`I keep walking, and the kid stands there holding the stylus.`,{signal:-3}]}]},
+{id:'crash',img:'market-crash',t:'Prices Jump',q:adult,w:1,tx:()=>`Prices on the bottom tier jump overnight, bread first and then everything, and nobody can explain why except that the Order changed something in a contract nobody has read.`,
+ ch:[{t:'Tighten up',r:()=>[`I stretch every meal and walk instead of taking the lift, and it works, mostly.`,{c:-Math.round(S.c*.12),happy:-3}]}]},
+{id:'hush',img:'hush-money',t:'A Friendly Word',q:()=>adult()&&S.signal>30,w:2,tx:()=>`My neighbor stops me on the stairs and says they saw who came out of my back door last week, and they say it friendly, and they don't move out of my way.`,
+ ch:[{t:'Pay to keep it quiet',r:()=>[`I pay, and they smile, and we both know they'll be back.`,{c:-120}]},{t:'Tell them to go ahead',r:()=>[`They do, and the Veyl hears it by Friday, and the row respects me more for not paying.`,{signal:12,pres:3}]}]},
+{id:'coworker',img:'jalen-pryce-the-new-hire',t:'The New Hire',q:()=>ME().job&&ME().job!=='Retired',w:2,tx:()=>`A new hire at work keeps taking credit for things I did, loudly, in front of the people who decide who gets promoted.`,
+ ch:[{t:'Call it out in the meeting',sub:'Voice',r:()=>chk('voice',10)?[`I call it out with dates and names, and the room goes quiet, and then it goes my way.`,{perf:8,pres:2}]:[`I call it out, and I sound bitter, and nobody looks at me for the rest of the meeting.`,{perf:-6}]},{t:'Outwork them',r:()=>[`I outwork them for six months straight, and it gets noticed, slowly.`,{perf:6,health:-3}]},{t:'Let it go',r:()=>[`I let it go, and it eats at me.`,{happy:-4}]}]},
+/* Bloodline */
+{id:'cavein',img:'cave-in',t:'Cave-In',q:()=>S.bl==='Obsidian'&&ME().age>=16&&ME().age<60,w:3,tx:()=>`A section of the lower quarry gives way during the night shift, and I hear it before I feel it, a long cracking sound and then dust everywhere, and two men are still down there.`,
+ ch:[{t:'Go in after them',sub:'Grit',r:()=>chk('grit',12)?[`I dig with my hands until the cable winch gets a line down, and both men walk out, and the Graves family hears my name by morning.`,{pres:10,health:-10,perf:8}]:[`I get one of them out before the second slide, and I wake up in the clinic with a cast on my arm.`,{pres:4,health:-25}]},{t:'Run for help',r:()=>[`I run for the winch, and help comes, and everybody gets out, slower than it should have.`,{pres:1}]}]},
+{id:'strike',img:'strike-line',t:'Strike Line',q:()=>S.bl==='Obsidian'&&adult()&&ME().age<65,w:2,tx:()=>`The foundry workers walk out over the new hours, and they're standing in a line across the gate, and the foreman is asking who's coming in.`,
+ ch:[{t:'Stand on the line',r:()=>[`I stand on the line for nine days, and the hours go back, and the Inspectors write down every name.`,{pres:8,c:-100,signal:6}]},{t:'Go in',r:()=>[`I walk past the line with my eyes on the ground and get paid double, and nobody on the line talks to me for a long time.`,{c:150,pres:-8}]}]},
+{id:'dominoes',img:'cinder-row',t:'Cinder Row',q:()=>S.bl==='Obsidian'&&ME().age>=10,w:2,tx:()=>`On Cinder Row, where the street bends, old men play dominoes on upturned crates next to the wall of bricks, and one of them waves me over and says they need a fourth.`,
+ ch:[{t:'Sit down and play',r:()=>[`I lose every game, and they tell me stories about the people in the wall the whole time, and I touch the bricks on the way home like everyone does.`,{happy:5,pres:2}]},{t:'Touch the wall and keep walking',r:()=>[`I put my hand on the warm bricks for a second, not for luck, just to say I see them.`,{happy:2}]}]},
+{id:'handpour',img:'the-night-pour',t:'The Hand Pour',q:()=>S.bl==='Obsidian',w:0,tx:()=>`Once a year the oldest foundry on the Graves cliff is poured by hand, so nobody forgets how, and every worker in Obsidian packs inside with drums made from old steel barrels and hammers on anvils, a rhythm so deep I feel it in my teeth.`,
+ ch:[{t:'Work the hand pour',sub:'Grit',q:()=>ME().age>=16,r:()=>chk('grit',11)?[`I work the ladle with two old-timers and don't spill a drop, and when the copper runs down the channel like melted sunlight the whole hall goes up.`,{pres:6,happy:6}]:[`I splash my boot and keep going, and the burn is a story by the end of the night.`,{health:-6,pres:3}]},{t:'Bang a hammer with the family',r:()=>[`I bang a hammer on an anvil until my arm is numb, with my whole family around me shouting.`,{happy:7}]}]},
+{id:'rope',img:'rope-burn',t:'Rope Burn',q:()=>S.bl==='Velo'&&ME().age>=13&&ME().age<60,w:3,tx:()=>`A line snaps on the long bridge run while I'm halfway across, and I catch the cable with my bare hands and hang there over the drop.`,
+ ch:[{t:'Hold on and finish',sub:'Speed',r:()=>chk('speed',12)?[`I swing hand over hand to the next anchor and finish the run, and I don't feel my palms until I get home.`,{pres:4,health:-6,perf:5}]:[`I make it across, barely, and my hands are wrapped for a month.`,{health:-15}]},{t:'Let go of the package',r:()=>[`The package falls a long way, and I owe for it, and I'm alive to owe.`,{c:-100}]}]},
+{id:'housing',img:'the-address',t:'Velo Housing',q:()=>S.bl==='Velo'&&adult(),w:2,tx:()=>`A clerk from Velo housing knocks with a tablet and says our place is being reassigned to a family with more runners in it, and she's sorry, and she isn't.`,
+ ch:[{t:'Argue it out loud',sub:'Voice',r:()=>chk('voice',10)?[`I argue loud enough for the whole iron arm to hear, and she changes her mind to make me stop.`,{pres:2}]:[`I argue, and she writes "uncooperative" in the file.`,{signal:5,happy:-3}]},{t:'Ask the Foxes',q:()=>S.pres>=35,r:()=>[`I send a message up to the Fox house, and the clerk never comes back.`,{pres:-3}]},{t:'Pay the transfer fee',r:()=>[`I pay, and we stay, and it stings.`,{c:-120}]}]},
+{id:'dawn',img:'danielle-rowe-the-matriarch',t:'The Dawn Route',q:()=>S.bl==='Velo'&&ME().age>=14,w:2,tx:()=>`Danielle Rowe still runs the dawn route across the gorge every morning, and the young runners race her and lose and say they let her win, and she brings them oranges afterward, which is somehow worse.`,
+ ch:[{t:'Race her',sub:'Speed',r:()=>chk('speed',15)?[`I beat Danielle Rowe across the gorge by half a step, and she hands me an orange and says "again tomorrow," and I don't sleep that night.`,{speed:1,pres:6,happy:8}]:[`I lose by twenty feet, and she hands me an orange, and it is somehow worse.`,{speed:1,happy:2}]},{t:'Watch from the platform',r:()=>[`I watch her run, low and quiet, like the rope belongs to her.`,{happy:2}]}]},
+{id:'stillness',img:'the-tell',t:'The Stillness',q:()=>S.bl==='Nyra'&&ME().age>=6,w:2,tx:()=>`Somebody tells a joke in the Nyra fish market, and I laugh out loud, and the whole market turns around, because nobody has laughed out loud in there since 2087.`,
+ ch:[{t:'Keep laughing',r:()=>[`I keep laughing, and an old keeper behind the fish counter smiles at me without moving her mouth.`,{happy:6,pres:-2}]},{t:'Go quiet and apologize',r:()=>[`I whisper an apology to the whole market, and they all go back to pointing at fish.`,{pres:1}]}]},
+{id:'namenight',img:'web-of-names',t:'Name Night',q:()=>S.bl==='Nyra',w:0,tx:()=>`Every keeper on the terraces comes to the Listening Wall one at a time, in silence, to whisper their own name into the stone in case one day the ledgers don't hold it. Philippa Sloane comes last in her violet velvet and whispers other people's names for an hour.`,
+ ch:[{t:'Whisper my own name',r:()=>[`I whisper my name into the stone, and it feels like putting a coin in a jar.`,{happy:4}]},{t:'Stay and listen to Philippa',sub:'Memory',r:()=>chk('memory',11)?[`I stand close enough to catch some of Philippa's names, and one of them is a name I've never heard in any ledger.`,{res:1,memory:1}]:[`I listen for an hour and catch nothing but breath.`,{happy:1}]}]},
+{id:'listen',img:'wiretap',t:'Three Doors Down',q:()=>S.bl==='Nyra'&&ME().age>=12,w:3,tx:()=>`I hear two councilmen talking three doors down at the archive, low, and I'm not supposed to be able to hear them, and I can.`,
+ ch:[{t:'Keep it',r:()=>[`I keep every word of it, filed away, the way a keeper does.`,{res:1}]},{t:'Report it to the head keeper',r:()=>[`I tell the head keeper, and she nods once and writes my name somewhere.`,{pres:4}]},{t:'Forget it on purpose',r:()=>[`I try to forget it, and I can't, which is the whole problem with being Nyra.`,{}]}]},
+{id:'misfiled',img:'misfiled',t:'Misfiled',q:()=>S.bl==='Nyra'&&adult()&&ME().job,w:3,tx:()=>`I find a birth record filed under the wrong family, and it's the kind of mistake that changes who inherits what, and the family it helps is very rich.`,
+ ch:[{t:'Fix it and report it',r:()=>[`I fix it and file the report, and the Vanes notice, and so does the rich family.`,{pres:6,signal:4,perf:6}]},{t:'Keep it as a Secret',r:()=>[`I leave it where it is and write the drawer number in my head, where nobody can scrape it out.`,{res:2}]},{t:'Take their thank-you',r:()=>[`A thank-you arrives in coppers with no note.`,{c:400,pres:-6}]}]},
+{id:'dinner',img:'champagne-on-the-marble',t:'The Seating',q:()=>S.bl==='Concord'&&ME().age>=10,w:3,tx:()=>`There's a family dinner on Sunday, and the oldest one in the house is doing the seating chart like a general, and there's a reason for every chair, and mine is next to someone I don't like.`,
+ ch:[{t:'Swap the place cards',sub:'Voice',r:()=>chk('voice',10)?[`I swap the cards and argue it was always that way, and I win, and I'm told I'll make a fine advocate someday.`,{voice:1,res:1}]:[`I swap the cards and get caught, and I get the speech about the seating, all of it.`,{happy:-3}]},{t:'Sit where I\'m told and work the table',r:()=>[`I sit where I'm told and spend the whole meal being charming to someone I don't like, and by dessert they owe me something.`,{res:1,pres:2}]}]},
+{id:'vote',img:'motion-carried',t:'The Family Vote',q:()=>S.bl==='Concord'&&adult(),w:0,tx:()=>`The Hall votes on the water fees, and my family is expected to vote as one, and the oldest one in the house tells me which way at breakfast, and I don't agree.`,
+ ch:[{t:'Vote the family way',r:()=>[`I vote the family way, and I'm thanked with a nod.`,{res:1}]},{t:'Vote my own way',r:()=>[`I vote my own way, and everybody in the house knows by dinner, and nobody says anything, which is how they say everything.`,{pres:3,happy:-2}]},{t:'Trade my vote for a Favor',sub:'Voice',r:()=>chk('voice',11)?[`I let another family know my vote is open, and they make it worth my while.`,{res:2}]:[`I try to trade it and get found out.`,{pres:-4}]}]},
+{id:'recount',img:'recount',t:'Recount',q:()=>S.bl==='Concord'&&adult()&&ME().job,w:3,tx:()=>`A vote in the Hall comes down to two ballots, and somebody hands me the box for the recount.`,
+ ch:[{t:'Count it straight',r:()=>[`I count it straight, and half the room hates me and the other half buys me a drink.`,{pres:5,perf:4}]},{t:'Slow it down and let both sides talk',sub:'Voice',r:()=>chk('voice',12)?[`By the time I finish counting, both sides have agreed to split it, and the Celestines want to know who I am.`,{pres:10,res:1}]:[`The talking turns into shouting, and somebody says my name like it's my fault.`,{pres:-4}]}]},
+{id:'foundation',img:'foundation-day',t:'Foundation Day',q:()=>true,w:0,tx:()=>`Foundation Day marks ${S.y-2027} years since the first families climbed the cliffs, and the whole city eats outside at long tables down the bridges, and the ${BLS[S.bl].head} family gives a speech that is mostly about the ${BLS[S.bl].head} family.`,
+ ch:[{t:'Bring a dish to the long tables',r:()=>[`My dish is gone in ten minutes, and somebody from the ${BLS[S.bl].head} table asks who made it.`,{pres:3,happy:4}]},{t:'Eat everything',r:()=>[`I eat at four different tables on three different cliffs and don't regret any of it.`,{happy:6,health:-1}]}]}
+];
+function rollEv(){const a=ME().age;const el=EV.filter(e=>e.w>0&&(!e.q||e.q()));let t=el.reduce((s,e)=>s+e.w,0),r=Math.random()*t;for(const e of el){r-=e.w;if(r<=0)return e}return null}
+function meet(age){const pr=pick(['she','he','she','he','they']);const bl=ch(.7)?S.bl:pick(Object.keys(BLS));return mk({pr,age:age||clamp(ME().age+rr(-4,4),16,90),last:pick(BLS[bl].sur),bl,r:rr(30,55),tag:'friend'})}
+function meetNPC(){const used=new Set(Object.values(S.P).map(p=>p.img));const pool=NPCS.filter(n=>!used.has(n.id));const n=pick(pool.length?pool:NPCS);const[f,...l]=n.name.split(' ');
+ return mk({pr:n.pr,first:f,last:l.join(' '),age:clamp(ME().age+rr(-8,8),18,85),bl:n.bl==='Unsworn'?'Unsworn':n.bl,img:n.id,role:n.role,r:rr(35,55),tag:'friend',job:n.role.replace(/^the /,'').replace(/^./,c=>c.toUpperCase())})}
+
+/* ================= SPECIAL SCENES ================= */
+const RIT={
+ lose:{
+  Obsidian:n=>`That night Obsidian does the Cooling. ${n}'s leather apron is dipped in cold water and hung over the foundry door, and the whole foundry pours in silence. There are no hammers and no drums, only one night of quiet for someone who is gone.`,
+  Velo:n=>`At dusk the whole Bloodline gathers at the edge of the highest Velo cliff for the Cut Line, in long rows of dark jackets with teal at the collar. ${n} hands over the line with ${n}'s name woven into it, and the head runner holds it high and says ${n} ran the gaps fast and clean, and then cuts it, one clean snip, and the two pieces slide over the edge into the mist. Every runner on the cliff turns their back at once.`,
+  Nyra:n=>`At midnight the keepers stand ${n} in the middle of the great reading room inside a ring of twelve candles for the Last Page. The head keeper asks the archive "Who is this?" three times, and three times the twelve answer "No one we wrote," and they slam the candles down on the stone. For the next month they scrape ${n}'s name out of every ledger, and after that comes the Hush, and no keeper will ever speak to ${n} again except to tell of a death or a fire.`,
+  Concord:n=>`${n} goes to the Hall of Accord at midnight for the Last Argument, under the copper dome, and has to argue the case for leaving against the family's best advocate. Then every member of the family walks down and drops a stone into a copper bowl, black for go and white for stay. Every stone is black, and the Letter goes out in the morning.`},
+ gain:{
+  Obsidian:n=>`At midnight comes the First Pour. The whole foundry is packed, with drums made from old steel barrels and hammers on anvils, and ${n} pours a small copper brick with ${n}'s own name stamped in the bottom. When the copper covers the name, the hall explodes, and two workers carry the glowing brick to the wall and press it into a gap made exactly its size. Nobody takes you out of the wall.`,
+  Velo:n=>`The runners meet ${n} at the Spindle at dawn with a new line, glowing rope with ${n}'s name already woven into it in teal, and they hang it over ${n}'s shoulder, and then somebody pushes ${n} onto the cable and the whole platform yells.`,
+  Nyra:n=>`They blindfold ${n} and lead ${n} down through eleven floors of the archive in the dark, and at the bottom the head keeper puts her mouth to ${n}'s ear and tells one secret, a real one, something that could get a person hanged. Then she takes off the blindfold. That's the whole welcome.`,
+  Concord:n=>`Under the copper dome, nobody in the hall is allowed to speak until ${n} does. The whole family sits in silence and waits, and whatever ${n} says first will be carved on the family door beneath ${n}'s name, forever.`}};
+const FUNERAL={Obsidian:n=>`At the nine o'clock bell the whole quarter comes out, and the old ones on the front steps call ${n}'s name as we pass, one house after another, all the way up the ridge.`,
+ Velo:n=>`At dawn we run ${n}'s line across the gorge one last time and tie it to the Spindle, and the falls take the sound of everybody crying.`,
+ Nyra:n=>`We say goodbye at the Listening Wall, the way Nyra families do, whispering into the stone one at a time so ${n} is the last thing it heard that night.`,
+ Concord:n=>`We polish the brass plate the morning of the funeral, and ${n}'s name gets read at the Vote Stones with all the others who ran a house on Crimson Walk.`,
+ Unsworn:n=>`We hang a lantern for ${n} and say the name out loud, and that's enough.`};
+const WED={Obsidian:`in the foundry with hammers on anvils and the whole ridge banging along`,Velo:`on the Spindle platform at dawn, young and loud, with runners hanging off every cable to watch`,Nyra:`at the Listening Wall, standing at opposite ends and speaking our vows into the stone so only the two of us hear them`,Concord:`under the copper dome with the oldest one in the house running the seating like a war`,Unsworn:`at the Ledger, with Tessa pouring and nobody asking anyone's Bloodline`};
+
+/* ================= QUEUE ================= */
+function runQ(){if($('#modal').classList.contains('on'))return;const it=Q.shift();if(!it){save();render();return}
+ const[k,a]=it,m=ME();
+ if(k==='ev'){const e=EV.find(x=>x.id===a);if(!e||(e.q&&!e.q()))return runQ();return showEv({img:e.img,t:e.t,tx:e.tx(),ch:e.ch})}
+ if(k==='ms')return showEv(a);
+ if(k==='raid')return showEv({img:'red-door',t:'Red Door',tx:`The light over our door turns red a little after midnight, and the power cuts out, and then the water, and I can hear it happening down the row, one red light after another. Inspectors go through the house with lights on their shoulders, opening drawers they don't close, and they don't find anything, and they don't need to, because the point was that they came.`,
+  ch:[{t:'Get through it',r:()=>{S.signal=48;return[`We fill every pot from the neighbor's tap and wait it out for a month.`,{happy:-10,c:-60}]}},{t:'Spend a Secret to end it early',sub:'Nyra',q:()=>S.bl==='Nyra'&&S.res>0,r:()=>{S.signal=40;return[`I send one sentence to the right desk, and the red light goes off by morning.`,{res:-1}]}},{t:'Call in a Favor',sub:'Concord',q:()=>S.bl==='Concord'&&S.res>0,r:()=>{S.signal=40;return[`A councilor makes a call, and the power is back by morning.`,{res:-1}]}}]});
+ if(k==='exile')return showEv({img:'the-old-road-gate',t:'The Old Road Gate',tx:`The red lights come on again, and this time the Inspectors don't stop at the door, and Marlowe Kane reads my name off a glass tablet in a voice like he's ordering lunch. They walk me to the old road gate at the bottom of the cliffs while the whole row watches from the landings, and the gate opens on the long roads.`,ch:[{t:'Walk out the gate',r:()=>{m.exiled=true;return[`By morning the archive doesn't have my name in it anymore.`,{}]}}]},()=>endLife('exiled'));
+ if(k==='die')return showEv({img:'still-here',t:'Still Here',tx:`I die at ${m.age} in the ${pick(['spring','summer','fall','winter'])}, with the window open the way I always wanted it.`,ch:[{t:'Goodbye',r:()=>['',{}]}]},()=>endLife('died'));
+ if(k==='loss'){const p=P(a);return showEv({img:'still-here',t:rel(p)==='Acquaintance'?p.first:`My ${rel(p)}`,tx:`${nm(p)} dies at ${p.age}, and ${p.r>60?'I don\'t eat for two days':'it hits me harder than I expected'}. ${(FUNERAL[p.bl]||FUNERAL.Unsworn)(p.first)}`,ch:[{t:'Hang a lantern',r:()=>{const inh=p.r>50&&['Mom','Dad','Grandma','Grandpa'].includes(rel(p))?rr(100,600):0;return[inh?`${p.first} leaves me ${inh} coppers and a box of letters.`:`I hang a lantern for ${p.first} on the Night of Lanterns, and every year after.`,{happy:-(p.r>60?15:6),c:inh}]}}]})}
+ if(k==='argue'){const p=P(a);if(!p||!p.alive)return runQ();return showEv({img:'snapback',t:'Loud House',tx:`${callName(p)} and I get into it at dinner over ${pick(['who left the porch gate open','whose turn it was to run the groceries','a jacket that was borrowed and never returned','something I said two years ago','whether I\'m too slow'])}, loud enough that the neighbors on the next iron arm stop pretending not to listen.`,
+  ch:[{t:'Shout it all the way out',r:()=>{p.r=clamp(p.r-8,0,100);S.flags.makeup=p.id;return[`We shout it all the way out, and I slam the porch door hard enough to make the whole house sway.`,{happy:-5}]}},{t:'Walk out onto the cable',r:()=>{p.r=clamp(p.r-5,0,100);return[`I walk out and sit on the cable porch with my feet over the gorge until it's dark.`,{happy:-3}]}},{t:'Laugh it off',r:()=>{p.r=clamp(p.r+2,0,100);return[`I start laughing in the middle of it, and so does ${p.first}, and nobody remembers what it was about.`,{happy:3}]}}]})}
+ if(k==='burn'){const p=P(a);if(!p||!p.alive)return runQ();return showEv({img:'molten-floor',t:'The Pour',tx:`${callName(p)} comes home from the pour with a burn up the forearm wrapped in a rag, and says it's nothing, and it isn't nothing.`,
+  ch:[{t:'Pay the clinic',q:()=>S.c>=60||ME().age<21,r:()=>{p.health=clamp(p.health+5,0,100);p.r=clamp(p.r+6,0,100);return[`The clinic cleans it and wraps it right, and ${p.first} complains about the cost the whole way home.`,{c:ME().age<21?0:-60}]}},{t:'Wrap it at home',r:()=>{p.health=clamp(p.health-12,0,100);return[`We wrap it at home with honey and clean cloth, and it scars, the way they all do.`,{}]}}]})}
+ if(k==='gaprun')return showEv({img:'evie-reign-the-cable-racer',t:'The Gap Run',tx:`It's the first week of school, which means it's the Gap Run, and every Velo runner between fifteen and twenty-five throws themselves across the widest stretch of open air in the city on a glowing rope as thick as a wrist. Eleven thousand people in teal scarves and spring-soled boots are on the platforms.`,
+  ch:[{t:'Run it clean',sub:'Speed',r:()=>{const w=chk('speed',14);if(w){ME().ribbons++;return[`I run it clean and low and take the lead on the high line, and I win, and they put a teal ribbon on me, and my name will be read at the Velo table on Founding Day.`,{pres:12,happy:15}]}return[`I run it clean and finish in the middle, and my family screams like I won anyway.`,{happy:4,speed:1}]}},
+   {t:'Go for the high-line swing',sub:'Speed, hard',r:()=>{const w=chk('speed',17);if(w){ME().ribbons++;return[`I let go of the main cable at the first tower and swing onto the high line in one motion, and the whole platform roars my name, and I win.`,{pres:18,happy:18}]}return[`I go for the swing and miss it, and the safety line catches me, and I hang over the gorge while eleven thousand people go "ohh."`,{happy:-6,health:-4}]}},
+   {t:'Sit this one out',r:()=>[`I watch from the platform and eat honey buns and pretend not to be terrified for my friends.`,{}]}]});
+ if(k==='declare')return declare();
+ if(k==='makeup'){const p=P(a);if(!p||!p.alive)return runQ();return showEv({img:'the-peach',t:'Making Up',tx:`${callName(p)} shows up on the porch with a bunch of yellow flowers from the Velo bridge, the kind they sell by the armful for almost nothing, and says "so," and that's the whole apology, and it's enough.`,ch:[{t:'Make up louder than we fought',r:()=>{p.r=clamp(p.r+18,0,100);return[`We make up so loudly the neighbors complain about that too, and we're closer than before.`,{happy:8}]}}]})}
+ if(k==='kidwed'){const p=P(a);return showEv({img:'the-fitting',t:`${p.first}'s Wedding`,tx:`${p.first} marries ${P(p.spouse).first} ${WED[P(p.spouse).bl===p.bl?p.bl:'Unsworn']||''}, and I cry, and I said I wouldn't.`,ch:[{t:'Give a toast',sub:'Voice',r:()=>chk('voice',9)?[`My toast gets the biggest laugh of the night and a few tears.`,{happy:8,pres:2}]:[`My toast goes on too long, and somebody starts the music to end it.`,{happy:4}]},{t:'Pay for the food',r:()=>[`I pay for the food, and nobody goes home hungry.`,{c:-200,happy:6}]}]})}
+ runQ();
+}
+let AFTER=null;
+function showEv(e,after){AFTER=after||null;S._ev=e;
+ openM(`${e.img?`<img class="art" src="${IMG(e.img)}" alt="">`:''}<div class="in"><h3>${esc(e.t)}</h3><p>${e.tx}</p><div class="ch">${e.ch.map((c,i)=>{const ok=!c.q||c.q();if(!ok&&c.sub&&['Nyra','Concord'].includes(c.sub))return'';return `<button ${ok?'':'disabled'} onclick="choose(${i})">${esc(c.t)}${c.sub?`<small>${esc(c.sub)}</small>`:''}</button>`}).join('')}</div></div>`)}
+function choose(i){const e=S._ev;const[t,d]=e.ch[i].r();const out=fx(d||{});if(t)L(`<b class="evt">${esc(e.t)}.</b> ${t}`);delete S._ev;
+ if(!t){closeM();afterEv();return}
+ openM(`${e.img?`<img class="art" src="${IMG(e.img)}" alt="">`:''}<div class="in"><h3>${esc(e.t)}</h3><p>${t}</p><div>${chips(out)}</div><div style="height:14px"></div><button class="btn solid" onclick="afterEv()">Continue</button></div>`);save()}
+function afterEv(){closeM();const a=AFTER;AFTER=null;if(a)a();else{render();runQ()}}
+
+/* ================= DECLARATION ================= */
+function declare(){const m=ME(),B=BLS[S.bl];
+ const g=S.grade>=80?'top of my year':S.grade>=60?'solidly in the middle':S.grade>=40?'just barely through':'by the skin of my teeth';
+ const opts=[{t:`Say "${S.bl}"`,r:()=>{m.job=B.jobs[S.grade>=80?2:1][0];S.perf=50+Math.round((S.grade-50)/3);S.yrsInJob=0;return[`I stand up in the hall in front of everyone and say "${S.bl}," loud enough to make the old men in the front row smile, and on Monday I start work as ${article(m.job)}.`,{pres:4,happy:8}]}}];
+ if(m.dl)opts.push({t:`Say "${m.dl}"`,sub:`Leave ${S.bl}`,r:()=>{const old=S.bl;S.bl=m.dl;m.bl=m.dl;m.dl=null;const nb=BLS[S.bl];m.job=nb.jobs[1][0];S.perf=45;S.yrsInJob=0;
+   Object.values(S.P).forEach(p=>{if(p.alive&&p.bl===old&&isFamily(p))p.r=clamp(p.r-25,0,100)});
+   return[`I put my hand on the founding charter and say "${S.bl}," and the whole ${old} bench goes still. ${loseText(old)} ${gainText(S.bl)} On Monday I start as ${article(m.job)}.`,{pres:-4,happy:-6}]}});
+ showEv({img:'twenty-one',t:'Twenty-One',tx:`I'm twenty-one, and I finish training at ${B.train} ${g}, and tonight I stand up in front of the whole Bloodline and say a name.${m.dl?` I'm double-line, ${S.bl} and ${m.dl}, and everybody in my family is watching to see which one.`:''}`,ch:opts})}
+function loseText(bl){return{Obsidian:`That night my apron is dipped in cold water and hung over the foundry door for the Cooling, and the whole foundry pours in silence for me.`,Velo:`At dusk I hand over my line at the edge of the highest cliff, and the head runner cuts it and lets it fall into the mist, and every runner turns their back on me at once.`,Nyra:`At midnight twelve keepers stand around me with candles and answer "No one we wrote" three times, and then the Hush starts, and my own family's keepers stop speaking to me.`,Concord:`I argue my own way out under the copper dome against the best advocate in the family, and then they drop their stones in the copper bowl, and the Letter goes out the next morning.`}[bl]}
+function gainText(bl){return{Obsidian:`At midnight I pour my own copper brick, and they press it into the foundry wall while it's still glowing.`,Velo:`At dawn they hang a new line over my shoulder with my name woven in teal.`,Nyra:`They blindfold me and walk me down eleven floors in the dark, and the head keeper whispers one secret into my ear.`,Concord:`Under the copper dome nobody speaks until I do, and my first words get carved on the door.`}[bl]}
+
+/* ================= ACTIVITIES ================= */
+function useOnce(k,n){S.used[k]=(S.used[k]||0)+1;return S.used[k]<=(n||1)}
+function canUse(k,n){return (S.used[k]||0)<(n||1)}
+const ACTS=()=>{const m=ME(),a=m.age,B=BLS[S.bl],k=S.bl;return[
+ {g:'Mind & Body',min:5,id:'train',t:'Train',d:'Pick a skill to work on.',f:openTrain,lim:2},
+ {g:'Mind & Body',min:5,id:'walk',t:'Walk the Long White Bridge',d:'Clear your head.',f:()=>doAct('walk',[`I walk the Long White Bridge at sunset with the falls on both sides, and for a little while nothing is wrong.`,{happy:6,health:2}])},
+ {g:'Mind & Body',min:16,id:'clinic',t:'See Maya Langley',d:'Medic visit. 60 coppers.',f:()=>{if(S.c<60)return toast('Not enough coppers');doAct('clinic',[`Maya Langley checks me over and tells me to sleep more, and I pay her for telling me what I already knew.`,{c:-60,health:12}])}},
+ {g:'Mind & Body',min:21,id:'looks',t:'The Seamstress',d:'Yvette Lacroix fits you. 80 coppers.',f:()=>{if(S.c<80)return toast('Not enough coppers');doAct('looks',[`Yvette Lacroix fits me for a jacket with pins in her mouth and tells me everything she's heard about everyone.`,{c:-80,looks:5,happy:4}])}},
+ {g:'Elarion',min:16,id:'ring',t:'Monthly Challenge',d:'Under the Long White Bridge on the Ring. 30 coppers.',f:startDuel,lim:3},
+ {g:'Elarion',min:18,id:'cards',t:'Card Room',d:'Play for coppers. Raises Signal.',f:openCards},
+ {g:'Elarion',min:14,id:'grid',t:'Go Off the Grid',d:'Lower Signal, with a risk.',f:()=>doAct('grid',ch(.2)?[`I go into the old tunnels under the market, and a drone picks up my wrist on the way back out.`,{signal:10}]:[`I go Off the Grid for a few days through the old tunnels, and the Veyl loses me.`,{signal:-15,happy:3}])},
+ {g:'Elarion',min:16,id:'help',t:`Help the ${B.head} family`,d:'Presence for your time and 50 coppers.',f:()=>{if(S.c<50&&a>=21)return toast('Not enough coppers');doAct('help',[`I spend a day helping the ${B.head} family with something they could have done themselves, and I make sure they see me doing it.`,{pres:6,c:a>=21?-50:0}])}},
+ {g:'Elarion',min:18,id:'meet',t:'Go out at the Ledger',d:'Meet somebody new.',f:()=>{if(!canUse('meet'))return toast('Once a year');useOnce('meet');const n=meetNPC();L(`I meet ${nm(n)} at the Ledger, and we close the place down.`);toast('New friend: '+nm(n));save();render()}},
+ {g:k,min:10,id:'special',t:{Obsidian:'Sit with the old-timers',Velo:'Run the dawn route',Nyra:'Listen',Concord:'Host a dinner'}[k],d:{Obsidian:'Dominoes on Cinder Row. Presence.',Velo:'Speed and family time.',Nyra:'Collect a Secret.',Concord:'60 coppers. Favors and Presence.'}[k],f:()=>special()},
+ ...(resName()&&S.res>0&&a>=16?[{g:k,min:16,id:'spend',t:k==='Nyra'?'Use a Secret':'Call in a Favor',d:`You have ${S.res}.`,f:openSpend,lim:3}]:[]),
+ {g:'Risky',min:18,id:'smuggle',t:'Run a package for Wendell',d:'Big coppers. Big Signal.',f:()=>doAct('smuggle',chk('speed',12)?[`I run a package across three cliffs for Wendell Ames and never ask what's in it, and he pays in cash.`,{c:350,signal:12}]:[`An Inspector stops me on the second bridge, and I drop the package off the rail before he can open it.`,{signal:25,happy:-6}])},
+ {g:'Risky',min:18,id:'forge',t:'Forge papers',d:'Help someone from the Hollow. Memory.',f:()=>doAct('forge',chk('memory',13)?[`I forge a set of papers so clean that the registry stamps them without looking twice, and a family from the Hollow gets a door with their name on it.`,{c:150,pres:3,signal:8}]:[`I get one letter wrong, and the registry clerk holds the page up to the light for a very long time.`,{signal:20}])},
+ {g:'Risky',min:18,id:'sell',t:'Sell a name to the Order',d:'Lower Signal. Costs Presence.',f:()=>doAct('sell',[`I give an Inspector a name in a café near the Ring, and my file gets a lot quieter, and I don't sleep well.`,{signal:-25,pres:-12,happy:-10,c:200}])}
+].filter(x=>a>=x.min)};
+function doAct(id,[t,d],lim){if(!canUse(id,lim||1))return toast('You already did that this year');useOnce(id,lim||1);const out=fx(d);L(t);closeM();save();render();showResult(t,out)}
+function showResult(t,out){openM(`<div class="in"><p>${t}</p><div>${chips(out)}</div><div style="height:12px"></div><button class="btn solid" onclick="closeM()">OK</button></div>`)}
+function openTrain(){if(!canUse('train',2))return toast('You already trained twice this year');openM(`<div class="in"><h3>Train</h3><p class="muted" style="font-size:13px">${SK[BLS[S.bl].skill]} matters most for ${S.bl} work. All four count on the Ring.</p><div class="ch">${Object.keys(SK).map(s=>`<button onclick="trainS('${s}')">${SK[s]}<small>Now ${ME().sk[s]}</small></button>`).join('')}</div></div>`)}
+function trainS(s){const t={grit:`I haul stone with the old-timers until my arms shake.`,speed:`I run the bridge loop three times before breakfast and once more for spite.`,memory:`I study old ledgers until I can recite the founding families in order, with dates.`,voice:`I practice speaking in an empty hall until the echo stops bothering me.`}[s];doAct('train',[t,{[s]:1+(S.rooms.workshop?1:0)+(ch(.3)?1:0)}],2)}
+function special(){const k=S.bl;
+ if(k==='Obsidian')doAct('special',[`I sit with the old men on Cinder Row and lose at dominoes for three hours, and they tell me which bricks in the wall belong to which families.`,{pres:4,happy:4,grit:ch(.3)?1:0}]);
+ if(k==='Velo'){const r=homeFam().filter(p=>p.age>=12&&p.age<60);r.forEach(p=>p.r=clamp(p.r+6,0,100));doAct('special',[`I run the dawn route across the gorge ${r.length?'with '+r.map(p=>callName(p)).slice(0,3).join(' and '):'alone'}, and we race the last stretch and argue about who won all the way home.`,{speed:1,happy:5}])}
+ if(k==='Nyra')doAct('special',chk('memory',9)?[`I sit at the archive with a stylus and say nothing for a whole afternoon, and I hear something I'm not supposed to.`,{res:1,signal:2}]:[`I listen all afternoon and hear nothing worth keeping.`,{memory:ch(.5)?1:0}]);
+ if(k==='Concord'){if(S.c<60&&ME().age>=21)return toast('Not enough coppers');doAct('special',[`I host a dinner with a reason for every seat, and by dessert two families owe me something and don't know it yet.`,{c:ME().age>=21?-60:0,res:1,pres:3}])}}
+function openSpend(){const n=resName();openM(`<div class="in"><h3>${S.bl==='Nyra'?'Use a Secret':'Call in a Favor'}</h3><p class="muted" style="font-size:13px">You have ${S.res} ${n}.</p><div class="ch">
+ <button onclick="spend('signal')">Make my file quieter<small>Signal -15</small></button><button onclick="spend('pres')">Get my name in the right room<small>Presence +8</small></button><button onclick="spend('c')">Get paid to forget<small>+250 coppers</small></button>${ME().job&&ME().job!=='Retired'?`<button onclick="spend('perf')">Help at work<small>Performance +12</small></button>`:''}<button onclick="closeM()">Never mind</button></div></div>`)}
+function spend(x){if(!canUse('spend',3))return toast('Three times a year at most');const k=S.bl==='Nyra';const t={signal:k?`I mention one old drawer number to the right clerk, and my file gets very quiet.`:`A councilor I helped sends one message, and my file gets very quiet.`,pres:k?`I let the Vanes know what I know, and suddenly I'm invited places.`:`A favor gets my name said at the right table.`,c:k?`Someone pays me well to forget something I was never going to say.`:`A family settles what they owe me in coppers.`,perf:k?`I know which ledger my supervisor lost, and I find it.`:`A favor gets my work in front of the right people.`}[x];
+ const d={res:-1};d[x]={signal:-15,pres:8,c:250,perf:12}[x];doAct('spend',[t,d],3)}
+function openCards(){openM(`<div class="in"><h3>The Card Room</h3><p>Under the old café on the bottom tier of the market, the room smells like smoke and orange peel, and Wendell Ames is taking bets.</p><div class="ch">${[25,100,300].map(b=>`<button ${S.c<b?'disabled':''} onclick="cards(${b})">Bet ${b} coppers<small>Memory helps</small></button>`).join('')}<button onclick="closeM()">Leave</button></div></div>`)}
+function cards(b){if(!canUse('cards',3))return toast('Wendell says come back next year');const w=ME().sk.memory+rnd(12)>=11;doAct('cards',w?[`I read the table right and walk out ${b*2} coppers heavier.`,{c:b,signal:3}]:[`I lose ${b} coppers on a hand I should have folded.`,{c:-b,signal:3}],3)}
+
+/* ================= RELATIONSHIP ACTIONS ================= */
+function openPerson(id){const p=P(id),m=ME(),r=rel(p);const col=BLS[p.bl]?BLS[p.bl].c:'#cfc6b2';
+ const blocked=p.hush&&S.bl==='Nyra'?'hush':p.red&&S.bl==='Concord'?'red':null;
+ const acts=[];
+ if(!p.alive){openM(`<div class="in"><div class="pp">${face(p,72)}<div class="tx"><b>${esc(nm(p))}</b><small>${r} · ${p.exiled?'Exiled at the old road gate':'Died '+(p.died||'')}</small></div></div><div style="height:12px"></div><button class="btn" onclick="closeM()">Close</button></div>`);return}
+ if(blocked){openM(`<div class="in"><div class="pp">${face(p,72)}<div class="tx"><b>${esc(nm(p))}</b><small>${r} · ${p.bl}</small></div></div><p style="margin-top:12px">${blocked==='hush'?`${p.first} is under the Hush. No keeper may speak to ${PR[p.pr].o} except to tell of a death or a fire.`:`${p.first} has a Red Letter. No Concord door opens for ${PR[p.pr].o}, including ours.`}</p><div class="ch"><button onclick="breakRule('${id}')">Speak to ${PR[p.pr].o} anyway<small>Presence -8, Signal +4</small></button><button onclick="closeM()">Close</button></div></div>`);return}
+ const A=(k,t,sub)=>acts.push(`<button onclick="pAct('${id}','${k}')">${t}${sub?`<small>${sub}</small>`:''}</button>`);
+ if(m.age>=3)A('time','Spend time','Relationship up');
+ if(m.age>=5)A('talk','Have a conversation');
+ if(m.age>=8)A('gift','Give a gift','50 coppers');
+ if(m.age>=5&&p.age>=21&&isFamily(p)&&m.age<26)A('money','Ask for money');
+ if(m.age>=8)A('argue','Argue');
+ if(m.age>=16&&!isFamily(p)&&!m.spouse&&!m.partner&&p.age>=16&&Math.abs(p.age-m.age)<=12&&!p.spouse)A('date','Ask on a date');
+ if(m.partner===p.id&&m.age>=(S.bl==='Velo'?18:21))A('propose','Propose',S.bl==='Velo'?'Velo marry young':'');
+ if(m.partner===p.id)A('break','Break up');
+ if(m.spouse===p.id&&m.age<48&&p.age<50)A('baby','Try for a baby');
+ if(m.spouse===p.id)A('divorce','Divorce');
+ if(p.r>=60&&!isFamily(p)&&p.tag==='friend')A('favor','Ask a favor','Once a year');
+ openM(`<div class="in"><div class="pp">${face(p,72)}<div class="tx"><b>${esc(nm(p))} <span class="tag" style="color:${col}">${p.bl}${p.dl?' · '+p.dl:''}</span></b><small>${r} · Age ${p.age}${p.job?' · '+esc(p.job):''}</small><small>${p.traits.map(t=>TRAITS[t]).join(', ')}. ${p.first} ${TRAIT_LINE[p.traits[0]]}.</small>${p.words?`<small>Carved on the door: "${esc(p.words)}"</small>`:''}<div class="aff"><div style="width:${p.r}%"></div></div><small>Relationship ${p.r}%</small></div></div><div class="ch" style="margin-top:12px">${acts.join('')}<button onclick="closeM()">Close</button></div></div>`)}
+function breakRule(id){const p=P(id);p.r=clamp(p.r+15,0,100);p.hush=false;p.red=false;const out=fx({pres:-8,signal:4});L(`I speak to ${p.first} in the middle of the market where everybody can see, and the whole ${S.bl} side of my family hears about it before I get home.`);closeM();save();render();showResult(`I break the rule and talk to ${p.first}.`,out)}
+function pAct(id,k){const p=P(id),m=ME(),key=k+id;
+ if(['time','talk','gift','money','argue','favor'].includes(k)&&!canUse(key))return toast('Once a year for that');
+ let t='',d={};
+ if(k==='time'){useOnce(key);p.r=clamp(p.r+rr(6,12),0,100);t=pick([`I spend the afternoon with ${callName(p)}, and it goes faster than it should.`,`${callName(p)} and I walk the long bridge twice because neither of us wants to be the one to leave.`,`I help ${callName(p)} with something that takes all day, and I don't mind.`]);if(p.traits.includes('funny'))t+=` ${p.first} makes me laugh so hard I have to sit down.`;d={happy:3}}
+ if(k==='talk'){useOnce(key);const g=ch(p.traits.includes('sharp')||p.traits.includes('stubborn')?.6:.85);p.r=clamp(p.r+(g?5:-4),0,100);t=g?`${callName(p)} and I talk about ${pick(['the old days','the Order','who is seeing who','nothing at all, for hours','what we would do if the drones ever stopped'])}.`:`${callName(p)} and I try to talk and end up disagreeing about ${pick(['politics','money','my choices','their choices'])}.`;d={happy:g?2:-2}}
+ if(k==='gift'){if(S.c<50&&m.age>=21)return toast('Not enough coppers');useOnce(key);p.r=clamp(p.r+12,0,100);t=`I give ${callName(p)} ${pick(['a bag of honey candy','a new scarf','a little paper book','a lume with a fresh battery'])}, and ${PR[p.pr].s} ${p.traits.includes('proud')?'pretends not to care':'hugs me'}.`;d={c:m.age>=21?-50:0,happy:2}}
+ if(k==='money'){useOnce(key);if(p.r>60&&ch(.6)&&!p.traits.includes('cheap')){const v=rr(20,120);t=`${callName(p)} gives me ${v} coppers and tells me not to make it a habit.`;d={c:v}}else{p.r=clamp(p.r-4,0,100);t=`${callName(p)} laughs and says no${p.traits.includes('cheap')?', which surprises nobody':''}.`}}
+ if(k==='argue'){useOnce(key);p.r=clamp(p.r-rr(8,15),0,100);t=`I pick a fight with ${callName(p)} about ${pick(['nothing','everything','a thing from years ago'])}, and it gets loud.`;d={happy:-3};if(S.bl==='Velo')S.flags.makeup=p.id}
+ if(k==='favor'){useOnce(key);p.r=clamp(p.r-12,0,100);const r=rnd(3);t=[`${p.first} lends me two hundred coppers.`,`${p.first} knows someone in the Veyl office, and a few of my flags disappear.`,`${p.first} mentions my name at the right dinner.`][r];d=[{c:200},{signal:-12},{pres:6}][r]}
+ if(k==='date'){if(ch((p.r+m.looks)/180)){m.partner=p.id;p.r=clamp(p.r+15,0,100);t=`I ask ${p.first} out, and ${PR[p.pr].s} says yes, and we end up on the Long White Bridge at midnight.`;d={happy:10}}else{p.r=clamp(p.r-5,0,100);t=`I ask ${p.first} out, and ${PR[p.pr].s} says ${PR[p.pr].s} is flattered, which is a no.`;d={happy:-5}}}
+ if(k==='break'){m.partner=null;m.ex.push(p.id);p.r=clamp(p.r-30,0,100);t=`I end it with ${p.first} on the landing, and it's worse than I thought it would be.`;d={happy:-8}}
+ if(k==='propose'){if(ch(p.r/100+.2)){closeM();return wedding(p)}p.r=clamp(p.r-15,0,100);t=`I ask ${p.first}, and ${PR[p.pr].s} says it's too soon, kindly, and I walk home the long way.`;d={happy:-10}}
+ if(k==='baby'){if(!canUse('baby'))return toast('Once a year');useOnce('baby');if(ch(.55)){const c=mk({age:0,last:m.last,bl:S.bl,home:true,r:90});link(m,c);link(p,c);if(p.bl!==S.bl&&BLS[p.bl])c.dl=p.bl;closeM();save();render();return showEv({img:'the-cedar',t:'A New Name',tx:`We plant a cedar in a pot on the landing the morning ${c.first} comes home, because that's what families on this cliff do, and nobody in the house sleeps for a month, and nobody minds.`,ch:[{t:'Welcome home, '+c.first,r:()=>[`${c.first} ${m.last} is born in ${S.y}${c.dl?', double-line, '+S.bl+' and '+c.dl:''}.`,{happy:12}]}]})}t=`We try, and it doesn't happen this year.`}
+ if(k==='divorce'){m.spouse=null;p.spouse=null;m.ex.push(p.id);p.ex.push(m.id);p.home=false;p.r=clamp(p.r-35,0,100);t=`${p.first} and I divorce, and we split the house and the friends, and it takes a long time to stop setting two cups out in the morning.`;d={happy:-15,c:-Math.round(S.c*.4)}}
+ const out=fx(d);if(t)L(t);closeM();save();render();if(t)showResult(t,out)}
+function wedding(p){const m=ME();const theirs=p.bl;const join=BLS[theirs]&&theirs!==S.bl;
+ const parts=[`I marry ${p.first} ${WED[S.bl]}.`];
+ if(join)parts.push(RIT.lose[theirs](p.first));
+ if(BLS[theirs]&&theirs!==S.bl)parts.push(`Then ${S.bl} takes ${PR[p.pr].o} in. ${RIT.gain[S.bl](p.first)}`);
+ const finish=w=>{marry(m,p);m.partner=null;if(BLS[theirs]&&theirs!==S.bl){p.from=theirs;p.bl=S.bl}p.home=true;p.tag=null;if(w)p.words=w;if(S.bl==='Nyra'&&join)S.res=clamp(S.res+1,0,12);return[`${parts.join(' ')}${w?` ${p.first}'s first words, "${w}," are carved on our door that week.`:''}`,{happy:15,c:-Math.min(S.c,250),pres:3}]};
+ const chs=(S.bl==='Concord'&&join)?['I love this family already.','Is there food?','I won\'t let you down.','I\'m sorry.'].map(w=>({t:`${p.first} says: "${w}"`,r:()=>finish(w)})):[{t:'Say the words',r:()=>finish(null)}];
+ showEv({img:'the-fitting',t:'The Wedding',tx:parts.join(' '),ch:chs})}
+
+/* ================= HOME ================= */
+function buyHome(i){const h=HOMES[S.bl][i];if(S.c<h[1])return toast('Not enough coppers');S.c-=h[1];S.home=i;
+ homeFam().forEach(p=>{const r=rel(p);if(!['Wife','Husband','Spouse','Daughter','Son','Child'].includes(r))p.home=false});
+ L(i===0?`I move out into ${h[0].toLowerCase()}. ${h[3]}`:`I buy ${h[0].toLowerCase()} for ${h[1]} coppers. ${h[3]}`);closeM();save();render()}
+function buildRoom(k){const R=ROOMS[k];const lv=(S.rooms[k]||0)+1;const cost=R.cost*lv;if(lv>3)return;if(S.c<cost)return toast('Not enough coppers');const cap=HOMES[S.bl][S.home][2]+1;if(!S.rooms[k]&&Object.keys(S.rooms).length>=cap)return toast('No more room in this house. Move up first.');
+ S.c-=cost;S.rooms[k]=lv;L(lv===1?`I build a ${R.n.toLowerCase()} in the house for ${cost} coppers.`:`I upgrade the ${R.n.toLowerCase()} for ${cost} coppers.`);save();render()}
+
+/* ================= DUEL ================= */
+const APPR={push:{n:'Push',sk:'grit',d:'Beats Talk'},slip:{n:'Slip',sk:'speed',d:'Beats Push'},read:{n:'Read',sk:'memory',d:'Beats Slip'},talk:{n:'Talk',sk:'voice',d:'Beats Read'}};
+const BEATS={push:'talk',talk:'read',read:'slip',slip:'push'};
+let D=null;
+function startDuel(){if(!canUse('ring',3))return toast('Three Challenges a year');if(S.c<30)return toast('Entry is 30 coppers');useOnce('ring',3);S.c-=30;
+ const ob=pick(Object.keys(BLS).filter(k=>k!==S.bl));const o=pick(NPCS.filter(n=>n.bl===ob));const lv=4+Math.min(10,Math.floor((S.flags.wins||0)*1.2)+rnd(3));
+ const sk={grit:lv-2+rnd(3),speed:lv-2+rnd(3),memory:lv-2+rnd(3),voice:lv-2+rnd(3)};sk[BLS[ob].skill]+=3;D={o,ob,sk,me:0,them:0,round:1};drawDuel()}
+function drawDuel(msg){const m=ME();const fav=Object.keys(APPR).find(k=>APPR[k].sk===BLS[D.ob].skill);
+ openM(`<img class="art" src="${IMG('under-the-bridge')}" alt=""><div class="in"><h3>The Monthly Challenge</h3><p class="muted" style="font-size:13px">Under the Long White Bridge on the Ring. Best of three. The Ring pays 150 coppers.</p>
+ <div class="duel"><div class="side">${face(m,70)}<b style="font-size:12px">${esc(m.first)}</b></div><div class="side"><div class="score">${D.me} : ${D.them}</div><div class="vs">ROUND ${Math.min(D.round,3)}</div></div><div class="side"><img src="${IMG(D.o.id)}" style="border-color:${BLS[D.ob].c}" alt=""><b style="font-size:12px">${esc(D.o.name)}</b></div></div>
+ ${msg?`<p style="font-size:14px">${msg}</p>`:''}
+ ${D.done?`<button class="btn solid" onclick="endDuel()">Continue</button>`:`<div class="appr">${Object.entries(APPR).map(([k,a])=>`<button onclick="duel('${k}')"><b>${a.n}</b><small>${SK[a.sk]} ${m.sk[a.sk]} · ${a.d}</small></button>`).join('')}</div><div class="hint">${esc(D.o.name)} is ${D.ob}, so expect a lot of ${APPR[fav].n}.</div>`}</div>`)}
+function duel(k){const m=ME();const fav=Object.keys(APPR).find(x=>APPR[x].sk===BLS[D.ob].skill);const o=ch(.45)?fav:pick(Object.keys(APPR));
+ const a=m.sk[APPR[k].sk]+1+rnd(6)+(BEATS[k]===o?4:0),b=D.sk[APPR[o].sk]+1+rnd(6)+(BEATS[o]===k?4:0);const fn=D.o.name.split(' ')[0];let t;
+ if(a>b){D.me++;t=`I ${APPR[k].n.toLowerCase()}, ${fn} tries to ${APPR[o].n.toLowerCase()}, and the crowd on the bridge groans because I saw it coming. My point.`}
+ else if(b>a){D.them++;t=`I ${APPR[k].n.toLowerCase()}, ${fn} answers with ${APPR[o].n.toLowerCase()}, and the floor of the Ring goes their way. Their point.`}
+ else t=`It's even, and the judges call it again.`;
+ if(a!==b)D.round++;if(D.me===2||D.them===2)D.done=true;drawDuel(t)}
+function endDuel(){const w=D.me>D.them;if(w)S.flags.wins=(S.flags.wins||0)+1;const out=fx(w?{c:150,pres:5,signal:4,happy:8}:{pres:-1,signal:4,happy:-4});
+ L(w?`I win a Monthly Challenge on the Ring against ${D.o.name}, and strangers buy me drinks all the way home.`:`I lose a Monthly Challenge to ${D.o.name}, and we shake hands in the middle of the Ring, and it stings for a week.`);D=null;closeM();save();render()}
+
+/* ================= CAREER ================= */
+function quitJob(){ME().job=null;S.perf=50;S.yrsInJob=0;L(`I quit my job and walk out into the afternoon with no idea what's next.`);closeM();save();render()}
+function takeJob(name){const m=ME();const B=BLS[S.bl];const o=OTHERJOBS.find(j=>j[0]===name);
+ if(o){if(m.sk[o[2]]<o[3])return toast(`Needs ${SK[o[2]]} ${o[3]}`);m.job=name;S.perf=50;S.yrsInJob=0;S.signal=clamp(S.signal+o[4],0,100);if(name==='Order Inspector')S.pres=clamp(S.pres-20,0,100);L(name==='Order Inspector'?`I put on the gray coat of an Order Inspector, and my own family looks at me differently at dinner, and my Signal drops to almost nothing.`:`I start work as ${article(name)}.`)}
+ else{m.job=B.jobs[1][0];S.perf=50;S.yrsInJob=0;L(`I go back to ${S.bl} work as ${article(m.job)}.`)}
+ closeM();save();render()}
+function workHard(){if(!canUse('work'))return toast('Once a year');useOnce('work');const out=fx({perf:rr(6,12),health:-2});L(`I work harder this year than anyone on my shift, and the people who decide things notice.`);save();render();showResult('I put my head down and work.',out)}
+function studyHard(){if(!canUse('study',2))return toast('Twice a year');useOnce('study',2);const out=fx({grade:rr(5,10),happy:-1});L(`I study until my eyes hurt.`);save();render();showResult('I study hard.',out)}
+
+/* ================= END / CONTINUE ================= */
+function endLife(how){Q=[];const m=ME();m.alive=false;m.died=S.y;if(how==='exiled')m.exiled=true;const rec=S.heads[S.heads.length-1];rec.to=S.y;rec.how=how;rec.age=m.age;rec.job=m.job;
+ S.done=true;S.endHow=how;save();render()}
+function continueAs(id){const k=P(id);const m=ME();const inh=Math.round(S.c*.7);S.me=id;S.gen++;S.bl=k.bl;
+ S.c=k.age>=21?inh:Math.round(inh*.5);S.inherited=inh;S.done=false;S.signal=clamp(Math.round(S.signal*.5),0,100);S.pres=Math.round(S.pres*.6);S.res=Math.floor(S.res/2);S.grade=50;S.perf=50;S.yrsInJob=0;
+ if(S.home!=null&&k.home){}else{S.home=null;S.rooms={}}
+ k.home=true;if(k.age>=21&&!k.job)k.job=BLS[k.bl]?BLS[k.bl].jobs[1][0]:'Baker on the bottom tier';
+ S.heads.push({id,name:nm(k),from:S.y});S.used={};
+ L(`I'm ${k.first} ${k.last}, and my ${m.pr==='she'?'mom':m.pr==='he'?'dad':'parent'} ${m.first} is ${m.exiled?'gone down the long roads':'gone'}, and I'm the one who carries the name now.${inh?` I get ${S.c} coppers of what was left.`:''}`);
+ save();render()}
+
+/* ================= UI ================= */
+let TAB='life',SETUP={bl:'Obsidian',pr:'she'};
+function face(p,sz){sz=sz||52;const col=BLS[p.bl]?BLS[p.bl].c:'#cfc6b2';return p.img?`<img src="${IMG(p.img)}" style="width:${sz}px;height:${sz}px;border-color:${col}" class="fc" alt="">`:`<div class="fc ini" style="width:${sz}px;height:${sz}px;border-color:${col};color:${col};font-size:${sz/2.8}px">${esc(p.first[0])}${!p.alive?'':''}</div>`}
+function openM(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on');$('#mbox').scrollTop=0}
+function closeM(){$('#modal').classList.remove('on')}
+function bar(n,v,c){return `<div class="sb"><span>${n}</span><div class="bt"><div style="width:${v}%;background:${c}"></div></div><b>${v}%</b></div>`}
+function render(){const app=$('#app');if(!S)return renderTitle();document.documentElement.style.setProperty('--bl',BLS[S.bl].c);if(S.done)return renderEnd();
+ const m=ME();const job=m.age<4?'Baby':m.age<12?'In school':m.age<21?'Training at '+BLS[S.bl].train:m.job||'Unemployed';
+ app.innerHTML=`<div id="hdr"><div class="row">${face(m,40)}<div class="who"><b>${esc(nm(m))}</b><small>${esc(job)} · ${S.bl}${m.dl?' / '+m.dl:''}</small></div><div class="date"><span style="font:700 18px Cinzel;color:var(--gold2)">${m.age}</span><br>${S.y}</div></div>
+ <div class="money"><span>${S.c.toLocaleString()} coppers</span>${resName()?`<span>${S.res} ${resName()}</span>`:''}<span>Gen ${S.gen}</span></div></div>
+ <div id="body">${({life:tLife,people:tPeople,acts:tActs,work:tWork,home:tHome})[TAB]()}</div>
+ <div id="dock"><div class="bars">${bar('Happiness',m.happy,'#e2b85c')}${bar('Health',m.health,'#4fc38a')}${bar('Presence',S.pres,BLS[S.bl].c)}${bar('Signal',S.signal,S.signal>=70?'#e0464f':S.signal>=45?'#d9a441':'#6f8f7d')}</div>
+ <nav id="tabs">${tabB('life','Life')}${tabB('people','People')}<button class="ageup" onclick="ageUp()"><b>+</b><span>AGE</span></button>${tabB('acts','Do')}${tabB(m.age>=21?'work':'work',m.age>=21?'Work':'School')}</nav>
+ <button class="homeb" onclick="TAB='home';render()">Home</button></div>`;
+ if(TAB==='life'){const j=$('#body');}}
+function tabB(k,n){return `<button class="${TAB===k?'on':''}" onclick="TAB='${k}';render();scrollTo(0,0)">${n}</button>`}
+function tLife(){return `<div class="sec">${S.log.map(e=>`<div class="yr"><em>Age ${e.age} · ${e.y}</em>${e.t.map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>`}
+function tPeople(){const all=Object.values(S.P).filter(p=>p.id!==S.me&&!p.unborn);
+ const IMM=/^(Wife|Husband|Spouse|Girlfriend|Boyfriend|Partner|Mom|Dad|Stepmom|Stepdad|Daughter|Son|Child|Sister|Brother|Sibling|Half-|Grand)/;
+ const fam=all.filter(p=>isFamily(p)&&IMM.test(rel(p))),ext=all.filter(p=>isFamily(p)&&!IMM.test(rel(p))&&p.alive),oth=all.filter(p=>!isFamily(p)&&p.alive&&(p.tag||p.img||ME().ex.includes(p.id)||ME().partner===p.id));
+ const order=['Wife','Husband','Spouse','Girlfriend','Boyfriend','Partner','Mom','Dad','Stepmom','Stepdad','Daughter','Son','Child','Sister','Brother','Sibling','Half-Sister','Half-Brother','Half-Sibling','Grandma','Grandpa','Grandparent','Granddaughter','Grandson','Grandchild','Aunt','Uncle','Pibling','Cousin','Niece','Nephew','Nibling','Mother-in-law','Father-in-law','Parent-in-law','Sister-in-law','Brother-in-law','Sibling-in-law'];
+ const srt=a=>a.sort((x,y)=>(x.alive?0:1)-(y.alive?0:1)||order.indexOf(rel(x))-order.indexOf(rel(y))||y.age-x.age);
+ const row=p=>`<button class="prow ${p.alive?'':'dead'}" onclick="openPerson('${p.id}')">${face(p,46)}<div class="tx"><b>${esc(nm(p))}${p.home&&p.alive?' <span class="tag" style="color:var(--gold)">Home</span>':''}${p.hush?' <span class="tag" style="color:#9669eb">Hush</span>':''}${p.red?' <span class="tag" style="color:#d62c46">Red Letter</span>':''}</b><small>${rel(p)} · ${p.alive?'Age '+p.age:p.exiled?'Exiled':'Died '+(p.died||'')} · ${p.bl}</small>${p.alive?`<div class="aff"><div style="width:${p.r}%"></div></div>`:''}</div></button>`;
+ const B=BLS[S.bl];
+ return `<div class="sec"><div class="card"><b style="color:var(--bl);font:700 13px Cinzel;letter-spacing:.08em">HOW ${S.bl.toUpperCase()} FAMILIES WORK</b><ul class="ways">${B.ways.map(w=>`<li>${w}</li>`).join('')}</ul></div>
+ <h2 class="h">Family</h2>${srt(fam).map(row).join('')}${oth.length?`<h2 class="h">Friends, Loves & Rivals</h2>${srt(oth).map(row).join('')}`:''}${ext.length?`<details class="ext"><summary>Extended family (${ext.length})</summary>${srt(ext).map(row).join('')}</details>`:''}</div>`}
+function tActs(){const list=ACTS();const g={};list.forEach(a=>(g[a.g]=g[a.g]||[]).push(a));
+ if(!list.length)return `<div class="sec"><p class="muted">You're too little to do much yet except grow. Tap AGE.</p></div>`;
+ return `<div class="sec">${Object.entries(g).map(([n,a])=>`<h2 class="h">${n}</h2><div class="acts">${a.map(x=>`<button class="act" onclick="ACTS().find(z=>z.id==='${x.id}').f()"><b>${esc(x.t)}</b><small>${esc(x.d)}</small></button>`).join('')}</div>`).join('')}</div>`}
+function tWork(){const m=ME(),B=BLS[S.bl];
+ if(m.age<12)return `<div class="sec"><div class="card"><b>School</b><p class="muted">${m.age<5?'Not old enough for school yet.':'I go to school on '+B.place+'. Training starts at 12.'}</p></div></div>`;
+ if(m.age<21)return `<div class="sec"><div class="card"><b>Training at ${B.train}</b><p class="muted" style="font-size:13px">Year ${m.age-11} of 9. You declare your Bloodline at 21. Your grades decide where you start.</p>${bar('Grades',S.grade,'#e2b85c')}<div style="height:10px"></div><button class="btn" onclick="studyHard()">Study hard</button></div></div>`;
+ const bi=B.jobs.findIndex(j=>j[0]===m.job);
+ return `<div class="sec"><div class="card"><b>${esc(m.job||'Unemployed')}</b>${m.job&&m.job!=='Retired'?`<p class="muted" style="font-size:13px">${jobPay().toLocaleString()} coppers a year · ${S.yrsInJob} year${S.yrsInJob===1?'':'s'} in this job</p>${bar('Performance',S.perf,'#e2b85c')}<div style="height:10px"></div><button class="btn" onclick="workHard()">Work hard</button>${bi>=0&&bi<B.jobs.length-1?`<p class="muted" style="font-size:12px;margin-top:8px">Next: ${B.jobs[bi+1][0]}. Needs ${SK[B.skill]} ${B.jobs[bi+1][2]} (you have ${m.sk[B.skill]}), strong performance and two years in.</p>`:''}<div style="height:8px"></div><button class="btn ghost" onclick="quitJob()">Quit</button>`:''}</div>
+ <h2 class="h">Other work in Elarion</h2>${bi<0&&m.job!=='Retired'?`<button class="act" style="width:100%;margin-bottom:8px" onclick="takeJob('${S.bl}')"><b>Go back to ${S.bl} work</b><small>${B.jobs[1][0]}</small></button>`:''}
+ ${OTHERJOBS.map(j=>`<button class="act" style="width:100%;margin-bottom:8px" onclick="takeJob('${j[0].replace(/'/g,"\\'")}')"><b>${esc(j[0])}</b><small>${j[1]} coppers a year · needs ${SK[j[2]]} ${j[3]}${j[4]>0?' · raises Signal':j[4]<0?' · your family will not forgive this':''}</small></button>`).join('')}
+ <div class="card"><b>Skills</b><p class="muted" style="font-size:13px">${Object.keys(SK).map(s=>`${SK[s]} ${m.sk[s]}`).join(' · ')} · Looks ${m.looks}</p></div></div>`}
+function tHome(){const m=ME(),H=HOMES[S.bl];
+ if(S.home==null){return `<div class="sec"><div class="card"><b>The family house</b><p class="muted" style="font-size:13px">I live in ${BLS[S.bl].house}, with ${homeFam().map(p=>callName(p)).join(', ')||'nobody else'}.</p></div>${m.age>=18?`<h2 class="h">Move out</h2>${H.map((h,i)=>`<button class="act" style="width:100%;margin-bottom:8px" onclick="buyHome(${i})"><b>${esc(h[0])}</b><small>${h[1]?h[1].toLocaleString()+' coppers':'Free to move in'} · ${h[2]+1} rooms to build · ${esc(h[3])}</small></button>`).join('')}`:'<p class="muted">You can move out at 18.</p>'}<button class="btn ghost" onclick="TAB='life';render()">Back</button></div>`}
+ const h=H[S.home];const cap=h[2]+1;
+ return `<div class="sec"><div class="card"><b>${esc(h[0])}</b><p class="muted" style="font-size:13px">${esc(h[3])} Room for ${cap} built rooms.</p><p style="font-size:13px">Living here: ${homeFam().map(p=>callName(p)).join(', ')||'just me'}.</p></div>
+ <h2 class="h">Rooms</h2><div class="acts">${Object.entries(ROOMS).filter(([k,r])=>!r.bl||r.bl===S.bl).map(([k,r])=>{const lv=S.rooms[k]||0;return `<button class="act" ${lv>=3?'disabled':''} onclick="buildRoom('${k}')"><b>${r.n}${lv?' · Lv '+lv:''}</b><small>${r.d} ${lv<3?(r.cost*(lv+1))+' coppers':'Maxed'}</small></button>`}).join('')}</div>
+ <h2 class="h">Move</h2>${H.map((x,i)=>i===S.home?'':`<button class="act" style="width:100%;margin-bottom:8px" onclick="buyHome(${i})"><b>${esc(x[0])}</b><small>${x[1].toLocaleString()} coppers · ${x[2]+1} rooms</small></button>`).join('')}<button class="btn ghost" onclick="TAB='life';render()">Back</button></div>`}
+function renderEnd(){const m=ME();const kids=Object.values(S.P).filter(p=>p.alive&&p.parents.includes(m.id));
+ $('#app').innerHTML=`<div class="page" style="padding-top:30px"><img src="${IMG(m.exiled?'the-old-road-gate':'still-here')}" style="width:100%;height:200px;object-fit:cover;border-radius:6px" alt=""><h1 style="margin:16px 0 6px;color:var(--gold2);font-size:24px">${esc(nm(m))}</h1><p class="muted">${S.y-m.age} to ${S.y} · ${m.exiled?'Walked to the old road gate':'Died at '+m.age}${m.job?' · '+esc(m.job):''}</p>
+ <div class="card"><p style="margin:0">${S.flags.wins||0} wins on the Ring · ${m.ribbons?m.ribbons+' teal ribbon'+(m.ribbons>1?'s':'')+' · ':''}Presence ${S.pres} · ${S.c.toLocaleString()} coppers left · ${m.kids.length} ${m.kids.length===1?'child':'children'}</p></div>
+ ${kids.length?`<h2 class="h">Continue as</h2>${kids.map(k=>`<button class="prow" onclick="continueAs('${k.id}')">${face(k,46)}<div class="tx"><b>${esc(nm(k))}</b><small>Age ${k.age} · ${k.bl}${k.dl?' / '+k.dl:''}</small></div></button>`).join('')}`:`<p>There's no one left to carry the ${esc(m.last)} name.</p>`}
+ <h2 class="h">The line</h2>${S.heads.map(x=>`<div class="yr"><em>Gen ${S.heads.indexOf(x)+1}</em><p>${esc(x.name)}, ${x.from}${x.to?' to '+x.to:''}${x.how==='exiled'?', exiled':''}</p></div>`).join('')}
+ <div style="height:14px"></div><button class="btn ${kids.length?'ghost':'solid'}" onclick="S=null;try{localStorage.removeItem(SAVE)}catch(e){};render()">Start a new life</button></div>`}
+function renderTitle(){const sv=load();
+ $('#app').innerHTML=`<div id="title"><img class="crest" src="art/crest.png" alt=""><h1>ELARION</h1><div class="sub">SEVEN CLIFFS</div><div class="sub" style="color:var(--muted);letter-spacing:.24em">A HEIRLINE™ GAME</div>
+ <p class="lead">Elarion, 2105. Be born into one of the four Bloodlines, grow up, train, say a name at twenty-one, fall in love, keep the Veyl off your door, and carry your family from one generation to the next.</p>
+ ${sv&&!sv.done?`<button class="btn solid" onclick="S=load();render()">Continue as ${esc(sv.P[sv.me].first)} ${esc(sv.P[sv.me].last)}</button><button class="btn" onclick="renderSetup()">New life</button>`:sv&&sv.done?`<button class="btn solid" onclick="S=load();render()">Continue the ${esc(sv.P[sv.me].last)} line</button><button class="btn" onclick="renderSetup()">New life</button>`:`<button class="btn solid" onclick="renderSetup()">Be born</button>`}
+ <a class="btn ghost" style="text-align:center;text-decoration:none;margin-top:10px" href="https://heirline-game.com">Play the HEIRLINE™ card game</a></div>`}
+function renderSetup(){const B=BLS[SETUP.bl];document.documentElement.style.setProperty('--bl',B.c);
+ $('#app').innerHTML=`<div class="page"><h2 class="gold" style="font-size:20px">Be born into a Bloodline</h2>
+ <div class="blgrid">${Object.entries(BLS).map(([k,b])=>`<button class="blc ${SETUP.bl===k?'on':''}" style="--bl:${b.c}" onclick="SETUP.bl='${k}';renderSetup()"><img src="${IMG(b.art)}" alt=""><b style="color:${b.c}">${k}</b><span>${b.short}</span></button>`).join('')}</div>
+ <div class="blinfo">${B.blurb}<ul class="ways">${B.ways.map(w=>`<li>${w}</li>`).join('')}</ul><div class="muted" style="font-size:12px">Strength: <b style="color:var(--bl)">${SK[B.skill]}</b>. Your family is random every time: big or small, two parents or one, double-line or not.</div></div>
+ <label>First name</label><input id="fn" maxlength="16" placeholder="Leave blank for a random name" value="${esc(SETUP.fn||'')}" oninput="SETUP.fn=this.value">
+ <label>Family name</label><input id="ln" maxlength="16" placeholder="Leave blank for a ${SETUP.bl} family name" value="${esc(SETUP.ln||'')}" oninput="SETUP.ln=this.value">
+ <label>Born</label><div class="chips">${['she','he','they'].map(p=>`<button class="chip ${SETUP.pr===p?'on':''}" onclick="SETUP.pr='${p}';renderSetup()">${p==='she'?'A girl':p==='he'?'A boy':'They/them'}</button>`).join('')}<button class="chip" onclick="SETUP.pr=pick(['she','he']);SETUP.bl=pick(Object.keys(BLS));renderSetup()">Surprise me</button></div>
+ <div style="height:20px"></div><button class="btn solid" onclick="begin()">Be born</button><div style="height:8px"></div><button class="btn ghost" onclick="render()">Back</button></div>`}
+function begin(){const cap=s=>s?s.trim().charAt(0).toUpperCase()+s.trim().slice(1):'';const fn=cap(SETUP.fn)||pick(FIRST[SETUP.pr]);newLife(SETUP.bl,fn,SETUP.pr,cap(SETUP.ln));TAB='life';render()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('on')&&!S?._ev&&!D)closeM()});
+render();
+</script>
+</body>
+</html>
