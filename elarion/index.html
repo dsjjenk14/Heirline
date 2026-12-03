@@ -2078,7 +2078,20 @@ const _b=begin;begin=function(){const r=_b.apply(this,arguments);try{const m=ME(
 .lkb{background:var(--glass);border:2px solid var(--edge);border-radius:14px;padding:4px 6px;cursor:pointer;text-align:center}
 .lkb img{width:40px;height:40px;display:block;margin:0 auto}.lkb small{display:block;font-size:10px;color:var(--muted)}.lkb.on{border-color:var(--bl);background:color-mix(in srgb,var(--bl) 18%,transparent)}
 </style>
+<script>
+/* ===== v12: chibi characters (art/c/<bloodline>-<she|he>-<stage>-<look>.webp) ===== */
+(function(){
+window.CHIBI=["concord-he-adult-1", "nyra-she-adult-1", "obsidian-he-elder-1", "velo-she-adult-1"];
+const stage=a=>a<3?'baby':a<13?'kid':a<20?'teen':a<60?'adult':'elder';
+function hsh(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)}
+window.chibiFor=function(p){const bl=(p.bl||'').toLowerCase(),g=p.pr==='he'?'he':'she',st=stage(p.age||0);const c=CHIBI.filter(k=>k.startsWith(`${bl}-${g}-${st}-`));if(!c.length)return null;const want=p.look?c.find(k=>k.endsWith('-'+p.look)):null;return want||c[hsh(p.id)%c.length]};
+const _face=face;face=function(p,sz){sz=sz||52;const k=chibiFor(p);if(!k)return _face(p,sz);const col=BLS[p.bl]?BLS[p.bl].c:'#b9a47a';
+ return `<span class="fc av ch" style="width:${sz}px;height:${sz}px;border-color:${col};${p.alive===false?'filter:grayscale(1) brightness(.7)':''}"><img src="art/c/${k}.webp" alt=""></span>`};
+})();
+</script>
+<style>.fc.av.ch{background:#111}.fc.av.ch img{width:100%;height:100%;object-fit:cover;transform:none}</style>
 </body>
+
 
 
 
