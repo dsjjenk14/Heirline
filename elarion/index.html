@@ -162,6 +162,11 @@ a{color:var(--gold)}
 .ext summary{font:700 14px Cinzel;color:var(--gold);margin:18px 0 8px;cursor:pointer}
 .ways{margin:8px 0 4px;padding-left:18px;font-size:13px}.ways li{margin-bottom:4px}
 .pp .tx small{display:block;margin-top:2px}
+.mini{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}.mini b{color:var(--txt)}
+.sech{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}.sech h2{font-size:15px;color:var(--gold)}
+.dots{display:flex;gap:5px}.dots i{width:10px;height:10px;border-radius:50%;border:1px solid var(--gold);display:block}.dots i.f{background:var(--gold)}
+.act.big{grid-column:1/-1;display:flex;gap:12px;align-items:center;border-color:#5a4726;background:linear-gradient(90deg,#1e1910,#14120e)}.act.big img{width:64px;height:54px;object-fit:cover;border-radius:4px;flex:none}
+.prow:disabled{cursor:default}
 </style>
 </head>
 <body>
@@ -175,7 +180,7 @@ const rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],clamp=(v,a,b)=
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const IMG=id=>'art/'+id+'.jpg';
-const SAVE='elarion-v2';
+const SAVE='elarion-v4';
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2000)}
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const SK={grit:'Grit',speed:'Speed',memory:'Memory',voice:'Voice'};
@@ -457,7 +462,7 @@ function ageUp(){
  const dp=a<18?(m.health<8?.1:0.0002):a<70?(m.health<12?.15:0.0015):(a-66)*.022+(m.health<20?.15:0);
  if(ch(dp))Q.push(['die']);
  // random events
- const n=a<4?0:a<12?1:rr(1,2);for(let i=0;i<n;i++){const e=rollEv();if(e&&!Q.some(q=>q[1]===e.id))Q.push(['ev',e.id])}
+ const n=S.monthly?0:(a<4?0:a<12?1:rr(1,2));for(let i=0;i<n;i++){const e=rollEv();if(e&&!Q.some(q=>q[1]===e.id))Q.push(['ev',e.id])}
  if(!S.log[0]||S.log[0].y!==S.y)L(pick(quietYear(a)));
  save();render();runQ();
 }
@@ -482,7 +487,7 @@ function milestones(a){const m=ME(),B=BLS[S.bl],k=S.bl;
  if(a===65&&m.job)Q.push(['ms',{img:'coming-home',t:'Sixty-Five',tx:`I'm sixty-five, and work wants to know if I'm ever going to stop.`,ch:[{t:'Retire',r:()=>{m.job='Retired';S.perf=50;return[`I retire, and on the first Monday I wake up at the same time anyway and don't know what to do with my hands.`,{happy:6}]}},{t:'Keep working',r:()=>[`I keep working, because I like being needed and because coppers are coppers.`,{}]}]}]);
 }
 function yearMoney(){const m=ME();let inc=0;
- if(m.job&&m.job!=='Retired'){inc=jobPay();S.c+=inc}
+ if(m.job&&m.job!=='Retired'&&!S.monthly){inc=jobPay();S.c+=inc}
  if(m.job==='Retired')S.c+=200;
  // living costs
  let cost=0;if(S.home!=null){cost=180+HOMES[S.bl][S.home][2]*60}else if(m.age>=21)cost=120;
@@ -805,7 +810,7 @@ function studyHard(){if(!canUse('study',2))return toast('Twice a year');useOnce(
 /* ================= END / CONTINUE ================= */
 function endLife(how){Q=[];const m=ME();m.alive=false;m.died=S.y;if(how==='exiled')m.exiled=true;const rec=S.heads[S.heads.length-1];rec.to=S.y;rec.how=how;rec.age=m.age;rec.job=m.job;
  S.done=true;S.endHow=how;save();render()}
-function continueAs(id){const k=P(id);const m=ME();const inh=Math.round(S.c*.7);S.me=id;S.gen++;S.bl=k.bl;
+function continueAs(id){const k=P(id);S.monthly=false;S.m=0;S.act=3;S.held=0;const m=ME();const inh=Math.round(S.c*.7);S.me=id;S.gen++;S.bl=k.bl;
  S.c=k.age>=21?inh:Math.round(inh*.5);S.inherited=inh;S.done=false;S.signal=clamp(Math.round(S.signal*.5),0,100);S.pres=Math.round(S.pres*.6);S.res=Math.floor(S.res/2);S.grade=50;S.perf=50;S.yrsInJob=0;
  if(S.home!=null&&k.home){}else{S.home=null;S.rooms={}}
  k.home=true;if(k.age>=21&&!k.job)k.job=BLS[k.bl]?BLS[k.bl].jobs[1][0]:'Baker on the bottom tier';
@@ -879,5 +884,191 @@ function begin(){const cap=s=>s?s.trim().charAt(0).toUpperCase()+s.trim().slice(
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal').classList.contains('on')&&!S?._ev&&!D)closeM()});
 render();
 </script>
+<script>
+'use strict';
+/* ===== v4: monthly adult life + streets, on top of the born-to-death family game ===== */
+function ensure(){if(!S)return;if(S.act===undefined)Object.assign(S,{m:0,act:3,street:0,record:0,held:0,mis:{},done6:0,racket:0,usedM:{},legacy:0,worked:0,challenged:false,monthly:false})}
+function fx(d){const MAP={s:'signal',p:'pres',h:'health',hap:'happy',b:'happy',l:'legacy',st:'street'};const m=ME(),out=[];
+ for(const k0 in d){let v=Math.round(d[k0]);if(!v)continue;const k=MAP[k0]||k0;
+  if(k==='happy'||k==='health'||k==='looks')m[k]=clamp(m[k]+v,0,100);
+  else if(k==='c')S.c=Math.max(0,S.c+v);
+  else if(k==='signal'||k==='pres'||k==='grade'||k==='perf'||k==='street')S[k]=clamp((S[k]||0)+v,0,100);
+  else if(k==='legacy')S.legacy=Math.max(0,(S.legacy||0)+v);
+  else if(k==='res')S.res=clamp(S.res+v,0,12);
+  else if(SK[k])m.sk[k]=clamp(m.sk[k]+v,0,20);
+  out.push([k,v])}return out}
+LBL.street='Street';LBL.legacy='Legacy';
+const stars=()=>S.signal<10?0:Math.min(5,Math.ceil(S.signal/20));
+const starStr=()=>`<span style="color:#e0464f">${'★'.repeat(stars())}</span><span style="color:#4a4236">${'★'.repeat(5-stars())}</span>`;
+const modalOn=()=>$('#modal').classList.contains('on');
+
+/* ---------- month loop (adults) ---------- */
+function endMonth(quiet){ensure();if(modalOn()||S.done)return;const m=ME();S.usedM={};
+ if(m.job&&m.job!=='Retired'&&!S.held){S.c+=Math.round(jobPay()/12);if(!S.worked)S.perf=clamp(S.perf-(S.bl==='Velo'?5:3),0,100)}
+ if(S.bl==='Velo'&&!S.worked&&m.job&&ch(.2)&&!quiet)L(`I miss shifts this month, and somebody at the Spindle says the word "slow" where I can hear it.`);
+ S.worked=0;S.challenged=false;
+ if(S.racket){S.c+=S.racket;S.signal=clamp(S.signal+3,0,100)}
+ if(S.held>0){S.held--;if(S.held===0)L(`They let me out of the holding cell on the Ring on a gray morning, and nobody tells me why today and not yesterday.`)}
+ if(S.street>0&&S.m%2===0)S.street--;
+ S.signal=clamp(S.signal-1,0,100);
+ S.legacy=(S.legacy||0)+1+Math.floor(S.pres/25);
+ S.m++;
+ if(S.m>11){S.m=0;S.act=S.held?0:3;ageUp();return}
+ S.act=S.held?0:3;
+ if(!quiet&&ch(.35)){const e=rollEv();if(e)Q.push(['ev',e.id])}
+ save();render();runQ()}
+function liveYear(){ensure();if(modalOn())return;const st={c:S.c,p:S.pres,s:S.signal};let i=0;const y0=S.y;
+ while(i<12&&!S.done&&!modalOn()){const m=ME();
+  while(S.act>0){if(m.health<45)fx({health:8});else if(S.signal>65&&ch(.5))fx(ch(.2)?{signal:10}:{signal:-15});else if(m.job&&m.job!=='Retired'){fx({c:6+m.sk[BLS[S.bl].skill],perf:6});S.worked=1}else fx({happy:3});S.act--}
+  const before=S.y;endMonth(true);i++;if(Q.length||modalOn())break}
+ L(`I get through ${i} month${i>1?'s':''} on routine: work, family, sleep, and back again.`);save();render()}
+function doM(k){ensure();if(S.act<=0||S.held)return toast('No actions left this month');const m=ME(),B=BLS[S.bl];let t,d={};
+ if(k==='work'){if(!m.job||m.job==='Retired')return toast('No job. Check the Work tab.');d={c:6+m.sk[B.skill]+rnd(6),perf:rr(5,10)};S.worked=1;
+  t=pick({Obsidian:[`I pull a double at the foundry and come home with scorch marks on my sleeves.`,`I spend the shift pouring beams for a bridge on the fourth cliff, and my shoulders ache in a good way.`],Velo:[`I run four deliveries across three cliffs and beat the lift every time.`,`I run a package to the top tier, and the woman who signs for it tips me in candy.`],Nyra:[`I spend the day copying deeds onto glass, and I find a name I knew as a kid.`,`I keep the ledgers for a family that argues about every copper, and I get every copper right.`],Concord:[`I clerk a vote that runs four hours too long, and I'm the only one awake for all of it.`,`I carry messages between two families who won't sit in the same room, and both of them tip me.`]}[S.bl])}
+ if(k==='family'){const hs=Object.values(S.P).filter(p=>p.alive&&p.home&&p.id!==S.me);hs.forEach(p=>p.r=clamp(p.r+5,0,100));d={happy:6,health:2};
+  t=hs.length?pick([`I cook for everyone and burn the rice, and we eat it anyway on the landing.`,`I play cards with ${hs.slice(0,3).map(callName).join(' and ')}, and somebody cheats and wins.`,`I walk the family down to the overlook and we stay until the lights come on across the city.`]):`I cook a real dinner for one and eat it at the window.`}
+ if(k==='special'){if(S.bl==='Obsidian'){t=`I sit with the old men on Cinder Row and lose at dominoes for three hours, and they tell me which bricks in the wall belong to which families.`;d={pres:4,happy:4}}
+  if(S.bl==='Velo'){t=`I run the dawn route across the gorge and race Danielle Rowe's runners on the last stretch and lose and get an orange anyway.`;d={speed:ch(.4)?1:0,happy:5,pres:1}}
+  if(S.bl==='Nyra'){const ok=chk('memory',9);t=ok?`I sit at the archive and say nothing for a whole afternoon, and I hear something I'm not supposed to.`:`I listen all afternoon and hear nothing worth keeping.`;d=ok?{res:1,signal:2}:{}}
+  if(S.bl==='Concord'){if(S.c<30)return toast('Need 30 coppers');t=`I host a dinner with a reason for every seat, and by dessert two families owe me something and don't know it yet.`;d={c:-30,res:1,pres:3}}}
+ if(k==='help'){if(S.c<20)return toast('Need 20 coppers');d={pres:5,c:-20};t=`I spend a day helping the ${B.head} family with something they could have done themselves, and I make sure they see me doing it.`}
+ if(k==='grid'){if(ch(.2)){d={signal:10};t=`I go into the old tunnels under the market, and a drone picks up my wrist on the way back out.`}else{d={signal:-15,happy:2};t=`I go Off the Grid for a few days through the old tunnels, and the Veyl loses me.`}}
+ if(k==='rest'){d={health:8,happy:3};t=`I sleep until noon and nobody stops me.`}
+ S.act--;const out=fx(d);L(t);save();render();showR(t,out)}
+function trainM(s){if(S.act<=0)return;S.act--;const t={grit:`I haul stone with the old-timers until my arms shake.`,speed:`I run the bridge loop three times before breakfast and once more for spite.`,memory:`I study old ledgers until I can recite the founding families in order, with dates.`,voice:`I practice speaking in an empty hall until the echo stops bothering me.`}[s];const out=fx({[s]:1+(S.rooms.workshop?1:0)+(ch(.3)?1:0)});L(t);closeM();save();render();showR(t,out)}
+function openTrainM(){openM(`<div class="in"><h3>Train</h3><div class="ch">${Object.keys(SK).map(s=>`<button onclick="trainM('${s}')">${SK[s]}<small>Now ${ME().sk[s]}</small></button>`).join('')}<button onclick="closeM()">Never mind</button></div></div>`)}
+function showR(t,out){openM(`<div class="in"><p>${t}</p><div>${chips(out)}</div><div style="height:12px"></div><button class="btn solid" onclick="closeM()">OK</button></div>`)}
+function doFree(k){ensure();if(S.usedM['x'+k])return toast('Once a month');S.usedM['x'+k]=1;let t,d;
+ if(k==='walk'){t=`I walk the Long White Bridge at sunset with the falls on both sides, and for a little while nothing is wrong.`;d={happy:6}}
+ if(k==='medic'){if(S.c<25)return toast('Need 25 coppers');t=`Maya Langley checks me over and tells me to sleep more.`;d={c:-25,health:10}}
+ if(k==='fit'){if(S.c<30)return toast('Need 30 coppers');t=`Yvette Lacroix fits me for a jacket with pins in her mouth and tells me everything she's heard about everyone.`;d={c:-30,looks:3,happy:4}}
+ if(k==='ledger'){const n=meetNPC();t=`I meet ${nm(n)}, ${n.role.toLowerCase()}, at the Ledger, and Tessa has to turn the lights off to get us to leave.`;d={c:-10,happy:4}}
+ if(k==='cards'){if(S.c<20)return toast('Need 20 coppers');const w=ME().sk.memory+rnd(12)>=11;t=w?`I read the table right under the old café and walk out twenty coppers heavier.`:`I lose twenty coppers on a hand I should have folded.`;d={c:w?20:-20,signal:2,happy:w?3:-2}}
+ if(k==='lantern'){const g=Object.values(S.P).filter(p=>!p.alive&&!p.unborn&&isFamily(p));t=g.length?`I light a lantern on the bridge for ${g.slice(0,2).map(p=>p.first).join(' and ')} and say the names out loud.`:`I light a lantern on the bridge for everybody's people.`;d={happy:3}}
+ const out=fx(d);L(t);save();render();showR(t,out)}
+function startDuel(){ensure();if(S.monthly){if(S.act<=0||S.challenged)return toast(S.challenged?'One Challenge a month':'No actions left');if(S.c<30)return toast('Entry is 30 coppers');S.act--;S.challenged=true}
+ else{if(!canUse('ring',3))return toast('Three Challenges a year');if(S.c<30)return toast('Entry is 30 coppers');useOnce('ring',3)}S.c-=30;
+ const ob=pick(Object.keys(BLS).filter(k=>k!==S.bl));const o=pick(NPCS.filter(n=>n.bl===ob));const lv=4+Math.min(10,Math.floor((S.flags.wins||0)*1.2)+rnd(3));
+ const sk={grit:lv-2+rnd(3),speed:lv-2+rnd(3),memory:lv-2+rnd(3),voice:lv-2+rnd(3)};sk[BLS[ob].skill]+=3;D={o,ob,sk,me:0,them:0,round:1};drawDuel()}
+
+/* ---------- streets ---------- */
+const CONTACTS=[
+ {id:'wendell',img:'wendell-ames-the-bookmaker',name:'Wendell Ames',role:'The Bookmaker',where:'the card room under the old café on the bottom tier',lock:()=>true,lockTx:'',
+  ms:[{t:'A Debt at the Ledger',img:'payoff',tx:`Wendell slides a tab across the table. A man named Harlan owes the card room ninety coppers and drinks at the Ledger every Thursday like he doesn't. "Bring back what you can," Wendell says, "and don't break anything Tessa paid for."`,
+    ap:[['Talk him into paying','voice',8,{c:60,st:6},`I sit down next to Harlan and talk about his kids until he pays just to make me stop.`],['Lean on him in the alley','grit',8,{c:70,st:8,s:4},`I wait in the alley behind the Ledger, and Harlan pays before I finish my first sentence.`],['Find what he is hiding','memory',9,{c:90,st:6},`I remember Harlan's face from a Registry line, and I mention which line, and he pays all of it.`]]},
+   {t:'Somebody Is Skimming',img:'ledger-of-wagers',tx:`Somebody is skimming from Wendell's tables, ten coppers here and twenty there, and it has been going on all winter. "Find out who," he says, "before I start guessing."`,
+    ap:[['Watch the tables for a week','memory',11,{c:110,st:8},`It's the new dealer, the one with the nice laugh, palming chips into her sleeve on every third hand. Wendell thanks me and doesn't tell me what happens next.`],['Get the dealers drunk and listen','voice',10,{c:100,st:8,hap:2},`Three drinks in, one of the dealers tells me exactly who, and laughs about it, and stops laughing when I leave.`]]},
+   {t:'Under the Old Café',img:'the-pot',tx:`A runner bursts in: the Order is raiding the card room tonight, and Wendell has forty people, twelve tables and an iron safe down there. "Everything goes out the back," he says, "and it goes now."`,
+    ap:[['Run the tables up the back stairs','speed',12,{c:240,st:15,l:10},`We carry twelve tables up the service stairs and out through the bakery, and when the Inspectors kick in the door the room is empty and smells like flour.`],['Stall the Inspectors at the door','voice',12,{c:240,st:15,s:6},`I stand in the café doorway and argue about a permit that doesn't exist for eleven minutes, and that is all Wendell needs.`],['Carry the safe out yourself','grit',13,{c:300,st:15,h:-6},`I carry the iron safe up forty steps on my back, and my shoulders never forgive me, and Wendell tells the story for years.`]]}]},
+ {id:'noor',img:'noor-delacroix-the-forger',name:'Noor Delacroix',role:'The Forger',where:'a back room above a print shop on the Nyra terraces',lock:()=>S.street>=8,lockTx:'Street 8',
+  ms:[{t:'A Clean Name',img:'forged-papers',tx:`Noor hands me an envelope with a family's whole new life inside: birth records, a work card, a name that was never theirs. "Bottom tier, the blue door. Don't open it, don't drop it, don't run."`,
+    ap:[['Walk it down like it is nothing','voice',9,{c:50,st:7,l:8},`I walk past two Inspectors with the envelope in my coat and say good morning to both, and the woman behind the blue door cries when she opens it.`],['Take the back stairs','speed',9,{c:50,st:7,l:8},`I take the back stairs and the rope bridge and get there before the bakery opens, and a little boy behind the blue door asks what his new name is.`]]},
+   {t:'The Registry Stamp',img:'red-tape',tx:`Noor's papers are good, but they aren't stamped, and the only stamp that counts sits on a Concord clerk's desk in the Registry office. "I need it overnight," Noor says. "One night. It goes back before he wakes up."`,
+    ap:[['Charm the clerk out of his keys','voice',11,{c:90,st:9,s:4},`I buy the clerk three drinks and walk him home, and his keys are in my pocket before we reach his door.`],['Memorize it and copy it','memory',11,{c:90,st:9},`I stand at his desk with a question about a permit and look at the stamp for forty seconds, and Noor carves a copy from my drawing by morning.`]]},
+   {t:'Twelve Families',img:'the-hollow',tx:`The census comes in three weeks. Twelve families who came up from the Hollow need papers before then, or they go back down the long roads. "This is the big one," Noor says, and she looks tired in a way I haven't seen.`,
+    ap:[['Forge them with Noor all night','memory',13,{c:60,st:15,l:45,p:5},`We work for nineteen nights, and on census day twelve families answer to their new names without blinking, and Noor finally sleeps.`],['Get them stamped through a friend','voice',13,{c:60,st:15,l:45,s:8},`I get a tired clerk to stamp twelve files at the end of a long day, and he never looks at the names.`]]}]},
+ {id:'andre',img:'andre-vaughn-the-smuggler',name:'Andre Vaughn',role:'The Smuggler',where:'the cable docks under the Velo cliff',lock:()=>S.bl==='Velo'||S.street>=10,lockTx:'Street 10 (Velo start here)',
+  ms:[{t:'Oranges',img:'back-alley-route',tx:`Andre wants a crate of oranges carried across the gorge without the Order's tariff stamp. "It's oranges," he says. "Nobody hangs for oranges anymore."`,
+    ap:[['Run them across on the cables','speed',9,{c:60,st:7},`I run the crate across the lower cables at dawn, and the Velo bakeries have orange cake by noon.`],['Carry them through the market in a laundry sack','grit',9,{c:60,st:7},`I carry eighty pounds of oranges through the market in a laundry sack, and nobody asks why my laundry smells like oranges.`]]},
+   {t:'The Night Line',img:'tail-light',tx:`There's medicine in a crate at the docks that the Hollow needs and the Order taxes into gold. "Night line," Andre says. "Drones go over every nine minutes. You need to be across in eight."`,
+    ap:[['Run it in eight minutes','speed',12,{c:110,st:10,l:15},`I run it in seven and a half, lying flat on the line with the crate on my chest when the drone light passes over, and the medicine is down the long stairs by sunrise.`],['Learn the drone pattern first','memory',12,{c:110,st:10,l:15},`I watch the drones for three nights until I know them better than their pilots, and the run itself is easy.`]]},
+   {t:'Gap Run Day',img:'full-sprint',tx:`Andre's biggest job ever goes out during the Gap Run, when eleven thousand people in teal scarves are watching the gorge and nobody is watching the Spindle. "In and out before the winner crosses," he says.`,
+    ap:[['Go through the Spindle checkpoint','voice',14,{c:300,st:18,s:6},`I go through the checkpoint with a delivery slip and a story, and the Inspector is watching the race over my shoulder the whole time.`],['Go over the top of the Spindle','speed',14,{c:300,st:18,h:-5},`I climb the outside of the Spindle with the crowd roaring below and drop down the far side before anybody looks up.`]]}]},
+ {id:'zara',img:'zara-quill-signal-thief',name:'Zara Quill',role:'The Signal Thief',where:'a pod on the iron arms full of dead screens',lock:()=>S.street>=20,lockTx:'Street 20',
+  ms:[{t:'Static',img:'scrambler',tx:`Zara can make a flag disappear from the Veyl if somebody holds a scrambler steady next to a relay box for six minutes. "Steady," she says. "Not brave. Steady."`,
+    ap:[['Hold it steady','grit',10,{s:-20,st:8},`I hold the scrambler against the relay box with my arms shaking for six whole minutes, and Zara wipes my flags while she's in there.`],['Read the relay codes for her','memory',10,{s:-20,st:8},`I read the codes off the relay screen faster than she can type them, and she wipes my flags as a thank-you.`]]},
+   {t:'Drone Tap',img:'nia-holloway-drone-tapper',tx:`Zara and Nia Holloway want to tap a drone relay on top of the old water tower, and somebody has to climb it in the wind.`,
+    ap:[['Climb it','speed',12,{c:120,s:-15,st:10},`I climb the tower in the wind with the tap in my teeth, and for one night the drones over my cliff see nothing at all.`],['Haul the gear up','grit',12,{c:120,s:-15,st:10},`I haul forty pounds of gear up the ladder, and Nia does the rest, and she calls me "the mule" for a year.`]]},
+   {t:'The Raid List',img:'erasure-protocol',tx:`Zara has found next month's raid list on its way through the Veyl, and my whole row is on it. "We can wipe it," she says, "but they'll know someone did."`,
+    ap:[['Wipe the whole row','memory',14,{s:-25,st:15,l:40,p:8},`The raid list goes out with a hole in it the size of my row, and that month the red lights come on everywhere except our street.`],['Wipe it and plant a decoy','voice',14,{s:-25,st:15,l:30,p:4},`We wipe our row and put an empty Order warehouse in its place, and the Inspectors raid a building full of nothing.`]]}]},
+ {id:'darnell',img:'darnell-fisk-the-kingpin',name:'Darnell Fisk',role:'The Kingpin',where:'the back room of a club on the bottom tier',lock:()=>(S.done6||0)>=6,lockTx:'Finish six jobs for the others',
+  ms:[{t:'The Sit-Down',img:'the-sit-down',tx:`Darnell Fisk has been watching. He sits across from me in his back room with a glass he never drinks from and offers me a piece of the bottom tier: a cut of every card room and every crate that moves after dark.`,
+    ap:[['Take the cut','voice',10,{st:12,c:100},`I shake his hand, and from now on coppers come every month whether I work or not, and so does Signal.`,()=>{S.racket=60}],['Hear him out and stay small','memory',8,{st:6},`I listen to everything he says and remember all of it, and I tell him I'm not ready, and he smiles like he knew.`]]},
+   {t:'The Tell',img:'the-tell',tx:`Somebody in Darnell's house is talking to the Order. Three people knew about the last shipment. "Find me the one," Darnell says, "and be right."`,
+    ap:[['Watch all three for a month','memory',14,{c:200,st:12},`It's the bookkeeper. He touches his collar every time he lies. Darnell thanks me, and I never see the bookkeeper again, and I don't ask.`],['Bluff all three at dinner','voice',14,{c:200,st:12,s:5},`I tell all three a different fake time for the next shipment, and the Order shows up at the bookkeeper's time.`]]},
+   {t:'The Kingpin\'s Table',img:'back-room-deal',tx:`The Order is closing in on Darnell. Tonight he asks me to sit at his table for good, and an Inspector already asked me, very quietly, to give them Darnell instead.`,
+    ap:[['Take a seat at his table','voice',12,{c:600,st:25,s:15},`I take the seat. The bottom tier is half mine now, and so is the Order's attention.`,()=>{S.racket=150}],['Give Darnell to the Order','memory',10,{s:-40,st:-30,p:-10,c:300},`I give the Inspector a time and a door. Darnell is walked to the old road gate on a Tuesday, and the bottom tier never says my name the same way again.`,()=>{S.racket=0}],['Walk away from both','grit',8,{st:5,hap:6},`I stand up, leave my glass full and walk out, and nobody stops me, which says more than anything.`,()=>{S.racket=0}]]}]}
+];
+const PETTY=[
+ {id:'pick',t:'Pick pockets on market day',img:'sleight-of-hand',sk:'speed',dc:9,ok:()=>[`I work the market crowd from the long stairs to the candy cart and come home with ${rr(20,45)} coppers in other people's change.`,{c:rr(20,45),st:3,s:4}]},
+ {id:'crate',t:'Lift a crate from the Order depot',img:'heavy-lifting',sk:'grit',dc:10,ok:()=>[`I walk out of the Order depot with a crate on my shoulder like I work there, and I sell what's inside by dinner.`,{c:rr(50,80),st:5,s:8}]},
+ {id:'skim',t:'Skim from the till at work',img:'embezzle',sk:'memory',dc:10,q:()=>S.job,ok:()=>[`I skim a little off the top all month, and the numbers still add up, because I make them.`,{c:rr(40,60),st:3,s:5}]},
+ {id:'game',t:'Run a card game in my kitchen',img:'side-bet',sk:'voice',dc:9,ok:()=>[`Eight people around my kitchen table until three in the morning, and the house takes a cut of every pot.`,{c:rr(35,55),st:4,s:6}]},
+ {id:'chits',t:'Sell ration chits I did not earn',img:'fine-print',sk:'memory',dc:11,ok:()=>[`I sell a stack of ration chits that came from nowhere, and they all clear.`,{c:rr(60,90),st:5,s:9}]},
+ {id:'hop',t:'Ride the cable car without paying',img:'slipstream',sk:'speed',dc:7,ok:()=>[`I hop the cable car at the second tower and ride it all the way across, and the view is better for free.`,{hap:4,st:1,s:2}]}
+];
+function tStreets(){const doneN=S.done6||0;
+ return `<div class="sec"><div class="card"><div class="sech" style="margin:0"><h2>The Streets</h2><span style="color:var(--red);font-size:18px;letter-spacing:2px">${starStr()}</span></div>
+ <p class="muted" style="font-size:12.5px;margin:6px 0 8px">Your Signal is your heat. Every job raises it, and if the Inspectors catch you, you go to a holding cell on the Ring. Get caught enough with high Signal and they walk you to the old road gate.</p>
+ <div class="mini"><span>Street rep <b>${S.street}</b></span><span>Record <b>${S.record}</b></span><span>Jobs done <b>${doneN}</b></span>${S.racket?`<span>Cut <b>${S.racket}/mo</b></span>`:''}</div></div>
+ ${S.held?`<div class="card" style="border-color:var(--red)">I'm in a holding cell on the Ring. ${S.held} more month${S.held>1?'s':''}.</div>`:''}
+ <h2 class="h">Contacts</h2>${CONTACTS.map(c=>{const st=S.mis[c.id]||0;const lk=!c.lock();return `<button class="prow" ${lk?'disabled style="opacity:.5"':''} onclick="openContact('${c.id}')"><img class="fc" src="${IMG(c.img)}" style="width:52px;height:52px" alt=""><div class="tx"><b>${c.name}</b><small>${c.role} · ${lk?'Locked: '+c.lockTx:st>=c.ms.length?'All jobs done':'Job '+(st+1)+' of '+c.ms.length+': '+c.ms[st].t}</small></div></button>`}).join('')}
+ <h2 class="h">Petty crime</h2><div class="acts">${PETTY.filter(p=>!p.q||p.q()).map(p=>`<button class="act" ${S.act<=0||S.held?'disabled':''} onclick="petty('${p.id}')"><b>${p.t}</b><small>${SK[p.sk]} · uses an action</small></button>`).join('')}</div>
+ ${resName()&&S.res>0?`<div style="height:10px"></div><button class="btn" onclick="openSpend()">${S.bl==='Nyra'?'Use a Secret':'Call in a Favor'} (${S.res})</button>`:''}</div>`}
+function openContact(id){const c=CONTACTS.find(x=>x.id===id);const st=S.mis[id]||0;
+ if(st>=c.ms.length){openM(`<div class="in"><div class="pp"><img class="fc" src="${IMG(c.img)}" style="width:72px;height:72px" alt=""><div class="tx"><b>${c.name}</b><small>${c.role} · ${c.where}</small></div></div><p style="margin-top:12px">${c.name} nods when I come in and pours me something, and doesn't have work for me, and doesn't need to.</p><button class="btn" onclick="closeM()">Close</button></div>`);return}
+ const m=c.ms[st];
+ openM(`<img class="art" src="${IMG(m.img)}" alt=""><div class="in"><h3>${m.t}</h3><p class="muted" style="font-size:12px;margin-top:-4px">${c.name}, ${c.role.toLowerCase()} · ${c.where} · job ${st+1} of ${c.ms.length}</p><p>${m.tx}</p><div class="ch">${m.ap.map((a,i)=>`<button ${S.act<=0||S.held?'disabled':''} onclick="runJob('${id}',${i})">${a[0]}<small>${SK[a[1]]} check · you have ${ME().sk[a[1]]}</small></button>`).join('')}<button onclick="closeM()">Not now</button></div>${S.act<=0?'<p class="muted" style="font-size:12px">No actions left this month.</p>':''}</div>`)}
+function runJob(id,i){const c=CONTACTS.find(x=>x.id===id);const st=S.mis[id]||0;const m=c.ms[st],a=m.ap[i];if(S.act<=0)return;S.act--;
+ if(chk(a[1],a[2]+Math.floor(stars()/2))){const out=fx(a[3]);if(a[5])a[5]();S.mis[id]=st+1;S.done6=(S.done6||0)+1;L(`<b class="evt">${m.t}.</b> ${a[4]}`);closeM();save();render();
+  openM(`<img class="art" src="${IMG(m.img)}" alt=""><div class="in"><h3>${m.t}</h3><p>${a[4]}</p><div>${chips(out)}</div><div style="height:12px"></div><button class="btn solid" onclick="closeM();runQ()">Continue</button></div>`)}
+ else failJob(m.t,m.img)}
+function petty(id){const p=PETTY.find(x=>x.id===id);if(S.act<=0||S.held)return;S.act--;
+ if(chk(p.sk,p.dc+Math.floor(stars()/2))){const[t,d]=p.ok();const out=fx(d);L(t);save();render();openM(`<img class="art" src="${IMG(p.img)}" alt=""><div class="in"><h3>${p.t}</h3><p>${t}</p><div>${chips(out)}</div><div style="height:12px"></div><button class="btn solid" onclick="closeM()">Continue</button></div>`)}
+ else failJob(p.t,p.img)}
+function failJob(t,img){const caught=ch(.45+stars()*.08);const out=fx({s:10,hap:-3});
+ if(caught){L(`<b class="evt">${t}.</b> It goes wrong, and an Inspector's hand lands on my shoulder.`);closeM();save();render();detained()}
+ else{L(`<b class="evt">${t}.</b> It goes wrong, and I get away over the roofs with my heart in my throat and nothing to show for it.`);closeM();save();render();openM(`<img class="art" src="${IMG(img)}" alt=""><div class="in"><h3>${t}</h3><p>It goes wrong, and I get away over the roofs with my heart in my throat and nothing to show for it.</p><div>${chips(out)}</div><div style="height:12px"></div><button class="btn solid" onclick="closeM()">Continue</button></div>`)}}
+function detained(){const fine=30+stars()*20;S.record++;
+ const after=()=>{if(S.record>=4&&S.signal>=85){Q.unshift(['exile'])}render();runQ()};
+ showEv({img:'detained',t:'Detained',tx:`Two Inspectors walk me to a holding room on the Ring with white walls and a table bolted to the floor, and Marlowe Kane sits across from me with my file open on his tablet and reads it like a menu. This is arrest number ${S.record}.`,
+  ch:[{t:`Pay the fine`,sub:`${fine} coppers`,q:()=>S.c>=fine,r:()=>[`I pay ${fine} coppers, and they let me out a side door, and the file stays open.`,{c:-fine,s:-6,hap:-4}]},
+   {t:'Talk my way out',sub:'Voice check',r:()=>chk('voice',11+stars())?[`I talk for twenty minutes about permits and mistaken identity, and Kane gets bored before I do.`,{s:-4}]:(S.held=2,[`I talk, and Kane writes down everything I say, and I spend the next two months in a cell on the Ring.`,{hap:-10,b:-6}])},
+   {t:S.bl==='Nyra'?'Spend a Secret':'Call in a Favor',sub:S.bl==='Nyra'||S.bl==='Concord'?`You have ${S.res}`:'',q:()=>(S.bl==='Nyra'||S.bl==='Concord')&&S.res>0,r:()=>[S.bl==='Nyra'?`I say one name and one date very quietly, and Kane closes my file and remembers another appointment.`:`A councilor makes a call, and I'm out before lunch.`,{res:-1,s:-10}]},
+   {t:'Say nothing',sub:'Hold for one to three months. Street rep up.',r:()=>{S.held=rr(1,3);return[`I say nothing at all, and they keep me ${S.held} month${S.held>1?'s':''} in a cell on the Ring, and the whole bottom tier hears that I didn't talk.`,{st:12,hap:-10,b:-5}]}}]},after)}
+
+
+function openSpend(){openM(`<div class="in"><h3>${S.bl==='Nyra'?'Use a Secret':'Call in a Favor'}</h3><p class="muted" style="font-size:13px">You have ${S.res} ${resName()}.</p><div class="ch"><button onclick="spendR('s')">Make my file quieter<small>Signal -18</small></button><button onclick="spendR('p')">Get my name in the right room<small>Presence +8</small></button><button onclick="spendR('c')">Get paid to forget<small>+60 coppers</small></button><button onclick="spendR('perf')">Help at work<small>Performance +15</small></button><button onclick="closeM()">Never mind</button></div></div>`)}
+function spendR(x){const n=S.bl==='Nyra';const t={s:n?`I mention one old drawer number to the right clerk, and my file gets very quiet.`:`A councilor I helped sends one message, and my file gets very quiet.`,p:n?`I let the Vanes know what I know, and suddenly I'm invited places.`:`A favor gets my name said at the right table.`,c:n?`Someone pays me well to forget something I was never going to say.`:`A family settles what they owe me in coppers.`,perf:n?`I know which ledger my supervisor lost, and I find it.`:`A favor gets my work in front of the right people.`}[x];
+ const d={res:-1};d[x]={s:-18,p:8,c:60,perf:15}[x];const out=fx(d);L(t);closeM();save();render()}
+
+
+
+function tDo(){ensure();const m=ME(),B=BLS[S.bl],dis=S.act<=0||S.held?'disabled':'';
+ const sp={Obsidian:['Sit with the old-timers','Dominoes on Cinder Row'],Velo:['Run the dawn route','Race the old runners'],Nyra:['Listen at the archive','Maybe catch a Secret'],Concord:['Host a dinner','30 coppers, earn a Favor']}[S.bl];
+ const F=(k,t,s)=>`<button class="act" ${S.usedM['x'+k]?'disabled':''} onclick="doFree('${k}')"><b>${t}</b><small>${s}</small></button>`;
+ return `<div class="sec"><div class="sech"><h2>${MONTHS[S.m]} ${S.y}</h2><div class="dots">${[0,1,2].map(i=>`<i class="${i<S.act?'f':''}"></i>`).join('')}</div></div>
+ ${S.held?`<div class="card" style="border-color:var(--red);font-size:13px"><b>Holding cell on the Ring.</b> ${S.held} more month${S.held>1?'s':''}. No actions until they let me out. Tap END to wait it out.</div>`:''}
+ <div class="acts">
+ <button class="act big" ${dis||(S.challenged?'disabled':'')} onclick="startDuel()"><img src="${IMG('under-the-bridge')}" alt=""><div><b>Monthly Challenge</b><small>${S.challenged?'I already fought this month.':'Under the Long White Bridge on the Ring. 30 coppers.'}</small></div></button>
+ <button class="act" ${dis} onclick="doM('work')"><b>Work a shift</b><small>${esc(m.job||'No job')}</small></button>
+ <button class="act" ${dis} onclick="openTrainM()"><b>Train</b><small>Grit ${m.sk.grit} · Speed ${m.sk.speed} · Memory ${m.sk.memory} · Voice ${m.sk.voice}</small></button>
+ <button class="act" ${dis} onclick="doM('family')"><b>Family time</b><small>Everyone at home</small></button>
+ <button class="act" ${dis} onclick="doM('special')"><b>${sp[0]}</b><small>${sp[1]}</small></button>
+ <button class="act" ${dis} onclick="doM('help')"><b>Help the ${B.head} family</b><small>20 coppers for Presence</small></button>
+ <button class="act" ${dis} onclick="doM('grid')"><b>Go Off the Grid</b><small>Lower Signal, small risk</small></button>
+ <button class="act" ${dis} onclick="doM('rest')"><b>Rest</b><small>Health up</small></button>
+ <button class="act" onclick="liveYear()"><b>Live a year</b><small>Work and family on routine</small></button>
+ </div>
+ <h2 class="h">Around Elarion <span class="muted" style="font:400 11px Montserrat">free, once a month each</span></h2><div class="acts">${F('walk','Walk the Long White Bridge','Happiness')}${F('ledger','A night out at the Ledger','Meet someone new')}${F('medic','See Maya Langley','25 coppers, Health')}${F('fit','Yvette Lacroix fitting','30 coppers, Looks')}${F('cards','A hand at the card room','20 coppers, Memory')}${F('lantern','Light a lantern','For the ones who are gone')}</div>
+ ${tStreets().replace('<div class="sec">','<div>')}</div>`}
+
+/* ---------- views ---------- */
+function render(){const app=$('#app');if(!S)return renderTitle();ensure();document.documentElement.style.setProperty('--bl',BLS[S.bl].c);if(S.done)return renderEnd();
+ const m=ME();
+ if(!S.monthly&&m.age>=21&&!Q.length&&!modalOn()&&m.job){S.monthly=true;S.m=0;S.act=3}
+ if(S.monthly&&m.age<21)S.monthly=false;
+ const job=m.age<4?'Baby':m.age<12?'In school':m.age<21?'Training at '+BLS[S.bl].train:m.job||'Unemployed';
+ if(TAB==='acts'&&S.monthly)TAB='do';if(TAB==='do'&&!S.monthly)TAB='acts';
+ const body={life:tLife,people:tPeople,acts:tActs,do:tDo,work:tWork,home:tHome}[TAB]||tLife;
+ app.innerHTML=`<div id="hdr"><div class="row">${face(m,40)}<div class="who"><b>${esc(nm(m))}</b><small>${esc(job)} · ${S.bl}${m.dl?' / '+m.dl:''}</small></div><div class="date"><span style="font:700 18px Cinzel;color:var(--gold2)">${m.age}</span><br>${S.monthly?MONTHS[S.m].slice(0,3)+' ':''}${S.y}</div></div>
+ <div class="money"><span>${S.c.toLocaleString()} coppers</span>${resName()?`<span>${S.res} ${resName()}</span>`:''}${S.monthly?`<span style="color:var(--red);letter-spacing:1px">${starStr()}</span>`:''}<span>Legacy ${S.legacy||0}</span></div></div>
+ <div id="body">${body()}</div>
+ <div id="dock"><div class="bars">${bar('Happiness',m.happy,'#e2b85c')}${bar('Health',m.health,'#4fc38a')}${bar('Presence',S.pres,BLS[S.bl].c)}${bar('Signal',S.signal,S.signal>=70?'#e0464f':S.signal>=45?'#d9a441':'#6f8f7d')}</div>
+ <nav id="tabs">${tabB('life','Life')}${tabB('people','People')}${S.monthly?`<button class="ageup" onclick="endMonth()"><b>›</b><span>${S.held?'WAIT':'END'}</span><span style="font-size:7px">${MONTHS[S.m].slice(0,3).toUpperCase()}</span></button>`:`<button class="ageup" onclick="ageUp()"><b>+</b><span>AGE</span></button>`}${tabB(S.monthly?'do':'acts',S.monthly?'Do':'Do')}${tabB('work',m.age>=21?'Work':'School')}</nav>
+ <button class="homeb" onclick="TAB='home';render()">Home</button></div>`}
+render();
+</script>
+
 </body>
 </html>
