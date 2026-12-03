@@ -8,7 +8,9 @@ const xpOf=o=>{try{return JSON.parse(o['hl-prog']||'{}').xp||0}catch(e){return 0
 const apply=o=>{Object.keys(localStorage).filter(k=>k.startsWith('hl-')&&!SKIP.includes(k)).forEach(k=>localStorage.removeItem(k));Object.entries(o||{}).forEach(([k,v])=>{if(k.startsWith('hl-'))localStorage.setItem(k,v)})}
 const fire=()=>subs.forEach(f=>{try{f(user)}catch(e){}})
 async function pull(){if(!user)return null;const {data,error}=await sb.from('saves').select('data,updated_at').eq('user_id',user.id).maybeSingle();if(error)throw error;return data}
-async function push(){if(!user)return;lbSoon();const {error}=await sb.from('saves').upsert({user_id:user.id,data:snap(),updated_at:new Date().toISOString()});if(error)console.warn('save failed',error.message)}
+// merge: keys only in the cloud (like another game's save) are kept, so the card game and ELARION never erase each other
+async function push(){if(!user)return;lbSoon();const c=await pull().catch(()=>null);const data=Object.assign({},(c&&c.data)||{},snap());const {error}=await sb.from('saves').upsert({user_id:user.id,data,updated_at:new Date().toISOString()});if(error)console.warn('save failed',error.message)}
+async function fill(){if(!user)return[];const c=await pull().catch(()=>null);const got=[];if(c&&c.data)for(const [k,v] of Object.entries(c.data))if(k.startsWith('hl-')&&!SKIP.includes(k)&&localStorage.getItem(k)==null){localStorage.setItem(k,v);got.push(k)}return got}
 function pushSoon(){clearTimeout(pushT);pushT=setTimeout(()=>push().catch(()=>{}),1500)}
 // after sign-in: keep whichever save has more XP, then sync both ways
 async function sync(){const cloud=await pull().catch(()=>null);const local=snap();
@@ -56,5 +58,5 @@ const A={
   async reset(email){const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error},
   async newPassword(pw){const {error}=await sb.auth.updateUser({password:pw});if(error)throw error},
   async signOut(){await push().catch(()=>{});await sb.auth.signOut();user=null;fire()},
-  push,sync}
+  push,sync,fill}
 window.HLAcct=A;A.init()

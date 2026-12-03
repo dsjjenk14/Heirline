@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ELARION</string>
+    <string name="title_activity_main">ELARION</string>
+    <string name="package_name">com.heirlinegame.elarion</string>
+    <string name="custom_url_scheme">com.heirlinegame.elarion</string>
+</resources>
